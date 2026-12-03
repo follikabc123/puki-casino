@@ -755,31 +755,41 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 
 <div class="sheet" id="sh-tiktok"><div class="bd"></div><div class="body glass">
   <div class="grab"></div>
-  <h3>TikTok · Видео с геймплеем</h3>
-  <div class="muted">Сними, как играешь в PUKI, выложи в TikTok и получи выплату за просмотры</div>
+  <h3>TikTok · Платим за видео</h3>
+  <div class="muted">Сними видео про PUKI, выложи в TikTok и получи выплату за просмотры</div>
 
-  <div class="lbl" style="margin-top:16px;font-size:14px;color:#fff">💰 Расценки</div>
+  <div class="lbl" style="margin-top:16px;font-size:14px;color:#fff">🎮 Видео с геймплеем</div>
+  <div class="muted" style="font-size:12px">Записываешь, как играешь в PUKI</div>
   <div class="prices">
     <div class="price"><span class="v"><b>1 000</b><small>просмотров</small></span><span class="usd">$2</span></div>
     <div class="price"><span class="v"><b>100 000</b><small>просмотров</small></span><span class="usd">$200</span></div>
     <div class="price top"><span class="v"><b>1 000 000</b><small>просмотров</small></span><span class="usd">$2 000</span></div>
   </div>
-  <div class="muted" style="margin-top:8px;font-size:12px">Считаем пропорционально: 50 000 просмотров = $100</div>
+
+  <div class="lbl" style="margin-top:16px;font-size:14px;color:#fff">🖼️ Видео с баннером PUKI UP</div>
+  <div class="muted" style="font-size:12px">Любое твоё видео, на котором виден баннер PUKI UP</div>
+  <div class="prices">
+    <div class="price"><span class="v"><b>1 000</b><small>просмотров</small></span><span class="usd">$1</span></div>
+    <div class="price"><span class="v"><b>100 000</b><small>просмотров</small></span><span class="usd">$100</span></div>
+    <div class="price top"><span class="v"><b>1 000 000</b><small>просмотров</small></span><span class="usd">$1 000</span></div>
+  </div>
+  <div class="muted" style="margin-top:8px;font-size:12px">Считаем пропорционально: например, 50 000 просмотров видео с геймплеем = $100, с баннером = $50</div>
 
   <div class="lbl" style="margin-top:18px;font-size:14px;color:#fff">🎬 Как это работает</div>
   <div class="steps">
-    <div><i>📱</i>Сними геймплей в PUKI</div>
+    <div><i>📱</i>Сними геймплей или добавь баннер</div>
     <div><i>🚀</i>Выложи в TikTok</div>
     <div><i>💵</i>Отправь ссылку и получи деньги</div>
   </div>
 
   <div class="lbl" style="margin-top:18px;font-size:14px;color:#fff">✅ Правила</div>
   <ol class="rules">
-    <li>В видео должен быть <b>реальный геймплей PUKI</b>: любая игра, кейс или выигрыш из этого приложения.</li>
+    <li><b>Геймплей:</b> в видео реальная игра в PUKI — любая игра, кейс или выигрыш из этого приложения.</li>
+    <li><b>Баннер:</b> баннер PUKI UP хорошо виден на экране не меньше <b>5 секунд</b> и не перекрыт другими надписями.</li>
     <li>В описании или на экране укажи бота <b>@PukiUPbot</b>.</li>
     <li>Видео должно быть <b>публичным</b> и висеть в профиле минимум <b>30 дней</b>.</li>
     <li>Просмотры считаются через <b>7 дней</b> после публикации. Приложи скриншот статистики из TikTok.</li>
-    <li>Минимальная выплата — от <b>1 000</b> просмотров ($2).</li>
+    <li>Минимальная выплата — от <b>1 000</b> просмотров.</li>
     <li>Одно видео — одна заявка. Количество видео не ограничено.</li>
     <li>Выплата после проверки, обычно <b>до 72 часов</b>.</li>
   </ol>
@@ -788,11 +798,12 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
   <ul class="rules no">
     <li>Накрутка просмотров, боты и покупная реклама видео.</li>
     <li>Чужие или перезалитые видео.</li>
-    <li>Видео без геймплея PUKI или с обманом зрителей.</li>
+    <li>Видео без геймплея или баннера PUKI, а также с обманом зрителей.</li>
   </ul>
   <div class="muted" style="margin-top:6px;font-size:12px">При нарушении заявка отклоняется, а аккаунт может быть заблокирован в программе.</div>
 
   <div class="lbl" style="margin-top:18px;font-size:14px;color:#fff">📩 Отправить видео</div>
+  <div class="seg" id="ttType" style="margin:8px 0 10px"><button data-t="Геймплей" class="on">🎮 Геймплей</button><button data-t="Баннер PUKI UP">🖼️ Баннер</button></div>
   <div class="promo"><input id="ttLink" placeholder="Ссылка на видео в TikTok" autocomplete="off" inputmode="url"></div>
   <label class="ttagree"><input type="checkbox" id="ttAgree"> Я прочитал правила и согласен с ними</label>
   <button class="gbtn cta" id="ttSend">Отправить заявку</button>
@@ -1027,6 +1038,7 @@ document.querySelectorAll('.back').forEach(b => b.onclick = () => closeGame());
 /* ---------- заработок: заявка за TikTok ---------- */
 // ник аккаунта, который принимает заявки (без @). Пусто — заявки отключены.
 const EARN_ADMIN = '';
+$('ttType').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; $('ttType').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); haptic('tick') });
 $('ttSend').onclick = () => {
   const link = $('ttLink').value.trim();
   if (!/^https?:\/\/([a-z0-9-]+\.)*tiktok\.com\/\S+/i.test(link)){ toast('Вставь ссылку на видео в TikTok', 'l'); haptic('err'); return }
@@ -1034,7 +1046,8 @@ $('ttSend').onclick = () => {
   if (!EARN_ADMIN){ toast('Приём заявок скоро откроется', 'l'); return }
   const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
   const who = u ? (u.username ? '@' + u.username : u.first_name) + ' (id ' + u.id + ')' : '';
-  const text = `Заявка на выплату за TikTok\nВидео: ${link}\n${who ? 'От: ' + who + '\n' : ''}Скрин статистики прикреплю ниже`;
+  const type = $('ttType').querySelector('.on').dataset.t;
+  const text = `Заявка на выплату за TikTok\nТип: ${type}\nВидео: ${link}\n${who ? 'От: ' + who + '\n' : ''}Скрин статистики прикреплю ниже`;
   const url = `https://t.me/${EARN_ADMIN}?text=${encodeURIComponent(text)}`;
   if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank');
   haptic('light');

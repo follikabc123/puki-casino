@@ -426,6 +426,24 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 .depc .chip{width:34px;height:34px;font-size:14px}
 .depc b{font-family:Unbounded;font-size:15px}
 .depc.on{border-color:var(--lime);background:rgba(200,255,62,.12);box-shadow:0 0 14px rgba(200,255,62,.2)}
+/* ---------- id игрока и оплата usdt ---------- */
+.pid{margin-top:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:13px;color:var(--muted)}
+.pid b{color:#fff;font-family:Unbounded;font-size:13px;letter-spacing:.3px}
+.pid span{margin-left:4px;opacity:.7}
+.paytest{padding:8px 12px;border-radius:14px;background:rgba(255,210,63,.14);border:1px dashed rgba(255,210,63,.6);color:var(--gold);font-size:12px;font-weight:700;text-align:center;margin-bottom:12px}
+.payqr{display:flex;justify-content:center;margin:0 0 12px}
+.payqr img{width:200px;height:200px;border-radius:16px;background:#fff;padding:8px;box-shadow:0 8px 26px rgba(0,0,0,.45)}
+.payopen{display:flex;justify-content:center;margin-top:12px}
+.payopen a{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(38,161,123,.2);border:1px solid rgba(38,161,123,.6);color:#b6f5df;font-weight:800;font-size:13px;text-decoration:none}
+.payamt{text-align:center;padding:16px;border-radius:20px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.15)}
+.payamt .v{font-family:Unbounded;font-weight:900;font-size:30px;color:var(--lime)}
+.payamt .net{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:rgba(255,60,60,.18);color:#ff8a8a;font-size:11px;font-weight:800}
+.payrow{display:flex;align-items:center;gap:10px;margin-top:10px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15)}
+.payrow .grow{min-width:0}
+.payrow code{display:block;font:700 13px ui-monospace,Consolas,monospace;word-break:break-all;color:#fff;margin-top:2px}
+.payrow .ghostbtn{flex:none;padding:8px 12px;font-size:13px}
+.paynote{margin:12px 0 0;padding:0 0 0 18px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.paynote b{color:#fff}
 /* ---------- новый год ---------- */
 .snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}
 .top{position:sticky}
@@ -586,6 +604,7 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
       <div class="ava" id="avaBig"></div>
       <h2 id="pName">Игрок</h2>
       <div class="muted" id="pUser"></div>
+      <button class="pid" id="pId" hidden>ID: <b id="pIdV"></b> <span>⧉</span></button>
       <div class="lvl">⭐ Уровень <span id="pLvl">1</span></div>
       <div class="pbar" style="max-width:220px;margin:10px auto 0"><i id="pXp" style="width:0"></i></div>
       <div class="muted" style="margin-top:6px;font-size:12px" id="pXpTxt"></div>
@@ -778,9 +797,23 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
   </div>
   <div id="dep2" hidden style="margin-top:16px">
     <div class="row" style="margin-bottom:10px"><button class="ghostbtn" id="depBack">← Сумма</button><div class="grow" style="text-align:right"><div class="muted" style="font-size:12px">Пополнение на</div><div class="big" id="depSum"></div></div></div>
-    <div class="lbl">Выбери валюту оплаты</div>
+    <div class="lbl">Способ оплаты</div>
     <div id="depList"></div>
     <div class="rate" id="rateInfo"></div>
+  </div>
+  <div id="dep3" hidden style="margin-top:16px">
+    <div class="row" style="margin-bottom:12px"><button class="ghostbtn" id="payBack">← Способ</button><div class="grow" style="text-align:right"><b>Оплата USDT</b></div></div>
+    <div class="payqr" id="payQr"><img id="payQrImg" alt="QR для оплаты" onerror="this.parentNode.style.display='none'"></div>
+    <div class="payamt"><div class="muted">Переведи ровно</div><div class="v" id="payV"></div><span class="net">Сеть TRON (TRC-20)</span></div>
+    <div class="payrow"><div class="grow"><div class="muted" style="font-size:12px">Сумма</div><code id="paySum"></code></div><button class="ghostbtn" data-copy="sum">Копировать</button></div>
+    <div class="payrow"><div class="grow"><div class="muted" style="font-size:12px">Адрес USDT TRC-20</div><code id="payAddr"></code></div><button class="ghostbtn" data-copy="addr">Копировать</button></div>
+    <div class="payrow"><div class="grow"><div class="muted" style="font-size:12px">Твой ID — укажи его при обращении</div><code id="payId"></code></div><button class="ghostbtn" data-copy="id">Копировать</button></div>
+    <div class="payopen"><a id="payOpen" href="#" target="_blank" rel="noopener">Открыть в кошельке</a></div>
+    <ul class="paynote">
+      <li>Отправляй только <b>USDT в сети TRON (TRC-20)</b>. Другие монеты и сети будут потеряны.</li>
+      <li>Переводи <b>точную сумму</b>, иначе платёж будет сложно найти.</li>
+      <li>Учитывай комиссию кошелька: до адреса должна дойти вся сумма.</li>
+    </ul>
   </div>
   <div id="packs"></div>
   <div class="glass card row" style="margin:14px 0 0;gap:12px"><div style="font-size:30px">🎟️</div><div class="grow muted" style="font-size:13px">Есть промокод? Введи его во вкладке <b style="color:#fff">«Бонусы»</b></div><button class="gbtn sbtn" data-tab="bonus" id="wPromo">Ввести</button></div>
@@ -1133,7 +1166,7 @@ function depLabels(){
   $('depAmt').placeholder = curAmt(min, c, true);
   $('depQuick').innerHTML = DEP_QUICK_UAH.map(v => `<button data-dq="${v}">${curAmt(UAH(v), c, true).toLocaleString('ru-RU')}</button>`).join('');
 }
-function depReset(){ depPick = ''; $('dep1').hidden = false; $('dep2').hidden = true; $('depErr').textContent = ''; $('depAmt').value = ''; depLabels() }
+function depReset(){ depPick = ''; $('dep1').hidden = false; $('dep2').hidden = true; $('dep3').hidden = true; $('depErr').textContent = ''; $('depAmt').value = ''; depLabels() }
 $('depQuick').addEventListener('click', e => { const b = e.target.closest('[data-dq]'); if (!b) return; $('depAmt').value = curAmt(UAH(+b.dataset.dq), S.cur, true); $('depErr').textContent = ''; haptic('tick') });
 $('depAmt').addEventListener('input', () => $('depErr').textContent = '');
 $('depAmt').addEventListener('keydown', e => { if (e.key === 'Enter') $('depOk').click() });
@@ -1147,9 +1180,51 @@ $('depOk').onclick = () => {
 };
 function depList(){
   $('depSum').textContent = curStr(depUsdt, S.cur);
-  $('depList').innerHTML = Object.keys(CUR).map(k => `<button class="depc ${depPick === k ? 'on' : ''}" data-dc="${k}"><span class="chip" data-c="${k}" style="--cs:${JSON.stringify(CUR[k].s).replace(/"/g, '&quot;')}"></span><span class="grow"><b>${CUR[k].t}</b><div class="muted" style="font-size:12px">${{ usdt:'Tether', ton:'Toncoin', rub:'Российский рубль', uah:'Украинская гривна' }[k]}</div></span><b>${curStr(depUsdt, k)}</b></button>`).join('');
+  // единственный способ — Tether (USDT, TRC-20)
+  $('depList').innerHTML = `<button class="depc ${depPick === 'usdt' ? 'on' : ''}" data-dc="usdt"><span class="chip" data-c="usdt" style="--cs:${JSON.stringify(CUR.usdt.s).replace(/"/g, '&quot;')}"></span><span class="grow"><b>Tether</b><div class="muted" style="font-size:12px">USDT · TRC-20</div></span><b>${payUsdt()} USDT</b></button>`;
 }
-$('depList').addEventListener('click', e => { const b = e.target.closest('[data-dc]'); if (!b) return; depPick = b.dataset.dc; depList(); haptic('tick'); toast('Оплата пока не подключена') });
+// адрес для оплаты USDT (TRC-20)
+const PAY_ADDR = 'TVh3vPrrgp6DnyqA3eVYyeMby4RsKvvRss';
+const payUsdt = () => (Math.ceil(depUsdt * 100 - 1e-7) / 100).toFixed(2);
+const payLink = () => `tron:${PAY_ADDR}?amount=${payUsdt()}&token=USDT`;
+
+// уникальный ID профиля: 7 цифр, стабильные для Telegram-аккаунта, случайные для гостя
+function profileId(){
+  const uid = (typeof user !== 'undefined' && user && user.id) ? String(user.id) : '';
+  if (uid){
+    let h = 0x811c9dc5;
+    const s = uid + ':pukikozina';
+    for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193) >>> 0;
+    h ^= h >>> 16; h = Math.imul(h, 0x7feb352d) >>> 0;
+    h ^= h >>> 15; h = Math.imul(h, 0x846ca68b) >>> 0;
+    h ^= h >>> 16;
+    h = h >>> 0;
+    return String(1000000 + (h % 9000000));
+  }
+  const KEY = 'pkpid.guest';
+  let id = null;
+  try { id = localStorage.getItem(KEY) } catch (e) {}
+  if (!id || !/^\d{7}$/.test(id)){
+    id = String(1000000 + Math.floor(Math.random() * 9000000));
+    try { localStorage.setItem(KEY, id) } catch (e) {}
+  }
+  return id;
+}
+$('depList').addEventListener('click', e => {
+  const b = e.target.closest('[data-dc]'); if (!b) return; depPick = b.dataset.dc; depList(); haptic('tick');
+  $('payV').textContent = payUsdt() + ' USDT'; $('paySum').textContent = payUsdt() + ' USDT'; $('payAddr').textContent = PAY_ADDR; $('payId').textContent = profileId();
+  const qr = $('payQrImg'), open = $('payOpen');
+  if (qr) qr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=0&data=' + encodeURIComponent(payLink());
+  if (open) open.href = payLink();
+  $('dep2').hidden = true; $('dep3').hidden = false; $('sh-wallet').querySelector('.body').scrollTop = 0;
+});
+$('payBack').onclick = () => { $('dep3').hidden = true; $('dep2').hidden = false; haptic('tick') };
+function copyText(t){
+  const done = () => { toast('Скопировано', 'w'); haptic('ok') };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(String(t)).then(done, () => fallback()); else fallback();
+  function fallback(){ const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); try{ document.execCommand('copy'); done() }catch(e){} a.remove() }
+}
+$('dep3').addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (!b) return; copyText({ sum: payUsdt(), addr: PAY_ADDR, id: profileId() }[b.dataset.copy]) });
 $('depBack').onclick = () => { $('dep1').hidden = false; $('dep2').hidden = true; haptic('tick') };
 document.addEventListener('curchange', () => { if (sheet !== 'wallet') return; depLabels(); if (!$('dep2').hidden) depList() });
 function renderPacks(){
@@ -1308,6 +1383,11 @@ function avatarHTML(){
 }
 $('avaTop').innerHTML = $('avaBig').innerHTML = avatarHTML();
 if (user){ $('pName').textContent = [user.first_name, user.last_name].filter(Boolean).join(' '); $('pUser').textContent = user.username ? '@' + user.username : '' }
+$('pIdV').textContent = profileId(); $('pId').hidden = false;
+$('pId').onclick = () => copyText(profileId());
+// Telegram ID админов: им видна админка и тестовый экран оплаты
+const ADMIN_IDS = [1756523081];
+const isAdmin = () => !!(user && ADMIN_IDS.includes(user.id));
 function renderProfile(){
   const L = level();
   $('pLvl').textContent = L.l; $('pXp').style.width = (L.p * 100) + '%'; $('pXpTxt').textContent = 'До следующего уровня: поставь ещё ' + fmt(L.left);
@@ -2093,8 +2173,7 @@ const poop = (() => {
 
 /* ---------- admin (only for the owner's Telegram account) ---------- */
 (() => {
-  const ADMIN_IDS = [1756523081];
-  if (!(user && ADMIN_IDS.includes(user.id))) return;
+  if (!isAdmin()) return;
   $('adminCard').hidden = false;
   const upd = () => $('adCur').textContent = 'в ' + CUR[S.cur].t;
   upd(); document.addEventListener('curchange', upd);

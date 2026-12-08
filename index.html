@@ -493,6 +493,21 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 .steps div{padding:12px 8px;border-radius:16px;background:rgba(255,255,255,.07);text-align:center;font-size:12px;line-height:1.35}
 .steps i{display:block;font-style:normal;font-size:24px;margin-bottom:4px}
 #ttLink{text-transform:none;letter-spacing:0;font:600 14px Inter,sans-serif}
+.refbtn{display:flex;align-items:center;gap:14px;width:100%;margin-top:10px;padding:16px;border-radius:24px;text-align:left;background:linear-gradient(135deg,rgba(122,92,255,.35),rgba(62,232,255,.18));border:1px solid rgba(160,140,255,.5);box-shadow:0 0 22px rgba(122,92,255,.25);transition:transform .15s}
+.refbtn:active{transform:scale(.98)}
+.refbtn b{font-family:Unbounded;font-size:17px}
+.refbtn .go{margin-left:auto;font-size:22px;color:var(--muted)}
+.reflogo{flex:none;width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.15)}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.tier{padding:14px 12px;border-radius:20px;text-align:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.tier .n{font-size:12px;color:var(--muted);font-weight:700}
+.tier .usd{font-family:Unbounded;font-weight:900;font-size:26px;color:var(--lime);margin:4px 0}
+.tier .pb{height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:8px}
+.tier .pb i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),var(--cyan));border-radius:9px}
+.tier.best{border-color:rgba(200,255,62,.5);background:rgba(200,255,62,.1)}
+.reflink{display:flex;align-items:center;gap:10px;margin-top:10px;padding:12px 14px;border-radius:18px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.15)}
+.reflink code{flex:1;min-width:0;font:700 12.5px ui-monospace,Consolas,monospace;word-break:break-all;color:#fff}
+.reflink .ghostbtn{flex:none;padding:8px 12px;font-size:13px}
 .ttagree{display:flex;align-items:flex-start;gap:10px;margin-top:14px;font-size:13px;line-height:1.4}
 .ttagree input{margin-top:2px;width:18px;height:18px;accent-color:var(--lime);flex:none}
 /* ---------- безопасные отступы в полноэкранном режиме Telegram ---------- */
@@ -592,6 +607,11 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
     <button class="ttbtn" data-sheet="tiktok">
       <span class="ttlogo"><svg viewBox="0 0 48 48" fill="#fff"><path d="M34.1 10.6A8.6 8.6 0 0 1 32 5h-6.4v25.6a5.4 5.4 0 1 1-3.8-5.2v-6.5a11.8 11.8 0 1 0 10.2 11.7V17.6a14.9 14.9 0 0 0 8.7 2.8V14a8.6 8.6 0 0 1-6.6-3.4z"/></svg></span>
       <span><b>TikTok</b><div class="muted" style="font-size:12px">до $2 000 за одно видео</div></span>
+      <span class="go">›</span>
+    </button>
+    <button class="refbtn" data-sheet="ref">
+      <span class="reflogo">👥</span>
+      <span><b>Рефералы</b><div class="muted" style="font-size:12px">до $35 за друзей</div></span>
       <span class="go">›</span>
     </button>
     <div class="glass ttsoon"><span style="font-size:30px">▶️</span><span class="grow"><b>YouTube Shorts</b><div class="muted" style="font-size:12px">скоро</div></span></div>
@@ -817,6 +837,40 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
   </div>
   <div id="packs"></div>
   <div class="glass card row" style="margin:14px 0 0;gap:12px"><div style="font-size:30px">🎟️</div><div class="grow muted" style="font-size:13px">Есть промокод? Введи его во вкладке <b style="color:#fff">«Бонусы»</b></div><button class="gbtn sbtn" data-tab="bonus" id="wPromo">Ввести</button></div>
+</div></div>
+
+<div class="sheet" id="sh-ref"><div class="bd"></div><div class="body glass">
+  <div class="grab"></div>
+  <h3>👥 Рефералы</h3>
+  <div class="muted">Приглашай друзей в PUKI и получай бонусы на баланс</div>
+
+  <div class="lbl" style="margin-top:16px;font-size:14px;color:#fff">🎁 Награды</div>
+  <div class="tiers">
+    <div class="tier"><div class="n">5 друзей</div><div class="usd">$10</div><div class="muted" style="font-size:11px">на баланс</div><div class="pb"><i id="refPb5" style="width:0"></i></div></div>
+    <div class="tier best"><div class="n">10 друзей</div><div class="usd">$25</div><div class="muted" style="font-size:11px">ещё на баланс</div><div class="pb"><i id="refPb10" style="width:0"></i></div></div>
+  </div>
+  <div class="muted" style="margin-top:8px;font-size:12px">Награды складываются: за 10 друзей получишь $10 + $25 = <b style="color:#fff">$35</b>. Засчитано друзей: <b style="color:#fff" id="refCnt">0</b></div>
+
+  <div class="lbl" style="margin-top:18px;font-size:14px;color:#fff">🔗 Твоя ссылка</div>
+  <div class="reflink"><code id="refLink"></code><button class="ghostbtn" id="refCopy">Копировать</button></div>
+  <button class="gbtn cta" id="refShare">📨 Пригласить друзей</button>
+
+  <div class="lbl" style="margin-top:18px;font-size:14px;color:#fff">✅ Условия</div>
+  <ol class="rules">
+    <li>Друг должен <b>впервые</b> открыть PUKI по <b>твоей ссылке</b>. Если он уже заходил раньше, он не засчитается.</li>
+    <li>Друг засчитывается, когда сыграет <b>минимум 10 игр</b> в течение <b>7 дней</b> после первого входа.</li>
+    <li>Только <b>реальные</b> аккаунты Telegram: не боты, не пустые и не твои вторые аккаунты.</li>
+    <li>Каждая награда выдаётся <b>один раз</b>: $10 за 5 друзей и ещё $25 за 10 друзей.</li>
+    <li>Бонус зачисляется на баланс после проверки, обычно <b>до 48 часов</b>.</li>
+  </ol>
+
+  <div class="lbl" style="margin-top:14px;font-size:14px;color:#fff">🚫 Запрещено</div>
+  <ul class="rules no">
+    <li>Приглашать самого себя или регистрировать фейковые аккаунты.</li>
+    <li>Спамить ссылкой в чужих чатах и комментариях.</li>
+    <li>Покупать приглашения или использовать боты.</li>
+  </ul>
+  <div class="muted" style="margin-top:6px;font-size:12px">При нарушении бонусы аннулируются, а участие в программе может быть закрыто.</div>
 </div></div>
 
 <div class="sheet" id="sh-tiktok"><div class="bd"></div><div class="body glass">
@@ -1104,6 +1158,34 @@ document.querySelectorAll('.back').forEach(b => b.onclick = () => closeGame());
 /* ---------- заработок: заявка за TikTok ---------- */
 // ник аккаунта, который принимает заявки (без @). Пусто — заявки отключены.
 const EARN_ADMIN = '';
+
+/* ---------- рефералы ---------- */
+// ссылка открывает мини-апп с параметром ref_<ID>; для этого в @BotFather должен быть включён Main Mini App
+const BOT_USERNAME = 'PukiUPbot';
+const REF_TIERS = [{ n: 5, usd: 10 }, { n: 10, usd: 25 }];
+const refLink = () => `https://t.me/${BOT_USERNAME}?startapp=ref_${profileId()}`;
+// кто пригласил: запоминаем один раз при первом входе (пригодится, когда появится сервер)
+(() => {
+  const sp = tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param;
+  const m = sp && /^ref_(\d{7})$/.exec(sp);
+  if (!m) return;
+  setTimeout(() => { if (!S.refBy && m[1] !== profileId() && !S.played){ S.refBy = m[1]; save() } }, 1500);
+})();
+function renderRef(){
+  const cnt = S.refCount || 0;
+  $('refCnt').textContent = cnt;
+  $('refLink').textContent = refLink();
+  $('refPb5').style.width = Math.min(100, cnt / 5 * 100) + '%';
+  $('refPb10').style.width = Math.min(100, cnt / 10 * 100) + '%';
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-sheet="ref"]')) setTimeout(renderRef, 0) });
+$('refCopy').onclick = () => copyText(refLink());
+$('refShare').onclick = () => {
+  const text = '🎰 Залетай в PUKI — мини-казино прямо в Telegram! Мины, блэкджек, ракета и кейсы с NFT 🎁';
+  const url = `https://t.me/share/url?url=${encodeURIComponent(refLink())}&text=${encodeURIComponent(text)}`;
+  if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank');
+  haptic('light');
+};
 $('ttType').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; $('ttType').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); haptic('tick') });
 $('ttSend').onclick = () => {
   const link = $('ttLink').value.trim();

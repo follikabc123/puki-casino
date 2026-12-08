@@ -1187,9 +1187,32 @@ function depList(){
 const PAY_ADDR = 'TVh3vPrrgp6DnyqA3eVYyeMby4RsKvvRss';
 const payUsdt = () => (Math.ceil(depUsdt * 100 - 1e-7) / 100).toFixed(2);
 const payLink = () => `tron:${PAY_ADDR}?amount=${payUsdt()}&token=USDT`;
+
+// уникальный ID профиля: 7 цифр, стабильные для Telegram-аккаунта, случайные для гостя
+function profileId(){
+  const uid = (typeof user !== 'undefined' && user && user.id) ? String(user.id) : '';
+  if (uid){
+    let h = 0x811c9dc5;
+    const s = uid + ':pukikozina';
+    for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193) >>> 0;
+    h ^= h >>> 16; h = Math.imul(h, 0x7feb352d) >>> 0;
+    h ^= h >>> 15; h = Math.imul(h, 0x846ca68b) >>> 0;
+    h ^= h >>> 16;
+    h = h >>> 0;
+    return String(1000000 + (h % 9000000));
+  }
+  const KEY = 'pkpid.guest';
+  let id = null;
+  try { id = localStorage.getItem(KEY) } catch (e) {}
+  if (!id || !/^\d{7}$/.test(id)){
+    id = String(1000000 + Math.floor(Math.random() * 9000000));
+    try { localStorage.setItem(KEY, id) } catch (e) {}
+  }
+  return id;
+}
 $('depList').addEventListener('click', e => {
   const b = e.target.closest('[data-dc]'); if (!b) return; depPick = b.dataset.dc; depList(); haptic('tick');
-  $('payV').textContent = payUsdt() + ' USDT'; $('paySum').textContent = payUsdt() + ' USDT'; $('payAddr').textContent = PAY_ADDR; $('payId').textContent = user ? user.id : '—';
+  $('payV').textContent = payUsdt() + ' USDT'; $('paySum').textContent = payUsdt() + ' USDT'; $('payAddr').textContent = PAY_ADDR; $('payId').textContent = profileId();
   const qr = $('payQrImg'), open = $('payOpen');
   if (qr) qr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=0&data=' + encodeURIComponent(payLink());
   if (open) open.href = payLink();
@@ -1201,7 +1224,7 @@ function copyText(t){
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(String(t)).then(done, () => fallback()); else fallback();
   function fallback(){ const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); try{ document.execCommand('copy'); done() }catch(e){} a.remove() }
 }
-$('dep3').addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (!b) return; copyText({ sum: payUsdt(), addr: PAY_ADDR, id: user ? user.id : '' }[b.dataset.copy]) });
+$('dep3').addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (!b) return; copyText({ sum: payUsdt(), addr: PAY_ADDR, id: profileId() }[b.dataset.copy]) });
 $('depBack').onclick = () => { $('dep1').hidden = false; $('dep2').hidden = true; haptic('tick') };
 document.addEventListener('curchange', () => { if (sheet !== 'wallet') return; depLabels(); if (!$('dep2').hidden) depList() });
 function renderPacks(){
@@ -1359,8 +1382,9 @@ function avatarHTML(){
   return esc(((user && user.first_name) || 'P')[0].toUpperCase());
 }
 $('avaTop').innerHTML = $('avaBig').innerHTML = avatarHTML();
-if (user){ $('pName').textContent = [user.first_name, user.last_name].filter(Boolean).join(' '); $('pUser').textContent = user.username ? '@' + user.username : ''; $('pIdV').textContent = user.id; $('pId').hidden = false }
-$('pId').onclick = () => user && copyText(user.id);
+if (user){ $('pName').textContent = [user.first_name, user.last_name].filter(Boolean).join(' '); $('pUser').textContent = user.username ? '@' + user.username : '' }
+$('pIdV').textContent = profileId(); $('pId').hidden = false;
+$('pId').onclick = () => copyText(profileId());
 // Telegram ID админов: им видна админка и тестовый экран оплаты
 const ADMIN_IDS = [1756523081];
 const isAdmin = () => !!(user && ADMIN_IDS.includes(user.id));

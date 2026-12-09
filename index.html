@@ -538,10 +538,9 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 #g-up #upArc{filter:drop-shadow(0 0 8px rgba(255,210,63,.55))}
 #g-up .wglow{background:radial-gradient(circle,rgba(255,210,63,.16),transparent 65%)}
 #g-up .wheel-c small{color:#ffd23f}
-#g-up #upLights circle{animation:upblink 1.2s ease-in-out infinite}
-#g-up #upLights circle:nth-child(3n+1){animation-delay:-.4s}#g-up #upLights circle:nth-child(3n+2){animation-delay:-.8s}
-#g-up .wheel.spin #upLights circle{animation-duration:.35s}
-@keyframes upblink{0%,100%{opacity:1}50%{opacity:.3}}
+#g-up #upLights .bl{animation:upblink 2.4s ease-in-out infinite}
+#g-up .wheel.spin #upLights .bl{animation-duration:.5s!important}
+@keyframes upblink{0%,100%{opacity:1}50%{opacity:.45}}
 #g-up .uphist i.w{background:rgba(61,220,151,.15);color:#5dffa2;border-color:rgba(61,220,151,.45)}
 #g-up .seg button.on{background:linear-gradient(135deg,#c5ff3d,#5dffa2)}
 #g-up #upBtn{background:linear-gradient(135deg,#ff4d6a,#d4324f 55%,#a3122f);color:#fff;border:0;box-shadow:0 10px 26px rgba(212,50,79,.45),inset 0 1px 0 rgba(255,255,255,.45);position:relative;overflow:visible}
@@ -584,47 +583,17 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 .pdbtns .cta small{display:block;font:600 11px Inter;opacity:.75;margin-top:2px}
 #pdDiff button{font-size:12px;padding:9px 0}
 
-/* перебежка — премиальное оформление */
-#g-poop{background:radial-gradient(ellipse 90% 40% at 50% 30%,rgba(233,201,121,.08),transparent 70%),linear-gradient(180deg,#0b1020 0%,#070a14 60%,#04060c 100%)}
-#g-poop .ghead.glass{background:linear-gradient(135deg,rgba(24,30,48,.9),rgba(10,13,24,.9));border:1px solid rgba(233,201,121,.25);box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
-#g-poop .ghead h2{letter-spacing:.5px;background:linear-gradient(135deg,#fff3d1,#e9c979 50%,#c69a4a);-webkit-background-clip:text;background-clip:text;color:transparent}
-#g-poop .poopbox{border:1px solid rgba(233,201,121,.35)!important;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 20px 44px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.04)!important;border-radius:22px}
-#g-poop #pdDiff{background:rgba(10,13,24,.8);border:1px solid rgba(233,201,121,.18);border-radius:16px;padding:4px;gap:4px}
-#g-poop #pdDiff button{background:transparent;border:0;box-shadow:none;color:rgba(235,225,200,.6);font-weight:700;font-size:12.5px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px}
-#g-poop #pdDiff button i{width:6px;height:6px;border-radius:50%;background:#6ee7aa;box-shadow:0 0 6px currentColor}
-#g-poop #pdDiff button[data-d="1"] i{background:#e9c979}#g-poop #pdDiff button[data-d="2"] i{background:#f08a4b}#g-poop #pdDiff button[data-d="3"] i{background:#e0465e}
-#g-poop #pdDiff button.on{background:linear-gradient(180deg,rgba(233,201,121,.18),rgba(233,201,121,.06));color:#f6e7c1;box-shadow:inset 0 0 0 1px rgba(233,201,121,.45)}
-#g-poop .panel.glass{background:linear-gradient(165deg,rgba(22,28,46,.92),rgba(8,10,20,.95));border:1px solid rgba(233,201,121,.2);box-shadow:0 14px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05)}
-#g-poop .lbl{color:rgba(235,225,200,.55)}
-#g-poop .bet input{background:rgba(0,0,0,.4);border-color:rgba(233,201,121,.2)}
-#g-poop .bet button{background:rgba(233,201,121,.06);border-color:rgba(233,201,121,.2);color:#efe2bf;box-shadow:none}
-#g-poop #pdGo{background:linear-gradient(135deg,#fff1c4 0%,#e9c979 40%,#b8893a 100%);color:#21160a;border:0;box-shadow:0 10px 26px rgba(233,201,121,.25),inset 0 1px 0 rgba(255,255,255,.6)}
-#g-poop #pdGo small{color:#3a2a10;opacity:.8}
-#g-poop #pdCash{background:linear-gradient(135deg,#1f6b4f,#0f3e2d);color:#e6fff2;border:1px solid rgba(110,231,170,.45);box-shadow:0 10px 26px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.15)}
-#g-poop .pdover{background:radial-gradient(circle,rgba(5,7,14,.85),rgba(5,7,14,.35) 70%)}
-#g-poop .pdover.w b{background:linear-gradient(135deg,#fff1c4,#e9c979 50%,#c69a4a);-webkit-background-clip:text;background-clip:text;color:transparent}
-#g-poop .pdover small{color:#efe2bf}
-#g-poop .gbtn::after{display:none}
-/* мины — новогоднее оформление */
-#g-mines{background:radial-gradient(ellipse 70% 40% at 15% 25%,rgba(255,77,106,.16),transparent 70%),radial-gradient(ellipse 70% 40% at 85% 60%,rgba(61,220,151,.14),transparent 70%),radial-gradient(ellipse at 50% 0%,#14204a 0%,#0a1130 45%,#050816 100%)}
-#g-mines .panel{position:relative;overflow:visible}
-#g-mines .panel::before{content:"";position:absolute;left:10px;right:10px;top:-7px;height:14px;pointer-events:none;z-index:2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M0 14 C6 6 14 4 22 7 C30 1 44 1 52 6 C60 3 70 3 78 8 C88 2 104 1 112 6 C120 3 132 3 140 7 C150 1 166 2 174 7 C182 4 194 5 200 14 Z' fill='%23f4f8ff'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
-#g-mines .mboard{padding-top:26px}
-.mgarland{position:absolute;left:14px;right:14px;top:8px;height:14px;pointer-events:none;background:radial-gradient(circle,#ff4d6a 3px,transparent 4px) 0 0/40px 14px repeat-x,radial-gradient(circle,#ffd23f 3px,transparent 4px) 10px 4px/40px 14px repeat-x,radial-gradient(circle,#5dffa2 3px,transparent 4px) 20px 0/40px 14px repeat-x,radial-gradient(circle,#4dc3ff 3px,transparent 4px) 30px 4px/40px 14px repeat-x;animation:mglow 1.2s steps(2) infinite}
-.mgarland::before{content:"";position:absolute;inset:0 0 auto;height:10px;border-bottom:1px solid rgba(255,255,255,.25);border-radius:0 0 50% 50%/0 0 100% 100%}
-@keyframes mglow{50%{filter:brightness(1.6) drop-shadow(0 0 4px rgba(255,255,255,.6))}}
-#g-mines .cell{position:relative;overflow:hidden;background:linear-gradient(160deg,#2f6fd8,#1a3f8f);border:1px solid rgba(190,220,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.25),0 4px 10px rgba(0,0,0,.3)}
-#g-mines .cell:not(.gem):not(.bomb):not(.dim)::before{content:"❄";position:absolute;inset:0;display:grid;place-items:center;font-size:20px;color:rgba(230,242,255,.55)}
-#g-mines .cell::after{content:"";position:absolute;left:-2px;right:-2px;top:-2px;height:28%;background:#f4f8ff;border-radius:0 0 40% 50%/0 0 100% 100%;opacity:.9;pointer-events:none}
-#g-mines .cell:not(:disabled):not(.gem):hover{filter:brightness(1.15)}
-#g-mines .cell.gem{background:linear-gradient(160deg,#2fb36a,#11663a);border-color:#5dffa2;box-shadow:0 0 14px rgba(93,255,162,.45),inset 0 1px 0 rgba(255,255,255,.4)}
-#g-mines .cell.bomb{background:linear-gradient(160deg,#e0283f,#7a0c1e);border-color:#ff8fa3;box-shadow:0 0 16px rgba(255,77,106,.55)}
-#g-mines .cell.gem::after,#g-mines .cell.bomb::after{opacity:.5}
-#g-mines .cell.dim{opacity:.45}
-#g-mines .info b{color:#ffd23f}
-#g-mines #mCount button.on{background:linear-gradient(135deg,#ff4d6a,#d4324f);color:#fff}
-#g-mines #mBtn{background:linear-gradient(135deg,#ff4d6a,#d4324f 55%,#a3122f);color:#fff;border:0;box-shadow:0 10px 24px rgba(212,50,79,.4),inset 0 1px 0 rgba(255,255,255,.45)}
-#g-mines #mBtn.green{background:linear-gradient(135deg,#3ddc97,#1f9a5f);color:#04230f;box-shadow:0 10px 24px rgba(61,220,151,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+/* перебежка — новогоднее оформление */
+#g-poop{background:radial-gradient(ellipse 70% 40% at 15% 25%,rgba(255,77,106,.13),transparent 70%),radial-gradient(ellipse 70% 40% at 85% 60%,rgba(61,220,151,.11),transparent 70%),radial-gradient(ellipse at 50% 0%,#14204a 0%,#0a1130 45%,#050816 100%)}
+#g-poop .panel{position:relative;overflow:visible}
+#g-poop .panel::before{content:"";position:absolute;left:10px;right:10px;top:-7px;height:14px;pointer-events:none;z-index:2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M0 14 C6 6 14 4 22 7 C30 1 44 1 52 6 C60 3 70 3 78 8 C88 2 104 1 112 6 C120 3 132 3 140 7 C150 1 166 2 174 7 C182 4 194 5 200 14 Z' fill='%23f4f8ff'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+#g-poop .poopbox{border:1.5px solid rgba(200,225,255,.35)!important;box-shadow:0 14px 34px rgba(0,0,0,.45)!important}
+#g-poop #pdDiff button{display:flex;align-items:center;justify-content:center;gap:6px}
+#g-poop #pdDiff button i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px #4ade80}
+#g-poop #pdDiff button[data-d="1"] i{background:#facc15;box-shadow:0 0 6px #facc15}#g-poop #pdDiff button[data-d="2"] i{background:#fb923c;box-shadow:0 0 6px #fb923c}#g-poop #pdDiff button[data-d="3"] i{background:#ef4444;box-shadow:0 0 6px #ef4444}
+#g-poop #pdGo{background:linear-gradient(135deg,#ff4d6a,#d4324f 55%,#a3122f);color:#fff;border:0;box-shadow:0 10px 24px rgba(212,50,79,.4),inset 0 1px 0 rgba(255,255,255,.45)}
+#g-poop #pdGo small{color:#fff;opacity:.8}
+#g-poop #pdCash{background:linear-gradient(135deg,#3ddc97,#1f9a5f);color:#04230f;border:0}
 /* полёт — новогоднее оформление */
 #g-flight{background:radial-gradient(ellipse 70% 40% at 15% 25%,rgba(255,77,106,.14),transparent 70%),radial-gradient(ellipse 70% 40% at 85% 60%,rgba(61,220,151,.12),transparent 70%),radial-gradient(ellipse at 50% 0%,#14204a 0%,#0a1130 45%,#050816 100%)}
 #g-flight .panel,#g-flight .fhud{position:relative;overflow:visible}
@@ -1044,8 +1013,8 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 
 <!-- ============ GAME SCREENS ============ -->
 <section class="gscreen" id="g-mines"><div class="inner">
-  <div class="ghead glass"><button class="back">←</button><h2>🎄 Мины</h2><div class="balpill"><span class="chip"></span><span class="balv">0</span></div></div>
-  <div class="panel glass mboard"><div class="mgarland" aria-hidden="true"></div><div class="mgrid" id="mGrid"></div>
+  <div class="ghead glass"><button class="back">←</button><h2>💎 Мины</h2><div class="balpill"><span class="chip"></span><span class="balv">0</span></div></div>
+  <div class="panel glass"><div class="mgrid" id="mGrid"></div>
     <div class="info"><span>Множитель: <b id="mMult">×1.00</b></span><span>Следующая: <b id="mNext">—</b></span></div></div>
   <div class="panel glass">
     <div class="lbl">Ставка</div><div class="bet" data-bet="mines"></div>
@@ -1120,7 +1089,7 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
   <div class="flightbox glass"><canvas id="fCanvas"></canvas></div>
   <div class="fhud glass"><div><small>Высота</small><b id="fAlt">0 м</b></div><div><small>Дистанция</small><b id="fDist">0 м</b></div><div><small>Множитель</small><b id="fMult">×1.00</b></div></div>
   <div class="panel glass">
-    <div class="lbl"><span>Ставка</span><span>Авианосец каждые 50 м · ÷2 делит выигрыш</span></div>
+    <div class="lbl"><span>Ставка</span><span>Авианосец каждые 200 м · посадка ×4.5</span></div>
     <div class="bet" data-bet="flight"></div>
     <div class="lbl" style="margin-top:12px">Скорость полёта</div>
     <div class="seg" id="fSpeed"><button data-s="1" class="on">🐢 ×1</button><button data-s="1.6">✈️ ×2</button><button data-s="2.4">⚡ ×3</button></div>
@@ -1177,7 +1146,7 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 </div></section>
 
 <section class="gscreen" id="g-poop"><div class="inner">
-  <div class="ghead glass"><button class="back">←</button><h2>Перебежка</h2><div class="balpill"><span class="chip"></span><span class="balv">0</span></div></div>
+  <div class="ghead glass"><button class="back">←</button><h2>🎄 Перебежка</h2><div class="balpill"><span class="chip"></span><span class="balv">0</span></div></div>
   <div class="seg" id="pdDiff" style="margin-bottom:10px"><button data-d="0" class="on"><i></i>Лёгкий</button><button data-d="1"><i></i>Средний</button><button data-d="2"><i></i>Сложный</button><button data-d="3"><i></i>Хард</button></div>
   <div class="poopbox glass"><canvas id="pdCanvas"></canvas><div class="pdover" id="pdOver"></div></div>
   <div class="panel glass" style="margin-top:12px">
@@ -2398,16 +2367,16 @@ const snow = (() => {
   }
   function pick(i){
     if (!active || open.has(i)) return;
-    if (bombs.has(i)){ cells[i].className = 'cell bomb'; cells[i].textContent = '🧨'; haptic('heavy'); haptic('err'); end(); pay(bet, 0, 'mines'); toast('Бум! −' + fmt(bet), 'l'); return }
-    open.add(i); cells[i].className = 'cell gem'; cells[i].textContent = '🎁'; cells[i].disabled = true; haptic('light'); info();
+    if (bombs.has(i)){ cells[i].className = 'cell bomb'; cells[i].textContent = '💣'; haptic('heavy'); haptic('err'); end(); pay(bet, 0, 'mines'); toast('Бум! −' + fmt(bet), 'l'); return }
+    open.add(i); cells[i].className = 'cell gem'; cells[i].textContent = '💎'; cells[i].disabled = true; haptic('light'); info();
     if (open.size === N - m) cashout();
   }
   function cashout(){ const k = open.size, win = bet * mult(k); end(); pay(bet, win, 'mines'); toast('Выигрыш ' + fmt(win) + ' 🎉', 'w'); if (mult(k) >= 3) confetti() }
   function end(){
     active = false; busy.mines = false;
     cells.forEach((c, i) => { c.disabled = true;
-      if (bombs.has(i) && !c.classList.contains('bomb')){ c.className = 'cell bomb dim'; c.textContent = '🧨' }
-      else if (!open.has(i) && !bombs.has(i)){ c.className = 'cell dim'; c.textContent = '🎁' } });
+      if (bombs.has(i) && !c.classList.contains('bomb')){ c.className = 'cell bomb dim'; c.textContent = '💣' }
+      else if (!open.has(i) && !bombs.has(i)){ c.className = 'cell dim'; c.textContent = '💎' } });
     bets.mines.lock(false); [...$('mCount').children].forEach(x => x.disabled = false);
     $('mBtn').classList.remove('green'); $('mBtn').textContent = 'Играть ещё'; $('mBtn').disabled = false;
     open.clear(); $('mMult').textContent = '×1.00';
@@ -2890,14 +2859,14 @@ const plinko = (() => {
 
 /* ======================= FLIGHT ======================= */
 // Новогодний полёт: самолёт снижается, игрушки «+/×» поднимают его и растят множитель,
-// мины «÷2» делят выигрыш пополам и роняют самолёт. Авианосцы стоят каждые 50 м (каждые 2 шага):
+// мины «÷2» делят выигрыш пополам и роняют самолёт. Авианосцы стоят каждые 200 м (каждые 8 шагов), посадка даёт ×4.5:
 // коснулся воды на авианосце — выигрыш, между ними — проигрыш. Параметры подобраны симуляцией → отдача ≈ 94%.
 const flight = (() => {
   const cv = $('fCanvas'), x = cv.getContext('2d');
   const BUB = [[0.1,'+',35],[0.25,'+',30],[0.5,'+',18],[1,'+',10],[1.5,'×',5],[2,'×',2]];
   const BTOT = BUB.reduce((a, b) => a + b[2], 0);
   const CFG = { pBub: .33, pDiv: .07 };
-  const DESC = .07, LIFT = .18, DROP = .15, TAKEOFF = 1.6, STEP_M = 25;
+  const DESC = .07, LIFT = .18, DROP = .15, TAKEOFF = 1.6, STEP_M = 25, EVERY = 8, LANDX = 4.5;   // авианосец каждые 8 шагов = 200 м, посадка ×4.5
   let Wd = 0, Hd = 0, speed = 1, R = null, bg = null, angS = 0;
   const flakes = Array.from({ length: 60 }, () => ({ x: Math.random(), y: Math.random(), z: Math.random(), w: Math.random() * 6 }));
   const LIGHTS = ['#ff4d6a', '#ffd23f', '#5dffa2', '#4dc3ff'];
@@ -2906,7 +2875,7 @@ const flight = (() => {
     let alt = .6, m = 1; const st = [{ arr: alt, aft: alt, m, e: null }];
     for (let n = 1; n < 400; n++){
       const arr = alt - DESC;
-      if (arr <= 0){ st.push({ arr: 0, aft: 0, m, e: null, end: n % 2 === 0 ? 'land' : 'sea' }); break }
+      if (arr <= 0){ st.push({ arr: 0, aft: 0, m, e: null, end: n % EVERY === 0 ? 'land' : 'sea' }); break }
       alt = arr; const r = Math.random(); let e = null;
       if (r < CFG.pDiv){ m = m / 2; e = { t: 'd', l: '÷2' }; alt = Math.max(.04, alt - DROP) }
       else if (r < CFG.pDiv + CFG.pBub){
@@ -2991,7 +2960,7 @@ const flight = (() => {
     x.restore();
   }
   function drawCarrier(cx, sea, sp, now, dist){
-    const w = sp * .72, h = 14, x0 = cx - w * .4, x1 = cx + w * .6;
+    const w = Wd * .26, h = 14, x0 = cx - w * .4, x1 = cx + w * .6;
     const hg = x.createLinearGradient(0, sea, 0, sea + h); hg.addColorStop(0, '#4b5b72'); hg.addColorStop(1, '#1b2533');
     x.fillStyle = hg; x.beginPath(); x.moveTo(x0, sea); x.lineTo(x1 + 7, sea); x.lineTo(x1 - 4, sea + h); x.lineTo(x0 + 6, sea + h); x.fill();
     x.fillStyle = '#b3132b'; x.fillRect(x0 + 5, sea + h - 4, x1 - x0 - 8, 3);
@@ -3011,7 +2980,7 @@ const flight = (() => {
     const tx = x0 + 9; x.fillStyle = '#1f8a4c'; x.beginPath(); x.moveTo(tx, sea - 17); x.lineTo(tx + 6, sea - 4); x.lineTo(tx - 6, sea - 4); x.fill();
     x.fillStyle = '#ffd23f'; star5(tx, sea - 17, 2.6); x.fill();
     // дистанция
-    x.font = '800 10px Inter'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = 'rgba(255,255,255,.75)'; x.fillText(dist + ' м', cx + w * .1, sea + h + 9);
+    x.font = '800 10px Inter'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = 'rgba(255,255,255,.75)'; x.fillText(dist + ' м', cx + w * .1, sea + h + 9); x.fillStyle = '#ffd23f'; x.font = '900 11px Inter'; x.fillText('ПОСАДКА ×' + LANDX, cx + w * .1, sea - 40);
   }
   function ornament(bx, by, e, now, i){
     bx += Math.sin(now / 700 + i) * 2;
@@ -3038,7 +3007,7 @@ const flight = (() => {
   }
   function draw(t, now){
     if (!bg) return;
-    const sea = Hd * .8, top = Hd * .2, sp = Wd * .34, px = Wd * .26, Y = a => sea - a * (sea - top), sc = Wd / 340;
+    const sea = Hd * .8, top = Hd * .2, sp = Wd * .22, px = Wd * .28, Y = a => sea - a * (sea - top), sc = Wd / 340;
     x.save();
     if (R && R.hit && now - R.hit < 300){ const k = 1 - (now - R.hit) / 300; x.translate((Math.random() - .5) * 8 * k, (Math.random() - .5) * 8 * k) }
     x.drawImage(bg, 0, 0, Wd, Hd);
@@ -3064,9 +3033,9 @@ const flight = (() => {
     // взлётная полоса
     const rx = px + (-TAKEOFF - t) * sp; x.fillStyle = '#2b3a4e'; x.fillRect(rx - sp * .9, sea - 4, sp * 1.9, 6); x.fillStyle = '#f4f8ff'; x.fillRect(rx - sp * .9, sea - 5, sp * 1.9, 1.6);
     for (let k = 0; k < 6; k++){ x.fillStyle = LIGHTS[k % 4]; x.beginPath(); x.arc(rx - sp * .8 + k * sp * .33, sea - 6, 1.8, 0, 7); x.fill() }
-    // авианосцы каждые 50 м
-    const i0 = Math.max(2, Math.floor(t) - 2), i1 = Math.floor(t) + Math.ceil(Wd / sp) + 3;
-    for (let i = i0 + (i0 % 2); i <= i1; i += 2) drawCarrier(px + (i - t) * sp, sea, sp, now, (i + 2) * STEP_M);
+    // авианосцы каждые 200 м
+    const i0 = Math.max(EVERY, Math.ceil((Math.floor(t) - 3) / EVERY) * EVERY), i1 = Math.floor(t) + Math.ceil(Wd / sp) + 3;
+    for (let i = i0; i <= i1; i += EVERY) drawCarrier(px + (i - t) * sp, sea, sp, now, i * STEP_M);
     let planeX = px, planeY = sea - 11 * sc, planeAng = 0;
     if (R){
       const st = R.st, L = st.length - 1;
@@ -3084,7 +3053,7 @@ const flight = (() => {
     const onGround = !R || t < -TAKEOFF + .3 || (R.done && R.win);
     if (!(R && R.done && R.splash && now - R.splash > 250)){
       drawPlane(planeX, planeY, R && R.done && R.win ? 0 : planeAng, now, sc * 1.2, onGround);
-      if (R && (!R.done || R.win)){ x.font = '800 14px Unbounded,Inter'; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.lineWidth = 3; x.strokeStyle = 'rgba(5,11,34,.7)'; const tx = fmt(R.bet * R.m);
+      if (R && (!R.done || R.win)){ x.font = '800 14px Unbounded,Inter'; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.lineWidth = 3; x.strokeStyle = 'rgba(5,11,34,.7)'; const tx = fmt(R.bet * R.m * (R.done && R.win ? LANDX : 1));
         x.strokeText(tx, planeX, planeY - 24 * sc); x.fillStyle = R.hit && now - R.hit < 600 ? '#ff8fa3' : '#fff'; x.fillText(tx, planeX, planeY - 24 * sc) }
     }
     if (R && R.splash){ const k = (now - R.splash) / 900; if (k < 1) for (let q = 0; q < 14; q++){ const an = Math.PI * (q / 13), d = k * 50; x.fillStyle = `rgba(210,240,255,${1 - k})`; x.beginPath(); x.arc(planeX + Math.cos(an) * d, sea - Math.sin(an) * d * 1.3 + k * k * 40, 3, 0, 7); x.fill() } }
@@ -3096,9 +3065,9 @@ const flight = (() => {
     x.restore();
   }
   function hud(t){
-    const a = R ? altAt(Math.min(t, R.st.length - 1)) : 0, d = Math.max(0, (t + 2) * STEP_M);
+    const a = R ? altAt(Math.min(t, R.st.length - 1)) : 0, d = Math.max(0, t * STEP_M);
     $('fAlt').textContent = (a * 120).toFixed(1) + ' м'; $('fDist').textContent = d.toFixed(0) + ' м';
-    $('fMult').textContent = '×' + (R ? R.m : 1).toFixed(2);
+    $('fMult').textContent = '×' + (R ? R.m * (R.done && R.win ? LANDX : 1) : 1).toFixed(2);
   }
   let idleOn = false;
   function idle(now){ if (R || game !== 'flight'){ idleOn = false; return } draw(-TAKEOFF, now); requestAnimationFrame(idle) }
@@ -3121,9 +3090,9 @@ const flight = (() => {
     draw(t, now); hud(t); requestAnimationFrame(loop);
   }
   function finish(){
-    const r = R, win = r.win ? r.bet * r.m : 0;
+    const r = R, win = r.win ? r.bet * r.m * LANDX : 0;
     pay(r.bet, win, 'flight');
-    if (r.win){ toast('Посадка на авианосец! ×' + r.m.toFixed(2) + ' → ' + M(win), 'w'); if (r.m >= 3) confetti() }
+    if (r.win){ toast('Посадка на авианосец! ×' + (r.m * LANDX).toFixed(2) + ' → ' + M(win), 'w'); confetti() }
     else toast('Мимо авианосца, упал в море 🌊 −' + M(r.bet), 'l');
     busy.flight = false; bets.flight.lock(false); [...$('fSpeed').children].forEach(b => b.disabled = false);
     $('fBtn').disabled = false; $('fBtn').textContent = 'Взлететь ещё';
@@ -3138,7 +3107,7 @@ const flight = (() => {
   };
   $('fSpeed').onclick = e => { const b = e.target.closest('[data-s]'); if (!b || busy.flight) return; speed = +b.dataset.s; [...$('fSpeed').children].forEach(k => k.classList.toggle('on', k === b)); haptic('tick') };
   addEventListener('resize', () => game === 'flight' && resize());
-  function mc(n){ let w = 0; for (let i = 0; i < n; i++){ const st = sim(), L = st[st.length - 1]; if (L.end === 'land') w += L.m } return w / n }
+  function mc(n){ let w = 0; for (let i = 0; i < n; i++){ const st = sim(), L = st[st.length - 1]; if (L.end === 'land') w += L.m * LANDX } return w / n }
   return { resize(){ resize(); startIdle() }, mc, CFG };
 })();
 
@@ -3151,10 +3120,27 @@ const upg = (() => {
   const gcase = () => CASES.find(c => c.id === 'nftboom');
   $('ticks').innerHTML = Array.from({ length: 72 }, (_, i) => { const a = i / 72 * Math.PI * 2, r1 = 116, r2 = i % 6 ? 121 : 126;
     return `<line x1="${130 + Math.sin(a) * r1}" y1="${130 - Math.cos(a) * r1}" x2="${130 + Math.sin(a) * r2}" y2="${130 - Math.cos(a) * r2}" stroke="rgba(255,255,255,${i % 6 ? .18 : .4})" stroke-width="${i % 6 ? 1 : 2}"/>` }).join('');
-  // гирлянда вокруг колеса
-  const LC = ['#ff4d6a', '#ffd23f', '#5dffa2', '#4dc3ff', '#d49bff'];
-  $('upLights').innerHTML = `<circle cx="130" cy="130" r="132" fill="none" stroke="rgba(245,230,168,.35)" stroke-width="1"/>` + Array.from({ length: 24 }, (_, i) => { const a = i / 24 * Math.PI * 2;
-    return `<circle cx="${(130 + Math.sin(a) * 132).toFixed(1)}" cy="${(130 - Math.cos(a) * 132).toFixed(1)}" r="4" fill="${LC[i % LC.length]}" style="filter:drop-shadow(0 0 4px ${LC[i % LC.length]})"/>` }).join('');
+  // гирлянда вокруг колеса: витой провод, патроны и стеклянные лампочки со свечением
+  (() => {
+    const LC = [['#ff3b4f', '#ffb3bb', '#8a0a18'], ['#ffc21a', '#fff1b0', '#a86a00'], ['#22d36b', '#b5ffd0', '#0a6b30'], ['#2f9bff', '#bfe2ff', '#0a3f8a'], ['#c06bff', '#ecd2ff', '#5a1a8f']];
+    const N = 24, RW = 131;
+    let defs = '<defs><filter id="ulBlur" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="3.2"/></filter>';
+    LC.forEach((c, i) => { defs += `<radialGradient id="ulG${i}" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#fffdf2"/><stop offset=".3" stop-color="${c[1]}"/><stop offset=".75" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>` });
+    defs += '</defs>';
+    // два скрученных провода
+    const wire = ph => { let d = ''; for (let k = 0; k <= 360; k++){ const a = k / 360 * Math.PI * 2, r = RW + Math.sin(a * N * 2 + ph) * 1.3; d += (k ? 'L' : 'M') + (130 + Math.sin(a) * r).toFixed(2) + ' ' + (130 - Math.cos(a) * r).toFixed(2) } return d + 'Z' };
+    let out = defs + `<path d="${wire(0)}" fill="none" stroke="#14301c" stroke-width="1.6"/><path d="${wire(Math.PI)}" fill="none" stroke="#1f4529" stroke-width="1.4"/>`;
+    for (let i = 0; i < N; i++){
+      const deg = i / N * 360, tilt = (i % 2 ? 1 : -1) * (8 + (i * 7) % 9), ci = i % LC.length, y0 = 130 - RW - 1, delay = -((i * 0.37) % 2.4).toFixed(2), dur = (2 + (i * 0.13) % 1.2).toFixed(2);
+      out += `<g transform="rotate(${deg} 130 130) rotate(${tilt} 130 ${y0 + 3})">`
+        + `<g class="bl" style="animation-delay:${delay}s;animation-duration:${dur}s"><circle cx="130" cy="${y0 - 6}" r="9" fill="${LC[ci][0]}" opacity=".55" filter="url(#ulBlur)"/>`
+        + `<path d="M127.4 ${y0} C126.2 ${y0 - 3} 125.8 ${y0 - 6.5} 127.8 ${y0 - 10} C129 ${y0 - 12} 131 ${y0 - 12} 132.2 ${y0 - 10} C134.2 ${y0 - 6.5} 133.8 ${y0 - 3} 132.6 ${y0} Z" fill="url(#ulG${ci})"/>`
+        + `<ellipse cx="129" cy="${y0 - 7.5}" rx=".8" ry="2" fill="#fff" opacity=".8"/></g>`
+        + `<rect x="127.1" y="${y0 - .5}" width="5.8" height="4.6" rx="1" fill="#1d3d26"/><rect x="127.6" y="${y0}" width="1.2" height="3.6" fill="#3f6e4b" opacity=".8"/>`
+        + `</g>`;
+    }
+    $('upLights').innerHTML = out;
+  })();
   // шанс для подарка: ставка × 0.94 / цена подарка
   const giftChance = (i, bet) => RTP * bet / gcase().prizes[i];
   function renderGifts(){
@@ -3284,7 +3270,7 @@ const poop = (() => {
     { n:'Хард',    a:.35, b:.030, cap:.75, lanes:12 },
   ];
   let diff = 0, lanes = [], W = 0, Hh = 0, LW = 0, SW = 0, camX = 0, run = null, cars = [], nextSpawn = 0, loopOn = false, splat = null;
-  const CAR_COLORS = [['#14161c','#050608','#4a5060'],['#e8e6e1','#a9a7a2','#ffffff'],['#5a0e1c','#2a050c','#a8364c'],['#14223f','#070d1c','#3f5a8f'],['#b89c6a','#6e5a36','#f3e3b8'],['#2b3a33','#121a16','#5f7a6c']];
+  const CAR_COLORS = [['#14161c','#050608','#4a5060'],['#e8e6e1','#a9a7a2','#ffffff'],['#7a1020','#3a0610','#c0485c'],['#1c3466','#0a1430','#4f74b8'],['#8a8f98','#4a4e56','#d0d4da'],['#2b4a3a','#122019','#5f8a72']];
   function build(){
     const d = DIFF[diff]; let surv = 1; lanes = [];
     for (let k = 0; k < d.lanes; k++){ const q = Math.min(d.cap, d.a + d.b * k); surv *= 1 - q; lanes.push({ q, m: Math.floor(RTP / surv * 100) / 100 }) }
@@ -3315,158 +3301,166 @@ const poop = (() => {
     draw(now); requestAnimationFrame(loop);
   }
   function rr(px, py, w, h, r){ x.beginPath(); x.moveTo(px + r, py); x.arcTo(px + w, py, px + w, py + h, r); x.arcTo(px + w, py + h, px, py + h, r); x.arcTo(px, py + h, px, py, r); x.arcTo(px, py, px + w, py, r); x.closePath() }
-  // ===== премиальная отрисовка: зимний ночной бульвар =====
+  // ===== новогодняя реалистичная отрисовка: заснеженная улица ночью =====
   const hs = (k, n) => { const v = Math.sin(k * 127.1 + n * 311.7) * 43758.5453; return v - Math.floor(v) };
-  const GOLD = '#e9c979', GOLD2 = '#b8893a', WARM = 'rgba(255,214,150,';
-  const flakes = Array.from({ length: 55 }, () => ({ x: Math.random(), y: Math.random(), z: Math.random(), w: Math.random() * 6 }));
-  let steam = [], asph = null;
-  function asphalt(){ // текстура асфальта, рисуется один раз
-    const c = document.createElement('canvas'); c.width = c.height = 160; const g = c.getContext('2d');
-    g.fillStyle = '#10141f'; g.fillRect(0, 0, 160, 160);
-    for (let i = 0; i < 1400; i++){ const v = Math.random(); g.fillStyle = v < .5 ? `rgba(255,255,255,${Math.random() * .045})` : `rgba(0,0,0,${Math.random() * .25})`; g.fillRect(Math.random() * 160, Math.random() * 160, 1 + Math.random() * 1.5, 1 + Math.random() * 1.5) }
-    return x.createPattern(c, 'repeat');
+  const BULBS = [['#ff3b4f', '#ffb3bb', '#8a0a18'], ['#ffc21a', '#fff1b0', '#a86a00'], ['#22d36b', '#b5ffd0', '#0a6b30'], ['#2f9bff', '#bfe2ff', '#0a3f8a'], ['#ff8a1f', '#ffd9b0', '#8a3a00']];
+  const flakes = Array.from({ length: 60 }, () => ({ x: Math.random(), y: Math.random(), z: Math.random(), w: Math.random() * 6 }));
+  let steam = [], asph = null, snowPat = null, firImg = null, firKey = '';
+  function noiseCanvas(base, n, light, dark){
+    const c = document.createElement('canvas'); c.width = c.height = 180; const g = c.getContext('2d');
+    g.fillStyle = base; g.fillRect(0, 0, 180, 180);
+    for (let i = 0; i < n; i++){ g.fillStyle = Math.random() < .5 ? `rgba(${light},${Math.random() * .08})` : `rgba(${dark},${Math.random() * .12})`; g.fillRect(Math.random() * 180, Math.random() * 180, 1 + Math.random() * 1.6, 1 + Math.random() * 1.6) }
+    return c;
   }
-  const gold = (x0, y0, x1, y1) => { const g = x.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, '#fff1c4'); g.addColorStop(.35, GOLD); g.addColorStop(.7, GOLD2); g.addColorStop(1, '#f3d991'); return g };
+  function bulb(bx, by, ang, ci, a){ // лампочка C7: свечение, стекло, патрон
+    const c = BULBS[ci % BULBS.length];
+    x.save(); x.translate(bx, by); x.rotate(ang);
+    x.globalAlpha = a; const gl = x.createRadialGradient(0, 6, 0, 0, 6, 13); gl.addColorStop(0, c[0] + 'aa'); gl.addColorStop(1, c[0] + '00'); x.fillStyle = gl; x.beginPath(); x.arc(0, 6, 13, 0, 7); x.fill();
+    const gg = x.createRadialGradient(-1, 5, .5, 0, 6, 6); gg.addColorStop(0, '#fffdf2'); gg.addColorStop(.35, c[1]); gg.addColorStop(.8, c[0]); gg.addColorStop(1, c[2]);
+    x.fillStyle = gg; x.beginPath(); x.moveTo(-2.4, 2); x.bezierCurveTo(-3.6, 5, -3.6, 8, -1.6, 10.5); x.bezierCurveTo(-.6, 11.8, .6, 11.8, 1.6, 10.5); x.bezierCurveTo(3.6, 8, 3.6, 5, 2.4, 2); x.fill();
+    x.globalAlpha = 1; x.fillStyle = '#1a3322'; x.fillRect(-2.6, -1.5, 5.2, 4); x.fillStyle = 'rgba(255,255,255,.25)'; x.fillRect(-2.1, -1, 1, 3);
+    x.restore();
+  }
+  function wire(x0, y0, x1, y1, sag, k, now, count){ // провисший витой провод с лампочками
+    const pt = t => [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t + sag * 4 * t * (1 - t)];
+    for (let s = 0; s < 2; s++){ x.strokeStyle = s ? '#22442c' : '#12261a'; x.lineWidth = s ? 1.1 : 1.5; x.beginPath();
+      for (let i = 0; i <= 30; i++){ const t = i / 30, [px, py] = pt(t); const o = Math.sin(t * 40 + s * Math.PI) * .8; i ? x.lineTo(px, py + o) : x.moveTo(px, py + o) } x.stroke() }
+    for (let i = 1; i < count; i++){ const t = i / count, [px, py] = pt(t), [qx, qy] = pt(t + .01), slope = Math.atan2(qy - py, qx - px);
+      const a = .55 + .45 * (Math.sin(now / 700 + i * 2.3 + k * 1.7) * .5 + .5); bulb(px, py, slope + (i % 2 ? .25 : -.25), i + k, a) }
+  }
+  function buildFir(h){
+    const c = document.createElement('canvas'), d = 2, w = Math.ceil(h * .8); c.width = w * d; c.height = Math.ceil(h * 1.05) * d; const g = c.getContext('2d'); g.scale(d, d);
+    const cx = w / 2, base = h * 1.0;
+    g.fillStyle = '#3b2616'; g.fillRect(cx - h * .03, base - h * .12, h * .06, h * .12);
+    // ярусы веток из множества «иголок»
+    for (let layer = 0; layer < 7; layer++){
+      const ly = base - h * .1 - layer * h * .12, lw = h * (.36 - layer * .045);
+      for (let n = 0; n < 160; n++){
+        const t = Math.random(), side = Math.random() < .5 ? -1 : 1, px = cx + side * lw * t, py = ly - h * .16 * (1 - t) + Math.random() * 4;
+        const len = 4 + Math.random() * 7, ang = Math.PI / 2 + side * (.9 + Math.random() * .5);
+        g.strokeStyle = `hsl(${140 + Math.random() * 15},${45 + Math.random() * 20}%,${10 + Math.random() * 14}%)`; g.lineWidth = 1 + Math.random();
+        g.beginPath(); g.moveTo(px, py); g.lineTo(px + Math.cos(ang) * len * .6, py + Math.sin(ang) * len * .5 - 1); g.stroke();
+      }
+      // снег на лапах
+      for (let n = 0; n < 26; n++){ const t = Math.random(), side = Math.random() < .5 ? -1 : 1, px = cx + side * lw * t * .95, py = ly - h * .16 * (1 - t) - 1;
+        g.fillStyle = `rgba(${235 + Math.random() * 20},${242 + Math.random() * 13},255,${.75 + Math.random() * .25})`; g.beginPath(); g.ellipse(px, py, 2 + Math.random() * 3.5, 1.2 + Math.random() * 1.2, side * .3, 0, 7); g.fill() }
+    }
+    firImg = { c, w, h: Math.ceil(h * 1.05) };
+  }
+  function drawFir(cx, base, h, now){
+    const key = Math.round(h); if (firKey !== key){ firKey = key; buildFir(h) }
+    x.fillStyle = 'rgba(40,60,90,.25)'; x.beginPath(); x.ellipse(cx, base + 2, h * .3, 5, 0, 0, 7); x.fill();
+    x.drawImage(firImg.c, cx - firImg.w / 2, base - h, firImg.w, firImg.h);
+    for (let i = 0; i < 18; i++){ const t = hs(i, 3), yy = base - h * (.16 + t * .7), span = h * .3 * (1 - t * .85), xx = cx + (hs(i, 7) - .5) * 2 * span, col = BULBS[i % 5][0], a = .5 + .5 * (Math.sin(now / 650 + i * 1.9) * .5 + .5);
+      x.globalAlpha = a; const g = x.createRadialGradient(xx, yy, 0, xx, yy, 7); g.addColorStop(0, col + 'cc'); g.addColorStop(1, col + '00'); x.fillStyle = g; x.beginPath(); x.arc(xx, yy, 7, 0, 7); x.fill();
+      x.fillStyle = '#fffbe8'; x.beginPath(); x.arc(xx, yy, 1.3, 0, 7); x.fill() }
+    x.globalAlpha = 1;
+    const sy = base - h * .97, sg = x.createRadialGradient(cx, sy, 0, cx, sy, 16); sg.addColorStop(0, 'rgba(255,230,150,.7)'); sg.addColorStop(1, 'rgba(255,230,150,0)'); x.fillStyle = sg; x.beginPath(); x.arc(cx, sy, 16, 0, 7); x.fill();
+    x.fillStyle = '#ffd86b'; x.beginPath(); for (let i = 0; i < 10; i++){ const a = i / 10 * Math.PI * 2 - Math.PI / 2, r = i % 2 ? 2.6 : 6; x.lineTo(cx + Math.cos(a) * r, sy + Math.sin(a) * r) } x.fill();
+  }
+  function lamp(lx, top){
+    x.strokeStyle = '#20252f'; x.lineWidth = 3.5; x.beginPath(); x.moveTo(lx, Hh); x.lineTo(lx, top); x.quadraticCurveTo(lx, top - 10, lx + 14, top - 10); x.stroke();
+    x.fillStyle = '#2a303c'; x.beginPath(); x.moveTo(lx + 8, top - 12); x.lineTo(lx + 22, top - 12); x.lineTo(lx + 19, top - 6); x.lineTo(lx + 11, top - 6); x.fill();
+    x.fillStyle = 'rgba(244,248,255,.9)'; x.fillRect(lx + 8, top - 13.5, 14, 2);
+    const cone = x.createLinearGradient(0, top - 6, 0, top + 120); cone.addColorStop(0, 'rgba(255,220,160,.22)'); cone.addColorStop(1, 'rgba(255,220,160,0)');
+    x.fillStyle = cone; x.beginPath(); x.moveTo(lx + 11, top - 6); x.lineTo(lx - 20, top + 120); x.lineTo(lx + 50, top + 120); x.lineTo(lx + 19, top - 6); x.fill();
+    const g = x.createRadialGradient(lx + 15, top - 6, 0, lx + 15, top - 6, 26); g.addColorStop(0, 'rgba(255,230,180,.6)'); g.addColorStop(1, 'rgba(255,230,180,0)'); x.fillStyle = g; x.beginPath(); x.arc(lx + 15, top - 6, 26, 0, 7); x.fill();
+  }
   function drawCar(cx, cy, c){
-    const w = LW * .48, h = LW * .92, r = w * .32;
-    // фары на асфальте
-    const g = x.createLinearGradient(0, cy + h / 2, 0, cy + h / 2 + 90); g.addColorStop(0, 'rgba(255,240,210,.32)'); g.addColorStop(1, 'rgba(255,240,210,0)');
-    x.fillStyle = g; x.beginPath(); x.moveTo(cx - w * .38, cy + h / 2 - 4); x.lineTo(cx - w * .8, cy + h / 2 + 90); x.lineTo(cx + w * .8, cy + h / 2 + 90); x.lineTo(cx + w * .38, cy + h / 2 - 4); x.fill();
-    x.fillStyle = 'rgba(0,0,0,.5)'; rr(cx - w / 2 + 3, cy - h / 2 + 8, w, h, r); x.fill();
-    // кузов с бликом
+    const w = LW * .48, h = LW * .92, r = w * .3;
+    const g = x.createLinearGradient(0, cy + h / 2, 0, cy + h / 2 + 90); g.addColorStop(0, 'rgba(255,240,210,.3)'); g.addColorStop(1, 'rgba(255,240,210,0)');
+    x.fillStyle = g; x.beginPath(); x.moveTo(cx - w * .38, cy + h / 2 - 4); x.lineTo(cx - w * .85, cy + h / 2 + 90); x.lineTo(cx + w * .85, cy + h / 2 + 90); x.lineTo(cx + w * .38, cy + h / 2 - 4); x.fill();
+    x.fillStyle = 'rgba(0,0,0,.45)'; rr(cx - w / 2 + 3, cy - h / 2 + 8, w, h, r); x.fill();
     const b = x.createLinearGradient(cx - w / 2, 0, cx + w / 2, 0); b.addColorStop(0, c.c[1]); b.addColorStop(.28, c.c[0]); b.addColorStop(.5, c.c[2]); b.addColorStop(.72, c.c[0]); b.addColorStop(1, c.c[1]);
     x.fillStyle = b; rr(cx - w / 2, cy - h / 2, w, h, r); x.fill();
-    x.strokeStyle = 'rgba(255,255,255,.18)'; x.lineWidth = 1; rr(cx - w / 2 + .5, cy - h / 2 + .5, w - 1, h - 1, r); x.stroke();
-    // стёкла
     const gl = x.createLinearGradient(0, cy - h * .3, 0, cy + h * .2); gl.addColorStop(0, '#2a3550'); gl.addColorStop(1, '#070a12');
     x.fillStyle = gl; rr(cx - w / 2 + 5, cy + h * .04, w - 10, h * .2, 7); x.fill(); rr(cx - w / 2 + 6, cy - h * .34, w - 12, h * .14, 6); x.fill();
     x.fillStyle = 'rgba(255,255,255,.12)'; x.beginPath(); x.moveTo(cx - w / 2 + 8, cy + h * .22); x.lineTo(cx - w * .05, cy + h * .06); x.lineTo(cx + w * .05, cy + h * .06); x.lineTo(cx - w / 2 + 18, cy + h * .22); x.fill();
-    // крыша со снегом
-    x.fillStyle = 'rgba(0,0,0,.18)'; rr(cx - w / 2 + 6, cy - h * .2, w - 12, h * .24, 6); x.fill();
-    x.fillStyle = 'rgba(240,246,255,.9)'; x.beginPath(); x.ellipse(cx - w * .06, cy - h * .1, w * .3, h * .08, -.15, 0, 7); x.fill();
-    x.fillStyle = 'rgba(255,255,255,.55)'; x.beginPath(); x.ellipse(cx + w * .16, cy - h * .03, w * .12, h * .04, .2, 0, 7); x.fill();
-    // хром и фары
-    x.fillStyle = 'rgba(255,255,255,.55)'; x.fillRect(cx - w / 2 + 2, cy - h * .02, 1.5, h * .3); x.fillRect(cx + w / 2 - 3.5, cy - h * .02, 1.5, h * .3);
+    // снег на крыше и капоте
+    x.fillStyle = 'rgba(240,246,255,.92)'; x.beginPath(); x.ellipse(cx - w * .04, cy - h * .1, w * .32, h * .085, -.1, 0, 7); x.fill();
+    x.fillStyle = 'rgba(240,246,255,.6)'; x.beginPath(); x.ellipse(cx + w * .1, cy + h * .36, w * .22, h * .04, .1, 0, 7); x.fill();
     x.fillStyle = '#fff8e6'; x.shadowColor = '#fff3d0'; x.shadowBlur = 10; rr(cx - w / 2 + 4, cy + h / 2 - 6, w * .24, 3.5, 2); x.fill(); rr(cx + w / 2 - 4 - w * .24, cy + h / 2 - 6, w * .24, 3.5, 2); x.fill();
     x.fillStyle = '#ff2a3d'; x.shadowColor = '#ff2a3d'; rr(cx - w / 2 + 4, cy - h / 2 + 3, w * .26, 3, 1.5); x.fill(); rr(cx + w / 2 - 4 - w * .26, cy - h / 2 + 3, w * .26, 3, 1.5); x.fill(); x.shadowBlur = 0;
   }
-  function fir(cx, base, h, now){
-    x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); x.ellipse(cx, base + 2, h * .3, 5, 0, 0, 7); x.fill();
-    // кашпо
-    x.fillStyle = gold(cx - h * .1, 0, cx + h * .1, 0); x.beginPath(); x.moveTo(cx - h * .1, base - h * .1); x.lineTo(cx + h * .1, base - h * .1); x.lineTo(cx + h * .075, base); x.lineTo(cx - h * .075, base); x.fill();
-    for (let i = 0; i < 4; i++){ const ty = base - h * .1 - i * h * .19, tw = h * (.3 - i * .06);
-      const fg = x.createLinearGradient(cx - tw, 0, cx + tw, 0); fg.addColorStop(0, '#0c3a26'); fg.addColorStop(.45, '#17603f'); fg.addColorStop(1, '#08281a');
-      x.fillStyle = fg; x.beginPath(); x.moveTo(cx, ty - h * .3); x.quadraticCurveTo(cx + tw * .5, ty - h * .1, cx + tw, ty); x.quadraticCurveTo(cx, ty + 4, cx - tw, ty); x.quadraticCurveTo(cx - tw * .5, ty - h * .1, cx, ty - h * .3); x.fill();
-      x.fillStyle = 'rgba(235,244,255,.85)'; x.beginPath(); x.moveTo(cx - tw, ty); x.quadraticCurveTo(cx, ty - 5, cx + tw, ty); x.quadraticCurveTo(cx, ty + 3, cx - tw, ty); x.fill() }
-    // тёплые огни
-    for (let i = 0; i < 16; i++){ const t = hs(i, 3), yy = base - h * (.14 + t * .72), span = h * .28 * (1 - t * .85), xx = cx + (hs(i, 7) - .5) * 2 * span, a = .45 + .55 * Math.abs(Math.sin(now / 700 + i));
-      x.fillStyle = WARM + (a * .18) + ')'; x.beginPath(); x.arc(xx, yy, 3, 0, 7); x.fill(); x.fillStyle = `rgba(255,240,205,${a})`; x.beginPath(); x.arc(xx, yy, 1.2, 0, 7); x.fill() }
-    // шары
-    [[-.1, .35, '#8e1023'], [.12, .5, GOLD], [-.05, .62, '#8e1023'], [.08, .25, GOLD]].forEach(([dx, dy, col]) => { x.fillStyle = col; x.beginPath(); x.arc(cx + dx * h, base - dy * h, 3.2, 0, 7); x.fill(); x.fillStyle = 'rgba(255,255,255,.6)'; x.beginPath(); x.arc(cx + dx * h - 1, base - dy * h - 1, 1, 0, 7); x.fill() });
-    // звезда
-    const sy = base - h * .86, sr = h * .06; const sgl = x.createRadialGradient(cx, sy, 0, cx, sy, sr * 2.4); sgl.addColorStop(0, WARM + '.35)'); sgl.addColorStop(1, WARM + '0)'); x.fillStyle = sgl; x.beginPath(); x.arc(cx, sy, sr * 2.4, 0, 7); x.fill();
-    x.fillStyle = gold(cx - sr, sy - sr, cx + sr, sy + sr); x.beginPath(); for (let i = 0; i < 10; i++){ const a = i / 10 * Math.PI * 2 - Math.PI / 2, rr2 = i % 2 ? sr * .45 : sr; x.lineTo(cx + Math.cos(a) * rr2, sy + Math.sin(a) * rr2) } x.fill();
-  }
-  function bollard(bx, by){
-    x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); x.ellipse(bx, by + 2, 8, 3, 0, 0, 7); x.fill();
-    x.fillStyle = gold(bx - 4, 0, bx + 4, 0); rr(bx - 4, by - 22, 8, 22, 3); x.fill();
-    const bg2 = x.createRadialGradient(bx, by - 24, 0, bx, by - 24, 14); bg2.addColorStop(0, WARM + '.4)'); bg2.addColorStop(1, WARM + '0)'); x.fillStyle = bg2; x.beginPath(); x.arc(bx, by - 24, 14, 0, 7); x.fill(); x.fillStyle = '#fff2d2'; x.beginPath(); x.arc(bx, by - 24, 2.5, 0, 7); x.fill();
-  }
-  function lamp(lx, top){
-    const g = x.createRadialGradient(lx, top, 1, lx, top, 70); g.addColorStop(0, WARM + '.32)'); g.addColorStop(1, WARM + '0)'); x.fillStyle = g; x.beginPath(); x.arc(lx, top, 70, 0, 7); x.fill();
-    // отражение на мокром асфальте
-    const rg = x.createLinearGradient(0, top + 20, 0, Hh); rg.addColorStop(0, WARM + '0)'); rg.addColorStop(.6, WARM + '.08)'); rg.addColorStop(1, WARM + '0)'); x.fillStyle = rg; x.fillRect(lx - 14, top + 20, 28, Hh);
-    x.strokeStyle = '#1c2233'; x.lineWidth = 3; x.beginPath(); x.moveTo(lx, Hh); x.lineTo(lx, top + 6); x.stroke();
-    x.strokeStyle = gold(lx - 2, 0, lx + 2, 0); x.lineWidth = 1; x.beginPath(); x.moveTo(lx + 1, Hh); x.lineTo(lx + 1, top + 6); x.stroke();
-    x.fillStyle = gold(lx - 6, top - 8, lx + 6, top + 6); x.beginPath(); x.moveTo(lx - 6, top - 6); x.lineTo(lx + 6, top - 6); x.lineTo(lx + 4, top + 6); x.lineTo(lx - 4, top + 6); x.fill();
-    x.fillStyle = '#fff2d2'; x.beginPath(); x.arc(lx, top, 3, 0, 7); x.fill();
-  }
-  function pill(cx, y, txt, mode, font){ // mode: 0 обычная, 1 следующая, 2 пройдена
-    x.font = font; const w = x.measureText(txt).width + 26, h = 26;
-    if (mode === 1){ x.shadowColor = 'rgba(233,201,121,.6)'; x.shadowBlur = 16; x.fillStyle = gold(cx - w / 2, y, cx + w / 2, y + h) }
-    else x.fillStyle = mode === 2 ? 'rgba(20,60,44,.75)' : 'rgba(10,14,26,.7)';
-    rr(cx - w / 2, y, w, h, h / 2); x.fill(); x.shadowBlur = 0;
-    x.strokeStyle = mode === 1 ? 'rgba(255,245,215,.9)' : mode === 2 ? 'rgba(110,231,170,.55)' : 'rgba(233,201,121,.28)'; x.lineWidth = 1; rr(cx - w / 2 + .5, y + .5, w - 1, h - 1, h / 2); x.stroke();
-    x.fillStyle = mode === 1 ? '#2a1c05' : mode === 2 ? '#7cf0b6' : 'rgba(235,225,200,.7)'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, cx, y + h / 2 + .5);
-  }
-  function santaHat(){
-    const s = LW * .46; x.save(); x.rotate(-.18);
-    const hg = x.createLinearGradient(-s * .3, -s, s * .3, -s * .6); hg.addColorStop(0, '#b3132b'); hg.addColorStop(1, '#6d0716');
-    x.fillStyle = hg; x.beginPath(); x.moveTo(-s * .3, -s * .62); x.quadraticCurveTo(-s * .05, -s * 1.15, s * .38, -s * .98); x.quadraticCurveTo(s * .1, -s * .85, s * .3, -s * .62); x.fill();
-    x.fillStyle = '#f6f1e6'; rr(-s * .36, -s * .68, s * .72, s * .14, s * .07); x.fill();
-    x.beginPath(); x.arc(s * .4, -s * .98, s * .09, 0, 7); x.fill(); x.restore();
+  function pill(cx, y, txt, mode, font){
+    x.font = font; const w = x.measureText(txt).width + 24, h = 25;
+    x.fillStyle = mode === 1 ? 'rgba(255,255,255,.95)' : mode === 2 ? 'rgba(24,90,55,.85)' : 'rgba(8,12,24,.62)';
+    rr(cx - w / 2, y, w, h, h / 2); x.fill();
+    if (mode !== 1){ x.strokeStyle = mode === 2 ? 'rgba(110,231,170,.5)' : 'rgba(255,255,255,.14)'; x.lineWidth = 1; rr(cx - w / 2 + .5, y + .5, w - 1, h - 1, h / 2); x.stroke() }
+    x.fillStyle = mode === 1 ? '#0b1020' : mode === 2 ? '#a7f3c9' : 'rgba(255,255,255,.75)'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, cx, y + h / 2 + .5);
   }
   function draw(now){
-    const holeY = Hh * .56, R = LW * .28;
-    if (!asph) asph = asphalt();
-    x.fillStyle = '#0a0d17'; x.fillRect(0, 0, W, Hh);
+    const holeY = Hh * .56, R = LW * .27;
+    if (!asph){ asph = x.createPattern(noiseCanvas('#1b1f27', 2200, '255,255,255', '0,0,0'), 'repeat'); snowPat = x.createPattern(noiseCanvas('#dfe7f2', 1800, '255,255,255', '90,110,150'), 'repeat') }
+    x.fillStyle = '#0c0f16'; x.fillRect(0, 0, W, Hh);
     x.save(); x.translate(-camX, 0);
     const first = Math.max(0, Math.floor((camX - SW) / LW) - 1), last = Math.min(lanes.length - 1, first + Math.ceil(W / LW) + 2);
-    // асфальт
-    x.fillStyle = asph; x.fillRect(SW, 0, LW * (last + 2), Hh);
-    const sh = x.createLinearGradient(0, 0, 0, Hh); sh.addColorStop(0, 'rgba(30,40,70,.35)'); sh.addColorStop(.5, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.4)'); x.fillStyle = sh; x.fillRect(SW, 0, LW * (last + 2), Hh);
-    // колеи
-    for (let k = first; k <= last; k++){ const lx = laneX(k); x.fillStyle = 'rgba(0,0,0,.22)'; x.fillRect(lx - LW * .3, 0, LW * .1, Hh); x.fillRect(lx + LW * .2, 0, LW * .1, Hh) }
-    // тротуар — гранит под снегом
-    const sg = x.createLinearGradient(0, 0, SW, 0); sg.addColorStop(0, '#1a1f2e'); sg.addColorStop(1, '#232a3d'); x.fillStyle = sg; x.fillRect(-W, 0, SW + W, Hh);
-    x.strokeStyle = 'rgba(255,255,255,.05)'; x.lineWidth = 1;
-    for (let yy = 0; yy < Hh; yy += 34){ x.beginPath(); x.moveTo(-W, yy); x.lineTo(SW - 8, yy); x.stroke(); const o = (yy / 34) % 2 ? SW * .5 : SW * .25; x.beginPath(); x.moveTo(o, yy); x.lineTo(o, yy + 34); x.stroke() }
-    const sn = x.createLinearGradient(0, 0, SW, 0); sn.addColorStop(0, 'rgba(230,238,255,.0)'); sn.addColorStop(.7, 'rgba(230,238,255,.08)'); sn.addColorStop(1, 'rgba(230,238,255,.28)'); x.fillStyle = sn; x.fillRect(0, 0, SW, Hh);
-    // бордюр: камень + золотая кромка
-    x.fillStyle = '#2d3447'; x.fillRect(SW - 8, 0, 8, Hh); x.fillStyle = 'rgba(240,246,255,.7)'; x.fillRect(SW - 8, 0, 3, Hh);
-    x.fillStyle = gold(SW - 2, 0, SW, 0); x.fillRect(SW - 1.5, 0, 1.5, Hh);
-    fir(SW * .5, Hh * .4, Math.min(LW * .95, Hh * .27), now);
-    bollard(SW * .22, Hh * .9); bollard(SW * .72, Hh * .9);
-    // «СТАРТ»
-    x.font = '700 9px Inter'; x.fillStyle = 'rgba(233,201,121,.75)'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.save(); x.translate(SW / 2, Hh * .06); x.fillText('С Т А Р Т', 0, 0); x.fillStyle = 'rgba(233,201,121,.35)'; x.fillRect(-26, 8, 52, 1); x.restore();
+    const rx0 = SW, rx1 = SW + LW * (last + 2);
+    // асфальт + мокрый отблеск
+    x.fillStyle = asph; x.fillRect(rx0, 0, rx1 - rx0, Hh);
+    const sh = x.createLinearGradient(0, 0, 0, Hh); sh.addColorStop(0, 'rgba(40,55,90,.35)'); sh.addColorStop(.5, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.35)'); x.fillStyle = sh; x.fillRect(rx0, 0, rx1 - rx0, Hh);
+    // колеи со слякотью
+    for (let k = first; k <= last; k++){ const lx = laneX(k);
+      [-.25, .25].forEach(o => { const g = x.createLinearGradient(lx + o * LW - LW * .09, 0, lx + o * LW + LW * .09, 0); g.addColorStop(0, 'rgba(210,220,235,.10)'); g.addColorStop(.5, 'rgba(0,0,0,.18)'); g.addColorStop(1, 'rgba(210,220,235,.10)'); x.fillStyle = g; x.fillRect(lx + o * LW - LW * .09, 0, LW * .18, Hh) });
+      for (let i = 0; i < 18; i++){ x.fillStyle = `rgba(225,232,245,${.06 + hs(k, i) * .14})`; x.beginPath(); x.ellipse(lx - LW / 2 + hs(k, i + 20) * LW, hs(k, i + 40) * Hh, 1 + hs(k, i + 60) * 4, 1 + hs(k, i + 80) * 1.5, 0, 0, 7); x.fill() } }
     // разметка
-    x.strokeStyle = 'rgba(240,230,200,.22)'; x.lineWidth = 2; x.setLineDash([26, 20]); x.lineDashOffset = -(now / 14) % 46;
+    x.strokeStyle = 'rgba(235,235,225,.28)'; x.lineWidth = 2.5; x.setLineDash([24, 20]); x.lineDashOffset = -(now / 14) % 44;
     for (let k = first; k <= last + 1; k++){ const lx = SW + LW * k; if (k === 0) continue; x.beginPath(); x.moveTo(lx, 0); x.lineTo(lx, Hh); x.stroke() }
     x.setLineDash([]);
-    // заснеженные кромки дороги
+    // снежные отвалы у краёв дороги
     for (let k = first; k <= last; k++){ const l0 = SW + LW * k;
-      [0, Hh].forEach((y, j) => { const gg = x.createLinearGradient(0, y, 0, j ? y - 26 : y + 26); gg.addColorStop(0, 'rgba(230,238,255,.55)'); gg.addColorStop(1, 'rgba(230,238,255,0)'); x.fillStyle = gg; x.fillRect(l0, j ? y - 26 : y, LW, 26) }) }
-    // фонари между полосами
-    for (let k = first; k <= last + 1; k++){ if (k > 0 && k % 2 === 1) lamp(SW + LW * k, Hh * .27) }
-    // гирлянда — тёплые огоньки
-    const gy = Hh * .03, sag = Hh * .05;
-    for (let k = first; k <= last; k++){
-      const l0 = SW + LW * k;
-      x.strokeStyle = 'rgba(233,201,121,.25)'; x.lineWidth = 1; x.beginPath(); x.moveTo(l0, gy); x.quadraticCurveTo(l0 + LW / 2, gy + sag * 2, l0 + LW, gy); x.stroke();
-      for (let i = 1; i < 8; i++){ const t = i / 8, bx = l0 + LW * t, by = gy + sag * 4 * t * (1 - t) + 2, a = .5 + .5 * Math.abs(Math.sin(now / 900 + i * 1.3 + k * 2));
-        x.fillStyle = WARM + (a * .14) + ')'; x.beginPath(); x.arc(bx, by, 4, 0, 7); x.fill(); x.fillStyle = `rgba(255,240,205,${.55 + a * .45})`; x.beginPath(); x.arc(bx, by, 1.5, 0, 7); x.fill() }
-    }
+      [[0, 1], [Hh, -1]].forEach(([y, dir]) => { x.fillStyle = snowPat; x.beginPath(); x.moveTo(l0, y);
+        for (let i = 0; i <= 8; i++){ const px = l0 + LW * i / 8; x.lineTo(px, y + dir * (10 + hs(k, i + (dir > 0 ? 0 : 30)) * 10)) } x.lineTo(l0 + LW, y); x.closePath(); x.fill();
+        const g = x.createLinearGradient(0, y + dir * 22, 0, y); g.addColorStop(0, 'rgba(80,100,140,.35)'); g.addColorStop(1, 'rgba(80,100,140,0)'); x.fillStyle = g; x.fillRect(l0, Math.min(y, y + dir * 24), LW, 24) }) }
+    // тротуар в снегу
+    x.fillStyle = snowPat; x.fillRect(-W, 0, SW + W, Hh);
+    const sg = x.createLinearGradient(0, 0, SW, 0); sg.addColorStop(0, 'rgba(20,30,60,.35)'); sg.addColorStop(1, 'rgba(20,30,60,0)'); x.fillStyle = sg; x.fillRect(-W, 0, SW + W, Hh);
+    for (let i = 0; i < 7; i++){ const fy = Hh * (.98 - i * .07), fx = SW * (.42 + (i % 2) * .14); x.fillStyle = 'rgba(110,130,170,.3)'; x.beginPath(); x.ellipse(fx, fy, 3.2, 5.5, .1, 0, 7); x.fill(); x.beginPath(); x.ellipse(fx, fy - 7, 2.6, 2.4, 0, 0, 7); x.fill() }
+    // бордюр
+    x.fillStyle = '#5b6478'; x.fillRect(SW - 7, 0, 7, Hh); x.fillStyle = 'rgba(240,246,255,.85)'; x.fillRect(SW - 8, 0, 5, Hh);
+    for (let yy = 0; yy < Hh; yy += 30){ x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(SW - 7, yy, 7, 1) }
+    drawFir(SW * .5, Hh * .42, Math.min(LW * 1.15, Hh * .32), now);
+    x.font = '700 10px Inter'; x.fillStyle = 'rgba(40,55,90,.7)'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('СТАРТ', SW / 2, Hh * .05);
+    // фонари
+    for (let k = first; k <= last + 1; k++){ if (k > 0 && k % 2 === 1) lamp(SW + LW * k, Hh * .26) }
+    // гирлянды поперёк полос
+    for (let k = first; k <= last; k++){ const l0 = SW + LW * k; wire(l0, Hh * .02, l0 + LW, Hh * .02, Hh * .04, k, now, 6) }
     const cur = pos(), bet = run ? run.bet : bets.poop.get();
     for (let k = first; k <= last; k++){
       const lx = laneX(k), L = lanes[k], passed = k <= cur, nxt = k === cur + 1, fin = k === lanes.length - 1;
-      if (fin){ const l1 = SW + LW * (k + 1); for (let yy = 0; yy < Hh; yy += 8) for (let c = 0; c < 2; c++){ x.fillStyle = (yy / 8 + c) % 2 ? 'rgba(233,201,121,.8)' : '#0a0d17'; x.fillRect(l1 - 16 + c * 8, yy, 8, 8) } }
-      pill(lx, Hh * .14, fmt(bet * L.m), nxt ? 1 : passed ? 2 : 0, '700 13px Inter');
-      // бархатный канат на пройденных
+      if (fin){ const l1 = SW + LW * (k + 1); for (let yy = 0; yy < Hh; yy += 8) for (let c = 0; c < 2; c++){ x.fillStyle = (yy / 8 + c) % 2 ? 'rgba(240,240,240,.85)' : '#111'; x.fillRect(l1 - 16 + c * 8, yy, 8, 8) } }
+      pill(lx, Hh * .135, fmt(bet * L.m), nxt ? 1 : passed ? 2 : 0, '700 13px Inter');
+      // дорожный барьер на пройденных
       if (passed){
-        const by = Hh * .37, bw = LW * .62;
-        [lx - bw / 2, lx + bw / 2].forEach(px => { x.fillStyle = 'rgba(0,0,0,.4)'; x.beginPath(); x.ellipse(px, by + 22, 7, 2.5, 0, 0, 7); x.fill(); x.fillStyle = gold(px - 3, 0, px + 3, 0); x.fillRect(px - 2.5, by - 6, 5, 28); x.beginPath(); x.arc(px, by - 8, 4.5, 0, 7); x.fill(); x.fillRect(px - 6, by + 19, 12, 3) });
-        const rg = x.createLinearGradient(0, by - 4, 0, by + 14); rg.addColorStop(0, '#b3132b'); rg.addColorStop(1, '#5a0613');
-        x.strokeStyle = rg; x.lineWidth = 4.5; x.lineCap = 'round'; x.beginPath(); x.moveTo(lx - bw / 2, by - 2); x.quadraticCurveTo(lx, by + 18, lx + bw / 2, by - 2); x.stroke(); x.lineCap = 'butt';
+        const by = Hh * .37, bw = LW * .66;
+        [lx - bw / 2 + 6, lx + bw / 2 - 6].forEach(p => { x.fillStyle = '#3a404c'; x.fillRect(p - 2, by + 4, 4, 22); x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); x.ellipse(p, by + 26, 6, 2, 0, 0, 7); x.fill() });
+        x.save(); rr(lx - bw / 2, by - 5, bw, 11, 3); x.clip(); x.fillStyle = '#f2f2f2'; x.fillRect(lx - bw / 2, by - 5, bw, 11);
+        x.fillStyle = '#c8102e'; for (let s = -bw; s < bw; s += 14){ x.beginPath(); x.moveTo(lx - bw / 2 + s, by + 6); x.lineTo(lx - bw / 2 + s + 7, by - 5); x.lineTo(lx - bw / 2 + s + 14, by - 5); x.lineTo(lx - bw / 2 + s + 7, by + 6); x.fill() }
+        const sh2 = x.createLinearGradient(0, by - 5, 0, by + 6); sh2.addColorStop(0, 'rgba(255,255,255,.35)'); sh2.addColorStop(1, 'rgba(0,0,0,.25)'); x.fillStyle = sh2; x.fillRect(lx - bw / 2, by - 5, bw, 11);
+        x.restore();
+        x.fillStyle = 'rgba(244,248,255,.95)'; x.beginPath(); x.ellipse(lx - bw * .1, by - 5, bw * .38, 2.6, 0, Math.PI, 0); x.fill();
       }
-      // люк: сталь + кольца
-      if (nxt){ const gw = x.createRadialGradient(lx, holeY, R * .8, lx, holeY, R * 1.8); gw.addColorStop(0, 'rgba(233,201,121,.35)'); gw.addColorStop(1, 'rgba(233,201,121,0)'); x.fillStyle = gw; x.beginPath(); x.arc(lx, holeY, R * 1.8, 0, 7); x.fill() }
-      if (passed){ const gw = x.createRadialGradient(lx, holeY, R * .8, lx, holeY, R * 1.6); gw.addColorStop(0, 'rgba(80,220,150,.25)'); gw.addColorStop(1, 'rgba(80,220,150,0)'); x.fillStyle = gw; x.beginPath(); x.arc(lx, holeY, R * 1.6, 0, 7); x.fill() }
-      x.fillStyle = nxt ? gold(lx - R, holeY - R, lx + R, holeY + R) : passed ? '#2f6b52' : '#2a3044'; x.beginPath(); x.arc(lx, holeY, R + 4, 0, 7); x.fill();
-      const hg = x.createRadialGradient(lx - R * .35, holeY - R * .35, 1, lx, holeY, R); hg.addColorStop(0, '#5b6378'); hg.addColorStop(.6, '#2c3243'); hg.addColorStop(1, '#161a26');
+      // чугунный люк с проталиной
+      const ring = x.createRadialGradient(lx, holeY, R, lx, holeY, R * 1.5); ring.addColorStop(0, 'rgba(10,12,18,.6)'); ring.addColorStop(1, 'rgba(10,12,18,0)'); x.fillStyle = ring; x.beginPath(); x.arc(lx, holeY, R * 1.5, 0, 7); x.fill();
+      if (nxt){ const gw = x.createRadialGradient(lx, holeY, R * .9, lx, holeY, R * 1.7); gw.addColorStop(0, 'rgba(255,255,255,.28)'); gw.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gw; x.beginPath(); x.arc(lx, holeY, R * 1.7, 0, 7); x.fill() }
+      if (passed){ const gw = x.createRadialGradient(lx, holeY, R * .9, lx, holeY, R * 1.6); gw.addColorStop(0, 'rgba(74,222,128,.28)'); gw.addColorStop(1, 'rgba(74,222,128,0)'); x.fillStyle = gw; x.beginPath(); x.arc(lx, holeY, R * 1.6, 0, 7); x.fill() }
+      x.fillStyle = '#2a2e36'; x.beginPath(); x.arc(lx, holeY, R + 3, 0, 7); x.fill();
+      const hg = x.createRadialGradient(lx - R * .35, holeY - R * .35, 1, lx, holeY, R); hg.addColorStop(0, '#4b505a'); hg.addColorStop(.7, '#2b2f37'); hg.addColorStop(1, '#1a1d23');
       x.fillStyle = hg; x.beginPath(); x.arc(lx, holeY, R, 0, 7); x.fill();
-      x.strokeStyle = 'rgba(255,255,255,.08)'; x.lineWidth = 1; [.78, .55, .3].forEach(f => { x.beginPath(); x.arc(lx, holeY, R * f, 0, 7); x.stroke() });
-      x.strokeStyle = 'rgba(0,0,0,.35)'; for (let s = 0; s < 8; s++){ const a = s / 8 * Math.PI * 2; x.beginPath(); x.moveTo(lx + Math.cos(a) * R * .3, holeY + Math.sin(a) * R * .3); x.lineTo(lx + Math.cos(a) * R * .78, holeY + Math.sin(a) * R * .78); x.stroke() }
-      x.fillStyle = 'rgba(235,244,255,.35)'; x.beginPath(); x.ellipse(lx - R * .3, holeY - R * .5, R * .32, R * .1, -.4, 0, 7); x.fill();
+      x.save(); x.beginPath(); x.arc(lx, holeY, R * .86, 0, 7); x.clip(); x.strokeStyle = 'rgba(0,0,0,.4)'; x.lineWidth = 1.6;
+      for (let s = -R; s <= R; s += R * .28){ x.beginPath(); x.moveTo(lx + s, holeY - R); x.lineTo(lx + s + R * .5, holeY + R); x.stroke(); x.beginPath(); x.moveTo(lx - s, holeY - R); x.lineTo(lx - s - R * .5, holeY + R); x.stroke() }
+      x.restore();
+      x.strokeStyle = nxt ? 'rgba(255,255,255,.85)' : passed ? 'rgba(74,222,128,.75)' : 'rgba(255,255,255,.12)'; x.lineWidth = nxt ? 2 : 1.2; x.beginPath(); x.arc(lx, holeY, R + 3, 0, 7); x.stroke();
+      x.fillStyle = 'rgba(235,242,255,.45)'; x.beginPath(); x.ellipse(lx + R * .35, holeY - R * .55, R * .28, R * .09, .4, 0, 7); x.fill();
       const mt = '×' + (L.m >= 100 ? Math.floor(L.m) : L.m.toFixed(2));
       pill(lx, holeY + R + 16, mt, nxt ? 1 : passed ? 2 : 0, '800 13px Unbounded,Inter');
     }
-    // лёгкий пар из следующего люка
-    if (Math.random() < .06 && lanes[cur + 1]) steam.push({ x: laneX(cur + 1) + (Math.random() - .5) * R, y: holeY, t: now, r: 4 + Math.random() * 5 });
-    steam = steam.filter(p => now - p.t < 1600);
-    steam.forEach(p => { const k = (now - p.t) / 1600; x.fillStyle = `rgba(230,236,255,${.1 * (1 - k)})`; x.beginPath(); x.arc(p.x + Math.sin(k * 5) * 5, p.y - k * 70, p.r + k * 12, 0, 7); x.fill() });
+    // пар из следующего люка
+    if (Math.random() < .08 && lanes[cur + 1]) steam.push({ x: laneX(cur + 1) + (Math.random() - .5) * R, y: holeY, t: now, r: 4 + Math.random() * 5 });
+    steam = steam.filter(p => now - p.t < 1800);
+    steam.forEach(p => { const k = (now - p.t) / 1800, g = x.createRadialGradient(p.x, p.y - k * 70, 0, p.x, p.y - k * 70, p.r + k * 16); g.addColorStop(0, `rgba(230,236,250,${.16 * (1 - k)})`); g.addColorStop(1, 'rgba(230,236,250,0)'); x.fillStyle = g; x.beginPath(); x.arc(p.x + Math.sin(k * 5) * 5, p.y - k * 70, p.r + k * 16, 0, 7); x.fill() });
     cars.forEach(c => { const cx = laneX(c.lane); if (cx > camX - LW && cx < camX + W + LW) drawCar(cx, c.y, c) });
-    // герой
+    // какашка
     let px = laneX(cur), py = holeY - 4, sx = 1, sy = 1;
     if (run && run.jump){
       const k = Math.min(1, (now - run.jump.t0) / run.jump.dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
@@ -3478,17 +3472,15 @@ const poop = (() => {
     x.save(); x.translate(px, py); x.scale(sx, sy);
     x.font = `${Math.round(LW * .46)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
     x.fillStyle = '#000'; x.fillText('💩', 0, LW * .12);
-    if (!splat) santaHat();
     x.restore();
     if (splat){ const k = (now - splat.t0) / 700; if (k < 1) for (let q = 0; q < 14; q++){ const a = q / 14 * Math.PI * 2, d = 10 + k * 50; x.fillStyle = q % 2 ? `rgba(240,248,255,${1 - k})` : `rgba(140,90,40,${1 - k})`; x.beginPath(); x.arc(px + Math.cos(a) * d, holeY + Math.sin(a) * d * .5, q % 2 ? 3 : 4, 0, 7); x.fill() } }
     x.restore();
-    // снег с глубиной: дальние мелкие, ближние крупные и размытые
-    flakes.forEach(f => { f.y += (.0015 + f.z * .004); if (f.y > 1.03){ f.y = -.03; f.x = Math.random() }
-      const fx = ((f.x * W + Math.sin(now / 1100 + f.w) * 12 - camX * .2 * f.z) % W + W) % W, fy = f.y * Hh, r = .7 + f.z * f.z * 3.5;
-      if (f.z > .9){ const g = x.createRadialGradient(fx, fy, 0, fx, fy, r * 1.6); g.addColorStop(0, 'rgba(255,255,255,.5)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.beginPath(); x.arc(fx, fy, r * 1.6, 0, 7); x.fill() }
+    // снегопад с глубиной
+    flakes.forEach(f => { f.y += .0015 + f.z * .004; if (f.y > 1.03){ f.y = -.03; f.x = Math.random() }
+      const fx = ((f.x * W + Math.sin(now / 1100 + f.w) * 12 - camX * .2 * f.z) % W + W) % W, fy = f.y * Hh, r = .7 + f.z * f.z * 3;
+      if (f.z > .88){ const g = x.createRadialGradient(fx, fy, 0, fx, fy, r * 1.7); g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.beginPath(); x.arc(fx, fy, r * 1.7, 0, 7); x.fill() }
       else { x.fillStyle = `rgba(255,255,255,${.35 + f.z * .5})`; x.beginPath(); x.arc(fx, fy, r, 0, 7); x.fill() } });
-    // виньетка
-    const vg = x.createRadialGradient(W / 2, Hh * .5, Hh * .25, W / 2, Hh * .5, Hh * .85); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(3,4,10,.6)'); x.fillStyle = vg; x.fillRect(0, 0, W, Hh);
+    const vg = x.createRadialGradient(W / 2, Hh * .5, Hh * .3, W / 2, Hh * .5, Hh * .85); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(4,6,14,.5)'); x.fillStyle = vg; x.fillRect(0, 0, W, Hh);
   }
   async function show(cls, big, small, ms){ over.className = 'pdover on ' + cls; over.innerHTML = `<b>${big}</b><small>${small}</small>`; await new Promise(r => setTimeout(r, ms)); over.className = 'pdover' }
   function buttons(){
@@ -3511,7 +3503,7 @@ const poop = (() => {
     const ok = Math.random() >= lanes[to].q, dur = 420;
     run.jump = { from: run.cur, to, t0: performance.now(), dur }; buttons(); haptic('light');
     cars.forEach(c => { if (c.lane === to) c.gone = true });   // чтобы фоновая машина не «проехала сквозь»
-    if (!ok){ const hit = performance.now() + dur + 60, holeY = Hh * .56, v = Hh * 3.2; cars.push({ lane: to, y: holeY - v * ((hit - performance.now()) / 1000), v, c: ['#5a0e1c','#2a050c','#a8364c'], killer: true }) }
+    if (!ok){ const hit = performance.now() + dur + 60, holeY = Hh * .56, v = Hh * 3.2; cars.push({ lane: to, y: holeY - v * ((hit - performance.now()) / 1000), v, c: ['#7a1020','#3a0610','#c0485c'], killer: true }) }
     setTimeout(async () => {
       run.jump = null; run.cur = to;
       if (ok){ haptic('light'); buttons(); if (to === lanes.length - 1) cashout() }

@@ -67,6 +67,8 @@ body[data-cur=usdt] .chip{background:radial-gradient(circle at 35% 30%,#b6f5df,#
 body[data-cur=ton] .chip{background:radial-gradient(circle at 35% 30%,#bfeaff,#0098ea 48%,#00508a);box-shadow:0 0 12px rgba(0,152,234,.55);color:#fff}
 .top .balpill{position:relative}
 body[data-cur=stars] .chip{background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc400 45%,#e08a00);box-shadow:0 0 12px rgba(255,196,0,.6);color:#fff;text-shadow:0 1px 2px rgba(120,60,0,.6)}
+.depc .chip[data-c=crypto]{background:radial-gradient(circle at 35% 30%,#bfe6ff,#2ea6ff 55%,#1677c9);box-shadow:0 0 10px rgba(46,166,255,.5);font-size:18px}
+.depc .chip[data-c=crypto]::before{content:none}
 :is(.curseg,.depc) .chip[data-c=stars]{background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc400 45%,#e08a00);color:#fff;text-shadow:0 1px 2px rgba(120,60,0,.6);box-shadow:0 0 10px rgba(255,196,0,.5)}
 .curseg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
 .rate{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}.rate b{color:#fff}.rate span{font-size:11px;opacity:.8}
@@ -1426,7 +1428,7 @@ $('depOk').onclick = () => {
 };
 function depList(){
   $('depSum').textContent = curStr(depUsdt, S.cur);
-  $('depList').innerHTML = `<button class="depc ${depPick === 'stars' ? 'on' : ''}" data-dc="stars"><span class="chip" data-c="stars"></span><span class="grow"><b>Telegram Stars</b><div class="muted" style="font-size:12px">оплата в Telegram · зачисление сразу</div></span><b>${payStars().toLocaleString('ru-RU')} ⭐</b></button><button class="depc ${depPick === 'usdt' ? 'on' : ''}" data-dc="usdt"><span class="chip" data-c="usdt" style="--cs:${JSON.stringify(CUR.usdt.s).replace(/"/g, '&quot;')}"></span><span class="grow"><b>Tether</b><div class="muted" style="font-size:12px">USDT · TRC-20</div></span><b>${payUsdt()} USDT</b></button>`;
+  $('depList').innerHTML = `<button class="depc ${depPick === 'stars' ? 'on' : ''}" data-dc="stars"><span class="chip" data-c="stars" style="--cs:&quot;★&quot;"></span><span class="grow"><b>Telegram Stars</b><div class="muted" style="font-size:12px">оплата в Telegram · зачисление сразу</div></span><b>${payStars().toLocaleString('ru-RU')} ⭐</b></button><button class="depc ${depPick === 'crypto' ? 'on' : ''}" data-dc="crypto"><span class="chip" data-c="crypto" style="--cs:&quot;🤖&quot;"></span><span class="grow"><b>CryptoBot</b><div class="muted" style="font-size:12px">USDT, TON, BTC, ETH… · зачисление сразу</div></span><b>$${payUsdt()}</b></button><button class="depc ${depPick === 'usdt' ? 'on' : ''}" data-dc="usdt"><span class="chip" data-c="usdt" style="--cs:${JSON.stringify(CUR.usdt.s).replace(/"/g, '&quot;')}"></span><span class="grow"><b>Tether</b><div class="muted" style="font-size:12px">USDT · TRC-20</div></span><b>${payUsdt()} USDT</b></button>`;
 }
 // адрес для оплаты USDT (TRC-20)
 const PAY_ADDR = 'TVh3vPrrgp6DnyqA3eVYyeMby4RsKvvRss';
@@ -1455,19 +1457,37 @@ async function starsPay(stars){
   }catch(e){ toast('Не удалось создать счёт, попробуй позже', 'l') }
   finally{ starsBusy = false }
 }
-// забрать оплаченные звёзды с сервера и зачислить на баланс (повторяем, пока Telegram доставит оплату боту)
+// оплата через @CryptoBot: сервер создаёт счёт в долларах, игрок платит любой монетой
+let cryptoBusy = false, cryptoWait = 0;
+async function cryptoPay(usd){
+  if (!tgInit()){ toast('Оплата через CryptoBot работает только внутри Telegram', 'l'); return }
+  if (cryptoBusy) return; cryptoBusy = true; toast('Создаю счёт…');
+  try{
+    const r = await api('/api/crypto/invoice', { usd });
+    if (!r.ok) throw new Error(r.error || 'error');
+    cryptoWait = Date.now();
+    if (tg.openTelegramLink && /^https:\/\/t\.me\//.test(r.link)) tg.openTelegramLink(r.link); else tg.openLink(r.web || r.link);
+  }catch(e){ toast(String(e.message) === 'crypto_not_configured' ? 'CryptoBot ещё не подключён' : 'Не удалось создать счёт, попробуй позже', 'l') }
+  finally{ cryptoBusy = false }
+}
+// вернулись в приложение после оплаты в CryptoBot — проверяем оплату несколько раз
+const onBack = () => { if (cryptoWait && Date.now() - cryptoWait < 3600e3) starsClaim(6) };
+if (tg && tg.onEvent) tg.onEvent('activated', onBack);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) onBack() });
+
+// забрать оплаченные звёзды и крипту с сервера и зачислить на баланс (повторяем, пока платёж дойдёт до сервера)
 async function starsClaim(tries){
   if (!tgInit()) return;
   try{
     const r = await api('/api/payments/claim');
-    if (r.ok && r.stars > 0){
-      const usdt = r6(r.stars / RATES.stars);
-      S.bal = r6(S.bal + usdt); save(); render(true);
-      closeSheet(); haptic('ok'); confetti(); toast('⭐ Зачислено ' + r.stars + ' ⭐ = ' + M(usdt), 'w');
+    const usdt = r.ok ? r6((r.stars || 0) / RATES.stars + (r.usdt || 0)) : 0;
+    if (usdt > 0){
+      S.bal = r6(S.bal + usdt); save(); render(true); cryptoWait = 0;
+      closeSheet(); haptic('ok'); confetti(); toast((r.stars > 0 ? '⭐ Зачислено ' + r.stars + ' ⭐ = ' : '✅ Зачислено ') + M(usdt), 'w');
       return;
     }
   }catch(e){}
-  if (tries > 1) setTimeout(() => starsClaim(tries - 1), 2000);
+  if (tries > 1) setTimeout(() => starsClaim(tries - 1), 2500);
 }
 
 // уникальный ID профиля: 7 цифр, стабильные для Telegram-аккаунта, случайные для гостя
@@ -1495,6 +1515,7 @@ function profileId(){
 $('depList').addEventListener('click', e => {
   const b = e.target.closest('[data-dc]'); if (!b) return; depPick = b.dataset.dc; depList(); haptic('tick');
   if (depPick === 'stars') return starsPay(payStars());
+  if (depPick === 'crypto') return cryptoPay(+payUsdt());
   $('payV').textContent = payUsdt() + ' USDT'; $('paySum').textContent = payUsdt() + ' USDT'; $('payAddr').textContent = PAY_ADDR; $('payId').textContent = profileId();
   const qr = $('payQrImg'), open = $('payOpen');
   if (qr) qr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=0&data=' + encodeURIComponent(payLink());

@@ -546,14 +546,32 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 #g-up .seg button.on{background:linear-gradient(135deg,#c5ff3d,#5dffa2)}
 #g-up #upBtn{background:linear-gradient(135deg,#ff4d6a,#d4324f 55%,#a3122f);color:#fff;border:0;box-shadow:0 10px 26px rgba(212,50,79,.45),inset 0 1px 0 rgba(255,255,255,.45);position:relative;overflow:visible}
 #g-up #upBtn::before{content:"";position:absolute;left:14px;right:14px;top:-6px;height:12px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M0 14 C6 6 14 4 22 7 C30 1 44 1 52 6 C60 3 70 3 78 8 C88 2 104 1 112 6 C120 3 132 3 140 7 C150 1 166 2 174 7 C182 4 194 5 200 14 Z' fill='%23fff'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-/* апгрейд из инвентаря */
+/* апгрейд: вкладки и быстрые кнопки */
+.uptabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.uptabs button{min-width:0;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:18px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.14);color:#fff;transition:.15s}
+.uptabs i{grid-row:1/3;font-style:normal;font-size:24px;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.08)}
+.uptabs span{font-weight:800;font-size:15px}
+.uptabs span,.uptabs small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uptabs small{font-size:10px;color:var(--muted);font-weight:600}
+.uptabs i{width:34px!important;height:34px!important;font-size:20px!important}
+.uptabs button{column-gap:8px!important;padding:9px 10px!important}
+.uptabs button.on{background:linear-gradient(135deg,rgba(93,255,162,.18),rgba(255,210,63,.12));border-color:#5dffa2;box-shadow:0 0 18px rgba(93,255,162,.25)}
+.uptabs button.on i{background:rgba(93,255,162,.2)}
+.uptabs button:disabled{opacity:.5}
+.upquick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+.upquick button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 0;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff}
+.upquick b{font-size:14px;font-weight:900}
+.upquick small{font-size:10px;color:var(--muted);font-weight:700}
+.upquick button:active{transform:scale(.95)}
+.upquick button:disabled{opacity:.45}
+#upBtn{margin-top:14px}/* апгрейд из инвентаря */
 .upinv{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px}
 .upinv::-webkit-scrollbar{display:none}
 .upinvempty{font-size:12.5px;color:var(--muted);padding:12px;border-radius:16px;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.18);text-align:center;width:100%}
 .upinvempty b{color:#fff}
 
 /* poop crossing */
-.poopbox{position:relative;height:min(420px,58vh);border-radius:24px;overflow:hidden;padding:0}
+.poopbox{position:relative;height:min(420px,58vh);border-radius:24px;overflow:hidden;padding:0;border:1.5px solid rgba(200,225,255,.45)!important;box-shadow:0 0 0 4px rgba(224,40,63,.18),0 14px 34px rgba(0,0,0,.45),inset 0 0 30px rgba(180,210,255,.15)}
 .poopbox canvas{width:100%;height:100%;display:block;touch-action:manipulation}
 .pdover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(circle,rgba(5,10,18,.78),rgba(5,10,18,.25) 70%)}
 .pdover.on{opacity:1}
@@ -1090,24 +1108,22 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
   </div>
   <div class="uphist" id="upHist"><span class="muted" style="font-size:12px">Тут появятся твои апгрейды</span></div>
   <div class="panel glass">
-    <div id="upBetBox"><div class="lbl">Ставка</div><div class="bet" data-bet="up"></div></div>
-    <div class="seg upmode" id="upMode" style="margin-top:12px"><button data-mode="mult" class="on">⚡ Множитель</button><button data-mode="gift">🎁 Подарок</button><button data-mode="inv">🎒 Инвентарь</button></div>
+    <div class="uptabs" id="upMode"><button data-mode="mult" class="on"><i>💰</i><span>Деньги</span><small>ставка ×N</small></button><button data-mode="inv"><i>🎒</i><span>Инвентарь</span><small>подарок ↑</small></button></div>
+    <div id="upBetBox"><div class="lbl"><span>Сумма ставки</span></div><div class="bet" data-bet="up"></div></div>
     <div id="upInvUI" hidden>
-      <div class="lbl" style="margin-top:12px"><span>Твой подарок</span><span id="upInvHint"></span></div>
+      <div class="lbl"><span>1. Что ставишь</span><span id="upInvHint"></span></div>
       <div class="upinv" id="upInvItems"></div>
-      <div class="lbl" style="margin-top:10px"><span>Во что апгрейдить</span></div>
+      <div class="lbl" style="margin-top:10px"><span>2. Что хочешь получить</span></div>
       <div class="upgifts" id="upInvTargets"></div>
     </div>
     <div id="upMultUI">
-      <div class="lbl" style="margin-top:12px"><span>Шанс</span><b id="upChanceL">50%</b></div>
+      <div class="lbl" style="margin-top:14px"><span>Шанс на победу</span><b id="upChanceL">50%</b></div>
       <input type="range" id="upRange" min="1" max="90" step="0.5" value="50">
-      <div class="seg" id="upQuick"><button data-m="1.5">×1.5</button><button data-m="2">×2</button><button data-m="5">×5</button><button data-m="10">×10</button><button data-c="75">75%</button></div>
+      <div class="lbl" style="margin-top:6px"><span>Быстрый выбор</span></div>
+      <div class="upquick" id="upQuick"><button data-m="1.5"><b>×1.5</b><small>63%</small></button><button data-m="2"><b>×2</b><small>47%</small></button><button data-m="5"><b>×5</b><small>19%</small></button><button data-m="10"><b>×10</b><small>9%</small></button><button data-c="75"><b>×1.25</b><small>75%</small></button></div>
     </div>
-    <div id="upGiftUI" hidden>
-      <div class="lbl" style="margin-top:12px"><span>Во что апгрейдить</span><span id="upGiftHint"></span></div>
-      <div class="upgifts" id="upGifts"></div>
-    </div>
-    <button class="gbtn cta" id="upBtn">⚡ Улучшить</button>
+    <div id="upGiftUI" hidden><span id="upGiftHint"></span><div id="upGifts"></div></div>
+    <button class="gbtn cta" id="upBtn">Апгрейд</button>
   </div>
 </div></section>
 
@@ -3020,7 +3036,7 @@ const upg = (() => {
     $('upInvItems').innerHTML = items.length ? items.map(x => { const d = invCase(x).items[x.i];
       return `<button class="upgift ${x.id === invId ? 'on' : ''}" data-ii="${x.id}" style="--rc:${RC[x.i]}"><img src="${NFTIMG[d.img]}" alt=""><b>${fmt(invVal(x))} ${sym}</b><small>${d.n}</small></button>` }).join('')
       : '<div class="upinvempty">В инвентаре пусто 🎁<br>Выиграй подарок в кейсе <b>NFT БУМ</b> или в режиме «Подарок»</div>';
-    $('upInvTargets').innerHTML = c.items.map((d, i) => { const ch = stake ? RTP * stake / c.prizes[i] : 0, ok = it && ch >= MINC && ch <= MAXC;
+    $('upInvTargets').innerHTML = c.items.map((d, i) => [d, i]).sort((a, b) => { const r = i => it && RTP * stake / c.prizes[i] <= MAXC ? 0 : 1; return r(a[1]) - r(b[1]) || a[1] - b[1] }).map(([d, i]) => { const ch = stake ? RTP * stake / c.prizes[i] : 0, ok = it && ch >= MINC && ch <= MAXC;
       return `<button class="upgift ${i === invTgt ? 'on' : ''} ${ok ? '' : 'off'}" data-it="${i}" style="--rc:${RC[i]}"><img src="${NFTIMG[d.img]}" alt=""><b>${fmt(c.prizes[i])} ${sym}</b><small>${!it ? 'выбери подарок' : ok ? (ch * 100).toFixed(ch < .1 ? 1 : 0) + '%' : ch > MAXC ? 'дешевле твоего' : 'слишком дорого'}</small></button>` }).join('');
   }
   function upd(){
@@ -3038,7 +3054,7 @@ const upg = (() => {
       const win = invTgt >= 0 ? c.prizes[invTgt] : 0, mult = bet ? win / bet : 0;
       $('upChance').textContent = (chance * 100).toFixed(2) + '%'; $('upMult').textContent = '×' + mult.toFixed(2); $('upBet').textContent = fmt(bet); $('upWin').textContent = fmt(win);
       arc.setAttribute('stroke-dasharray', `${chance * C} ${C}`); arc.setAttribute('transform', `rotate(${90 - chance * 180} 130 130)`);
-      if (!spinning){ $('upBtn').disabled = !valid; $('upBtn').textContent = valid ? `⚡ Апгрейд ×${mult.toFixed(2)}` : !it ? 'Выбери подарок' : invTgt < 0 ? 'Выбери цель' : 'Выбери другую цель' }
+      if (!spinning){ $('upBtn').disabled = !valid; $('upBtn').textContent = valid ? `🚀 Апгрейд ×${mult.toFixed(2)}` : !it ? 'Выбери подарок' : invTgt < 0 ? 'Выбери цель' : 'Выбери другую цель' }
       return;
     }
     $('upSrcL').textContent = 'Ставишь'; if (!$('upSrcIc').querySelector('.chip')) $('upSrcIc').innerHTML = '<span class="chip upchip"></span>';
@@ -3058,7 +3074,7 @@ const upg = (() => {
     arc.setAttribute('stroke-dasharray', `${chance * C} ${C}`); arc.setAttribute('transform', `rotate(${90 - chance * 180} 130 130)`);
     range.value = chance * 100;
     if (mode === 'gift') renderGifts();
-    if (!spinning){ $('upBtn').disabled = !valid; $('upBtn').textContent = valid ? `⚡ Улучшить ×${mult.toFixed(2)}` : mode === 'gift' && giftIdx < 0 ? 'Выбери подарок' : '⚡ Улучшить' }
+    if (!spinning){ $('upBtn').disabled = !valid; $('upBtn').textContent = valid ? `🚀 Апгрейд ×${mult.toFixed(2)}` : mode === 'gift' && giftIdx < 0 ? 'Выбери подарок' : 'Введи ставку' }
   }
   function clearRes(){ clearTimeout(resT); wheel.classList.remove('show'); $('upRes').className = 'upres' }
   range.oninput = () => { if (spinning) return; chance = +range.value / 100; clearRes(); wheel.className = 'wheel'; upd(); haptic('tick') };
@@ -3157,7 +3173,7 @@ const poop = (() => {
     // фоновые машины только на полосах впереди
     if (now > nextSpawn){
       const from = pos() + 2, to = Math.min(lanes.length - 1, pos() + 5);
-      if (to >= from){ const lane = from + Math.floor(Math.random() * (to - from + 1)); cars.push({ lane, y: -LW * 1.2, v: Hh * (1.6 + Math.random() * 1.4), c: CAR_COLORS[Math.random() * CAR_COLORS.length | 0] }) }
+      if (to >= from){ const lane = from + Math.floor(Math.random() * (to - from + 1)); cars.push({ lane, y: -LW * 1.2, v: Hh * (1.6 + Math.random() * 1.4), c: CAR_COLORS[Math.random() * CAR_COLORS.length | 0], tree: Math.random() < .3, wreath: Math.random() < .4 }) }
       nextSpawn = now + 500 + Math.random() * 900;
     }
     cars.forEach(c => c.y += c.v * dt);
@@ -3165,66 +3181,163 @@ const poop = (() => {
     draw(now); requestAnimationFrame(loop);
   }
   function rr(px, py, w, h, r){ x.beginPath(); x.moveTo(px + r, py); x.arcTo(px + w, py, px + w, py + h, r); x.arcTo(px + w, py + h, px, py + h, r); x.arcTo(px, py + h, px, py, r); x.arcTo(px, py, px + w, py, r); x.closePath() }
+  // детерминированный «рандом» для декора полос
+  const hs = (k, n) => { const v = Math.sin(k * 127.1 + n * 311.7) * 43758.5453; return v - Math.floor(v) };
+  const LIGHTS = ['#ff4d6a', '#ffd23f', '#5dffa2', '#4dc3ff', '#d49bff'];
+  const flakes = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: .6 + Math.random() * 2, s: .25 + Math.random() * .6, w: Math.random() * 6 }));
+  let steam = [];
   function drawCar(cx, cy, c){
     const w = LW * .5, h = LW * .9;
     x.fillStyle = 'rgba(0,0,0,.35)'; rr(cx - w / 2 + 4, cy - h / 2 + 6, w, h, 12); x.fill();
-    x.fillStyle = c.c; rr(cx - w / 2, cy - h / 2, w, h, 12); x.fill();
+    const bg = x.createLinearGradient(cx - w / 2, 0, cx + w / 2, 0); bg.addColorStop(0, c.c); bg.addColorStop(.5, '#ffffff22'); bg.addColorStop(1, c.c);
+    x.fillStyle = c.c; rr(cx - w / 2, cy - h / 2, w, h, 12); x.fill(); x.fillStyle = bg; rr(cx - w / 2, cy - h / 2, w, h, 12); x.fill();
     x.fillStyle = 'rgba(10,16,28,.85)'; rr(cx - w / 2 + 5, cy - h * .05, w - 10, h * .22, 6); x.fill(); rr(cx - w / 2 + 6, cy - h * .38, w - 12, h * .16, 5); x.fill();
-    x.fillStyle = 'rgba(255,255,255,.25)'; rr(cx - w / 2 + 6, cy - h * .2, w - 12, h * .12, 4); x.fill();
+    // снег на крыше
+    x.fillStyle = '#f4f8ff'; x.beginPath(); x.moveTo(cx - w / 2 + 6, cy - h * .2 + 2);
+    for (let i = 0; i <= 6; i++){ const px = cx - w / 2 + 6 + (w - 12) * i / 6; x.quadraticCurveTo(px - (w - 12) / 12, cy - h * .2 - 6 - (i % 2) * 3, px, cy - h * .2 - 2) }
+    x.lineTo(cx + w / 2 - 6, cy - h * .08); x.lineTo(cx - w / 2 + 6, cy - h * .08); x.fill();
+    if (c.tree){ // ёлка на крыше
+      x.fillStyle = '#1f8a4c'; x.beginPath(); x.moveTo(cx, cy - h * .2 - 4); x.lineTo(cx + w * .22, cy - h * .1 + 6); x.lineTo(cx - w * .22, cy - h * .1 + 6); x.fill();
+      x.strokeStyle = '#c8962c'; x.lineWidth = 2; x.beginPath(); x.moveTo(cx - w * .3, cy - h * .12); x.lineTo(cx + w * .3, cy - h * .12); x.stroke();
+      x.fillStyle = '#ff4d6a'; x.beginPath(); x.arc(cx - 4, cy - h * .14, 2, 0, 7); x.fill(); x.fillStyle = '#ffd23f'; x.beginPath(); x.arc(cx + 4, cy - h * .11, 2, 0, 7); x.fill();
+    }
+    if (c.wreath){ x.strokeStyle = '#1f8a4c'; x.lineWidth = 4; x.beginPath(); x.arc(cx, cy + h * .34, 7, 0, 7); x.stroke(); x.fillStyle = '#ff4d6a'; x.beginPath(); x.arc(cx, cy + h * .34 + 7, 2.5, 0, 7); x.fill() }
     x.fillStyle = '#fff6b0'; x.fillRect(cx - w / 2 + 4, cy + h / 2 - 6, 9, 4); x.fillRect(cx + w / 2 - 13, cy + h / 2 - 6, 9, 4);
-    const g = x.createLinearGradient(0, cy + h / 2, 0, cy + h / 2 + 50); g.addColorStop(0, 'rgba(255,246,176,.35)'); g.addColorStop(1, 'rgba(255,246,176,0)');
-    x.fillStyle = g; x.beginPath(); x.moveTo(cx - w / 2 + 4, cy + h / 2); x.lineTo(cx - w / 2 - 6, cy + h / 2 + 50); x.lineTo(cx + w / 2 + 6, cy + h / 2 + 50); x.lineTo(cx + w / 2 - 4, cy + h / 2); x.fill();
+    const g = x.createLinearGradient(0, cy + h / 2, 0, cy + h / 2 + 60); g.addColorStop(0, 'rgba(255,246,176,.4)'); g.addColorStop(1, 'rgba(255,246,176,0)');
+    x.fillStyle = g; x.beginPath(); x.moveTo(cx - w / 2 + 4, cy + h / 2); x.lineTo(cx - w / 2 - 8, cy + h / 2 + 60); x.lineTo(cx + w / 2 + 8, cy + h / 2 + 60); x.lineTo(cx + w / 2 - 4, cy + h / 2); x.fill();
+    x.fillStyle = 'rgba(255,60,80,.8)'; x.fillRect(cx - w / 2 + 4, cy - h / 2 + 2, 8, 3); x.fillRect(cx + w / 2 - 12, cy - h / 2 + 2, 8, 3);
+  }
+  // сугроб вдоль верхнего/нижнего края
+  function drift(x0, x1, y, up, k){
+    x.fillStyle = '#eef4ff'; x.beginPath(); x.moveTo(x0, y);
+    const n = 5; for (let i = 0; i <= n; i++){ const px = x0 + (x1 - x0) * i / n, hh = 8 + hs(k, i + (up ? 0 : 9)) * 14; x.quadraticCurveTo(px - (x1 - x0) / n / 2, y + (up ? hh : -hh), px, y + (up ? 4 : -4)) }
+    x.lineTo(x1, y); x.closePath(); x.fill();
+    x.fillStyle = 'rgba(150,180,230,.35)'; x.fillRect(x0, up ? y : y - 3, x1 - x0, 3);
+  }
+  function fir(cx, base, h){
+    x.fillStyle = 'rgba(0,0,0,.25)'; x.beginPath(); x.ellipse(cx, base + 3, h * .32, 6, 0, 0, 7); x.fill();
+    x.fillStyle = '#6b4423'; x.fillRect(cx - 4, base - h * .14, 8, h * .14);
+    for (let i = 0; i < 3; i++){ const ty = base - h * .12 - i * h * .25, tw = h * (.36 - i * .08);
+      x.fillStyle = i % 2 ? '#1f8a4c' : '#17703c'; x.beginPath(); x.moveTo(cx, ty - h * .38); x.lineTo(cx + tw, ty); x.lineTo(cx - tw, ty); x.fill();
+      x.fillStyle = '#f4f8ff'; x.beginPath(); x.moveTo(cx - tw, ty); x.quadraticCurveTo(cx, ty - 7, cx + tw, ty); x.quadraticCurveTo(cx, ty - 2, cx - tw, ty); x.fill() }
+    const bl = [[-.15, .3], [.12, .42], [-.05, .55], [.18, .2], [-.2, .15], [.05, .68]];
+    bl.forEach(([dx, dy], i) => { x.fillStyle = LIGHTS[i % LIGHTS.length]; x.globalAlpha = .55 + .45 * Math.sin(performance.now() / 300 + i * 2); x.beginPath(); x.arc(cx + dx * h, base - dy * h, 3, 0, 7); x.fill() });
+    x.globalAlpha = 1; x.font = `${Math.round(h * .2)}px "Segoe UI Emoji","Apple Color Emoji",sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('⭐', cx, base - h * .9);
+  }
+  function snowman(cx, base, s){
+    x.fillStyle = 'rgba(0,0,0,.25)'; x.beginPath(); x.ellipse(cx, base + 2, s * .9, 5, 0, 0, 7); x.fill();
+    [[0, s * .7, s * .75], [0, s * 1.75, s * .52], [0, s * 2.5, s * .36]].forEach(([dx, dy, r]) => { const g = x.createRadialGradient(cx - r * .4, base - dy - r * .4, 1, cx, base - dy, r); g.addColorStop(0, '#fff'); g.addColorStop(1, '#bcd0ef'); x.fillStyle = g; x.beginPath(); x.arc(cx + dx, base - dy, r, 0, 7); x.fill() });
+    x.fillStyle = '#ff4d6a'; x.fillRect(cx - s * .5, base - s * 2.2, s, s * .18); x.fillRect(cx + s * .2, base - s * 2.2, s * .2, s * .5);
+    x.fillStyle = '#16181d'; x.beginPath(); x.arc(cx - s * .13, base - s * 2.6, 1.8, 0, 7); x.arc(cx + s * .13, base - s * 2.6, 1.8, 0, 7); x.fill();
+    x.fillStyle = '#ff8a3d'; x.beginPath(); x.moveTo(cx, base - s * 2.5); x.lineTo(cx + s * .45, base - s * 2.45); x.lineTo(cx, base - s * 2.4); x.fill();
+    x.fillStyle = '#16181d'; x.fillRect(cx - s * .38, base - s * 2.88, s * .76, s * .1); x.fillRect(cx - s * .24, base - s * 3.3, s * .48, s * .44);
+    x.fillStyle = '#16181d'; [1.95, 1.7, 1.45].forEach(dy => { x.beginPath(); x.arc(cx, base - s * dy, 1.6, 0, 7); x.fill() });
+  }
+  function lamp(lx, top){
+    x.strokeStyle = '#2b3550'; x.lineWidth = 3; x.beginPath(); x.moveTo(lx, Hh * .97); x.lineTo(lx, top); x.stroke();
+    const g = x.createRadialGradient(lx, top, 1, lx, top, 46); g.addColorStop(0, 'rgba(255,220,150,.45)'); g.addColorStop(1, 'rgba(255,220,150,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(lx, top, 46, 0, 7); x.fill(); x.fillStyle = '#ffe9b0'; x.beginPath(); x.arc(lx, top, 4, 0, 7); x.fill();
+  }
+  function santaHat(sc){
+    const s = LW * .46;
+    x.save(); x.rotate(-.18);
+    x.fillStyle = '#e0283f'; x.beginPath(); x.moveTo(-s * .3, -s * .62); x.quadraticCurveTo(-s * .05, -s * 1.15, s * .38, -s * .98); x.quadraticCurveTo(s * .1, -s * .85, s * .3, -s * .62); x.fill();
+    x.fillStyle = 'rgba(0,0,0,.18)'; x.beginPath(); x.moveTo(s * .05, -s * .62); x.quadraticCurveTo(s * .15, -s * .85, s * .38, -s * .98); x.quadraticCurveTo(s * .2, -s * .8, s * .3, -s * .62); x.fill();
+    x.fillStyle = '#fff'; rr(-s * .36, -s * .68, s * .72, s * .14, s * .07); x.fill();
+    x.beginPath(); x.arc(s * .4, -s * .98, s * .09, 0, 7); x.fill();
+    x.restore();
   }
   function draw(now){
     const holeY = Hh * .56, R = LW * .28;
-    // асфальт
-    const g = x.createLinearGradient(0, 0, 0, Hh); g.addColorStop(0, '#141b2b'); g.addColorStop(1, '#0c111d'); x.fillStyle = g; x.fillRect(0, 0, W, Hh);
+    // асфальт ночью
+    const g = x.createLinearGradient(0, 0, 0, Hh); g.addColorStop(0, '#1a2440'); g.addColorStop(.5, '#121a2e'); g.addColorStop(1, '#0c1222'); x.fillStyle = g; x.fillRect(0, 0, W, Hh);
     x.save(); x.translate(-camX, 0);
-    // тротуар
-    x.fillStyle = '#2a3245'; x.fillRect(-W, 0, SW + W, Hh);
-    x.strokeStyle = 'rgba(255,255,255,.06)'; x.lineWidth = 1;
-    for (let yy = 0; yy < Hh; yy += 26){ x.beginPath(); x.moveTo(-W, yy); x.lineTo(SW, yy); x.stroke() }
-    x.fillStyle = '#c8ff3e'; x.fillRect(SW - 4, 0, 4, Hh);
-    x.font = '800 11px Inter'; x.fillStyle = 'rgba(255,255,255,.5)'; x.textAlign = 'center'; x.save(); x.translate(SW / 2, Hh * .2); x.fillText('СТАРТ', 0, 0); x.restore();
     const first = Math.max(0, Math.floor((camX - SW) / LW) - 1), last = Math.min(lanes.length - 1, first + Math.ceil(W / LW) + 2);
+    // снежная пыль и колея на полосах
+    for (let k = first; k <= last; k++){
+      const lx = laneX(k);
+      x.fillStyle = 'rgba(220,235,255,.05)'; x.fillRect(lx - LW * .32, 0, LW * .12, Hh); x.fillRect(lx + LW * .2, 0, LW * .12, Hh);
+      for (let i = 0; i < 14; i++){ x.fillStyle = `rgba(230,240,255,${.08 + hs(k, i) * .12})`; x.beginPath(); x.arc(lx - LW / 2 + hs(k, i + 20) * LW, hs(k, i + 40) * Hh, 1 + hs(k, i + 60) * 2.5, 0, 7); x.fill() }
+    }
+    // тротуар в снегу
+    const sg = x.createLinearGradient(0, 0, SW, 0); sg.addColorStop(0, '#c9d8f2'); sg.addColorStop(1, '#dfe9fb'); x.fillStyle = sg; x.fillRect(-W, 0, SW + W, Hh);
+    x.strokeStyle = 'rgba(120,150,200,.18)'; x.lineWidth = 1;
+    for (let yy = 13; yy < Hh; yy += 26){ x.beginPath(); x.moveTo(-W, yy); x.lineTo(SW, yy); x.stroke() }
+    // следы на снегу
+    x.fillStyle = 'rgba(120,150,200,.25)'; for (let i = 0; i < 6; i++){ x.beginPath(); x.ellipse(SW * (.3 + (i % 2) * .15), Hh * (.95 - i * .065), 3, 5, 0, 0, 7); x.fill() }
+    fir(SW * .45, Hh * .46, Math.min(LW * 1.05, Hh * .26));
+    snowman(SW * .5, Hh * .94, Math.min(LW * .14, 16));
+    // бордюр-леденец
+    x.save(); x.beginPath(); x.rect(SW - 7, 0, 7, Hh); x.clip(); x.fillStyle = '#fff'; x.fillRect(SW - 7, 0, 7, Hh);
+    x.fillStyle = '#e0283f'; for (let yy = -20; yy < Hh; yy += 20){ x.beginPath(); x.moveTo(SW - 7, yy); x.lineTo(SW, yy - 7); x.lineTo(SW, yy + 3); x.lineTo(SW - 7, yy + 10); x.fill() } x.restore();
+    // табличка СТАРТ
+    x.fillStyle = '#7a4a24'; rr(SW / 2 - 30, Hh * .06, 60, 20, 5); x.fill(); x.fillStyle = '#f4f8ff'; rr(SW / 2 - 32, Hh * .06 - 3, 64, 6, 3); x.fill();
+    x.font = '800 11px Inter'; x.fillStyle = '#ffe9b0'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('СТАРТ', SW / 2, Hh * .06 + 11);
     // разметка
-    x.strokeStyle = 'rgba(255,255,255,.18)'; x.lineWidth = 3; x.setLineDash([22, 18]); x.lineDashOffset = -(now / 12) % 40;
+    x.strokeStyle = 'rgba(255,255,255,.2)'; x.lineWidth = 3; x.setLineDash([22, 18]); x.lineDashOffset = -(now / 12) % 40;
     for (let k = first; k <= last + 1; k++){ const lx = SW + LW * k; if (k === 0) continue; x.beginPath(); x.moveTo(lx, 0); x.lineTo(lx, Hh); x.stroke() }
     x.setLineDash([]);
+    // сугробы сверху и снизу
+    for (let k = first; k <= last; k++){ const l0 = SW + LW * k; drift(l0, l0 + LW, 0, true, k); drift(l0, l0 + LW, Hh, false, k) }
+    // гирлянда над дорогой
+    const gy = Hh * .035, sag = Hh * .05;
+    for (let k = first; k <= last; k++){
+      const l0 = SW + LW * k, l1 = l0 + LW;
+      x.strokeStyle = 'rgba(30,40,60,.9)'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(l0, gy); x.quadraticCurveTo(l0 + LW / 2, gy + sag * 2, l1, gy); x.stroke();
+      for (let i = 1; i < 6; i++){ const t = i / 6, bx = l0 + LW * t, by = gy + sag * 2 * 2 * t * (1 - t) + 5, col = LIGHTS[(k * 5 + i) % LIGHTS.length], on = .45 + .55 * (Math.sin(now / 260 + i * 1.7 + k) > 0 ? 1 : .2);
+        x.globalAlpha = on; const lg = x.createRadialGradient(bx, by, 0, bx, by, 9); lg.addColorStop(0, col); lg.addColorStop(1, 'transparent'); x.fillStyle = lg; x.beginPath(); x.arc(bx, by, 9, 0, 7); x.fill();
+        x.globalAlpha = 1; x.fillStyle = col; x.beginPath(); x.ellipse(bx, by, 2.6, 3.6, 0, 0, 7); x.fill() }
+    }
     const cur = pos(), bet = run ? run.bet : bets.poop.get();
     for (let k = first; k <= last; k++){
-      const lx = laneX(k), L = lanes[k], passed = k <= cur, nxt = k === cur + 1;
-      // приз сверху
+      const lx = laneX(k), L = lanes[k], passed = k <= cur, nxt = k === cur + 1, fin = k === lanes.length - 1;
+      if (fin){ const l1 = SW + LW * (k + 1); for (let yy = 0; yy < Hh; yy += 10) for (let c = 0; c < 2; c++){ x.fillStyle = (yy / 10 + c) % 2 ? '#fff' : '#16181d'; x.fillRect(l1 - 20 + c * 10, yy, 10, 10) } }
+      // приз — бирка-игрушка
       const pv = fmt(bet * L.m);
-      x.font = '800 13px Inter'; const tw = x.measureText(pv).width + 22;
-      x.fillStyle = passed ? 'rgba(200,255,62,.18)' : nxt ? 'rgba(255,255,255,.14)' : 'rgba(255,255,255,.06)';
-      rr(lx - tw / 2, Hh * .14, tw, 26, 13); x.fill();
-      x.fillStyle = passed ? '#c8ff3e' : nxt ? '#fff' : 'rgba(255,255,255,.45)'; x.textBaseline = 'middle'; x.fillText(pv, lx, Hh * .14 + 13);
-      // барьер на пройденных
+      x.font = '800 13px Inter'; const tw = x.measureText(pv).width + 24, ty = Hh * .14;
+      x.strokeStyle = 'rgba(200,210,230,.35)'; x.lineWidth = 1; x.beginPath(); x.moveTo(lx, gy + sag); x.lineTo(lx, ty); x.stroke();
+      if (nxt){ x.shadowColor = '#ff4d6a'; x.shadowBlur = 14 }
+      x.fillStyle = passed ? 'rgba(93,255,162,.2)' : nxt ? '#e0283f' : 'rgba(255,255,255,.08)';
+      rr(lx - tw / 2, ty, tw, 26, 13); x.fill(); x.shadowBlur = 0;
+      if (nxt){ x.strokeStyle = '#ffd23f'; x.lineWidth = 1.5; rr(lx - tw / 2, ty, tw, 26, 13); x.stroke() }
+      x.fillStyle = passed ? '#5dffa2' : nxt ? '#fff' : 'rgba(255,255,255,.5)'; x.textBaseline = 'middle'; x.textAlign = 'center'; x.fillText(pv, lx, ty + 13);
+      // барьер-леденец на пройденных
       if (passed){
         const by = Hh * .36, bw = LW * .66;
         x.fillStyle = '#3a3f4b'; x.fillRect(lx - bw / 2 + 6, by + 8, 5, 16); x.fillRect(lx + bw / 2 - 11, by + 8, 5, 16);
-        x.save(); rr(lx - bw / 2, by - 6, bw, 16, 4); x.clip(); x.fillStyle = '#ffd23f'; x.fillRect(lx - bw / 2, by - 6, bw, 16);
-        x.fillStyle = '#16181d'; for (let s = -bw; s < bw; s += 16){ x.beginPath(); x.moveTo(lx - bw / 2 + s, by + 10); x.lineTo(lx - bw / 2 + s + 8, by - 6); x.lineTo(lx - bw / 2 + s + 16, by - 6); x.lineTo(lx - bw / 2 + s + 8, by + 10); x.fill() }
+        x.save(); rr(lx - bw / 2, by - 6, bw, 16, 8); x.clip(); x.fillStyle = '#fff'; x.fillRect(lx - bw / 2, by - 6, bw, 16);
+        x.fillStyle = '#e0283f'; for (let s = -bw; s < bw; s += 16){ x.beginPath(); x.moveTo(lx - bw / 2 + s, by + 10); x.lineTo(lx - bw / 2 + s + 8, by - 6); x.lineTo(lx - bw / 2 + s + 16, by - 6); x.lineTo(lx - bw / 2 + s + 8, by + 10); x.fill() }
         x.restore();
+        x.fillStyle = '#f4f8ff'; rr(lx - bw / 2 - 2, by - 9, bw + 4, 5, 3); x.fill();
+        x.font = '14px "Segoe UI Emoji","Apple Color Emoji",sans-serif'; x.fillText('🎀', lx, by + 2);
       }
-      // люк
-      x.fillStyle = passed ? 'rgba(200,255,62,.22)' : '#1e2638'; x.beginPath(); x.arc(lx, holeY, R + 5, 0, 7); x.fill();
+      // люк со льдом
+      x.fillStyle = passed ? 'rgba(93,255,162,.22)' : nxt ? 'rgba(255,77,106,.2)' : '#1e2638'; x.beginPath(); x.arc(lx, holeY, R + 6, 0, 7); x.fill();
       const hg = x.createRadialGradient(lx - R * .3, holeY - R * .3, 2, lx, holeY, R);
-      hg.addColorStop(0, passed ? '#6b7a2a' : '#3b4560'); hg.addColorStop(1, passed ? '#3a4512' : '#232b3f');
+      hg.addColorStop(0, passed ? '#5f8a6c' : '#5a6a8e'); hg.addColorStop(1, passed ? '#24462f' : '#232b3f');
       x.fillStyle = hg; x.beginPath(); x.arc(lx, holeY, R, 0, 7); x.fill();
-      x.strokeStyle = passed ? 'rgba(200,255,62,.55)' : nxt ? 'rgba(255,255,255,.55)' : 'rgba(255,255,255,.15)'; x.lineWidth = nxt ? 2.5 : 1.5;
+      x.strokeStyle = passed ? 'rgba(93,255,162,.6)' : nxt ? '#ff8fa3' : 'rgba(200,220,255,.2)'; x.lineWidth = nxt ? 2.5 : 1.5;
       x.beginPath(); x.arc(lx, holeY, R, 0, 7); x.stroke();
       x.strokeStyle = 'rgba(0,0,0,.35)'; x.lineWidth = 2; for (let s = -2; s <= 2; s++){ x.beginPath(); x.moveTo(lx - R * .7, holeY + s * R * .28); x.lineTo(lx + R * .7, holeY + s * R * .28); x.stroke() }
+      // иней на крышке
+      x.fillStyle = 'rgba(240,248,255,.55)'; x.beginPath(); x.ellipse(lx - R * .35, holeY - R * .45, R * .35, R * .16, -.4, 0, 7); x.fill();
+      x.beginPath(); x.ellipse(lx + R * .4, holeY + R * .5, R * .22, R * .1, .3, 0, 7); x.fill();
       // множитель
       const mt = '×' + (L.m >= 100 ? Math.floor(L.m) : L.m.toFixed(2));
       x.font = '800 13px Unbounded,Inter'; const mw = x.measureText(mt).width + 20, my = holeY + R + 18;
-      x.fillStyle = nxt ? '#c8ff3e' : passed ? 'rgba(200,255,62,.2)' : 'rgba(255,255,255,.08)'; rr(lx - mw / 2, my, mw, 26, 9); x.fill();
-      x.fillStyle = nxt ? '#0a1606' : passed ? '#c8ff3e' : 'rgba(255,255,255,.55)'; x.fillText(mt, lx, my + 13);
+      x.fillStyle = nxt ? '#ffd23f' : passed ? 'rgba(93,255,162,.2)' : 'rgba(255,255,255,.08)'; rr(lx - mw / 2, my, mw, 26, 9); x.fill();
+      if (nxt){ x.fillStyle = '#f4f8ff'; rr(lx - mw / 2 + 2, my - 3, mw - 4, 6, 3); x.fill() }
+      x.fillStyle = nxt ? '#3a1d00' : passed ? '#5dffa2' : 'rgba(255,255,255,.55)'; x.fillText(mt, lx, my + 13);
     }
+    // пар из следующего люка
+    if (Math.random() < .07 && lanes[cur + 1]) steam.push({ x: laneX(cur + 1) + (Math.random() - .5) * R, y: holeY, t: now, r: 6 + Math.random() * 6 });
+    steam = steam.filter(p => now - p.t < 1400);
+    steam.forEach(p => { const k = (now - p.t) / 1400; x.fillStyle = `rgba(220,230,255,${.12 * (1 - k)})`; x.beginPath(); x.arc(p.x + Math.sin(k * 5) * 4, p.y - k * 60, p.r * .7 + k * 10, 0, 7); x.fill() });
+    // фонари между полосами
+    for (let k = first; k <= last + 1; k += 2){ if (k > 0) lamp(SW + LW * k, Hh * .26) }
     // машины
     cars.forEach(c => { const cx = laneX(c.lane); if (cx > camX - LW && cx < camX + W + LW) drawCar(cx, c.y, c) });
-    // какашка
+    // какашка в колпаке
     let px = laneX(cur), py = holeY - 4, sx = 1, sy = 1;
     if (run && run.jump){
       const k = Math.min(1, (now - run.jump.t0) / run.jump.dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
@@ -3235,9 +3348,19 @@ const poop = (() => {
     x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); x.ellipse(px, holeY + R * .45, LW * .2 * sx, 6, 0, 0, 7); x.fill();
     x.save(); x.translate(px, py); x.scale(sx, sy);
     x.font = `${Math.round(LW * .46)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-    x.fillText('💩', 0, LW * .12); x.restore();
-    if (splat){ const k = (now - splat.t0) / 700; if (k < 1) for (let q = 0; q < 10; q++){ const a = q / 10 * Math.PI * 2, d = 10 + k * 45; x.fillStyle = `rgba(140,90,40,${1 - k})`; x.beginPath(); x.arc(px + Math.cos(a) * d, holeY + Math.sin(a) * d * .5, 4, 0, 7); x.fill() } }
+    x.fillStyle = '#000'; x.fillText('💩', 0, LW * .12);
+    if (!splat) santaHat();
     x.restore();
+    if (splat){ const k = (now - splat.t0) / 700; if (k < 1) for (let q = 0; q < 14; q++){ const a = q / 14 * Math.PI * 2, d = 10 + k * 50; x.fillStyle = q % 2 ? `rgba(240,248,255,${1 - k})` : `rgba(140,90,40,${1 - k})`; x.beginPath(); x.arc(px + Math.cos(a) * d, holeY + Math.sin(a) * d * .5, q % 2 ? 3 : 4, 0, 7); x.fill() } }
+    x.restore();
+    // снегопад поверх всего
+    x.fillStyle = '#fff';
+    flakes.forEach(f => { f.y += f.s * .004; if (f.y > 1.02){ f.y = -.02; f.x = Math.random() }
+      const fx = ((f.x * W + Math.sin(now / 900 + f.w) * 10 - camX * .15 * f.s) % W + W) % W;
+      x.globalAlpha = .45 + f.s * .6; x.beginPath(); x.arc(fx, f.y * Hh, f.r, 0, 7); x.fill() });
+    x.globalAlpha = 1;
+    // виньетка
+    const vg = x.createRadialGradient(W / 2, Hh / 2, Hh * .3, W / 2, Hh / 2, Hh * .8); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(5,8,20,.45)'); x.fillStyle = vg; x.fillRect(0, 0, W, Hh);
   }
   async function show(cls, big, small, ms){ over.className = 'pdover on ' + cls; over.innerHTML = `<b>${big}</b><small>${small}</small>`; await new Promise(r => setTimeout(r, ms)); over.className = 'pdover' }
   function buttons(){

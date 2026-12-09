@@ -547,6 +547,19 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 .payrow .grow{min-width:0}
 .payrow code{display:block;font:700 13px ui-monospace,Consolas,monospace;word-break:break-all;color:#fff;margin-top:2px}
 .payrow .ghostbtn{flex:none;padding:8px 12px;font-size:13px}
+.balbtns{display:flex;flex-direction:column;gap:6px}
+.balbtns .sbtn{padding:8px 14px}
+.wdconv{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.wdconv span{font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+.wdarr{font-size:22px;opacity:.5}
+.wdall{flex:none;margin-left:8px;padding:6px 12px;border-radius:999px;font-weight:800;font-size:12px;background:rgba(197,255,61,.15);color:var(--lime);border:1px solid rgba(197,255,61,.35)}
+.chip.wdgift{background:radial-gradient(circle at 35% 30%,#ffd6f0,#ff4fa3 55%,#c2187a);box-shadow:0 0 10px rgba(255,79,163,.5)}
+.wdh{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px}
+.wdh:last-child{border:0}
+.wdh .st{font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px}
+.wdh .st.pending{background:rgba(255,196,0,.15);color:#ffd23f}
+.wdh .st.paid{background:rgba(61,255,140,.15);color:#4dff9a}
+.wdh .st.rejected{background:rgba(255,80,100,.15);color:#ff6b80}
 .paynote{margin:12px 0 0;padding:0 0 0 18px;font-size:12.5px;line-height:1.5;color:var(--muted)}
 .paynote b{color:#fff}
 /* ---------- новый год ---------- */
@@ -749,7 +762,7 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
     <div class="glass card row">
       <span class="chip" style="width:44px;height:44px;font-size:18px"></span>
       <div class="grow"><div class="muted">Баланс</div><div class="big balv">0</div></div>
-      <button class="gbtn sbtn" data-sheet="wallet">Пополнить</button>
+      <div class="balbtns"><button class="gbtn sbtn" data-sheet="wallet">Пополнить</button><button class="ghostbtn sbtn" data-sheet="withdraw">Вывести</button></div>
     </div>
     <div class="sgrid">
       <div class="glass"><b id="stPlayed">0</b><small>Сыграно игр</small></div>
@@ -974,6 +987,38 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
   </div>
   <div id="packs"></div>
   <div class="glass card row" style="margin:14px 0 0;gap:12px"><div style="font-size:30px">🎟️</div><div class="grow muted" style="font-size:13px">Есть промокод? Введи его во вкладке <b style="color:#fff">«Бонусы»</b></div><button class="gbtn sbtn" data-tab="bonus" id="wPromo">Ввести</button></div>
+</div></div>
+
+<div class="sheet" id="sh-withdraw"><div class="bd"></div><div class="body glass">
+  <div class="grab"></div>
+  <h3>Вывод средств</h3>
+  <div class="glass card" style="margin:14px 0 0">
+    <div class="row"><span class="chip" style="width:40px;height:40px;font-size:16px"></span><div class="grow"><div class="muted">Доступно к выводу</div><div class="big balv">0</div></div></div>
+    <div class="wdconv" id="wdBalConv"></div>
+  </div>
+  <div id="wd1" style="margin-top:16px">
+    <div class="lbl">Как вывести?</div>
+    <button class="depc" data-wm="cryptobot"><span class="chip" data-c="crypto" style="--cs:&quot;🤖&quot;"></span><span class="grow"><b>CryptoBot</b><div class="muted" style="font-size:12px">на твой аккаунт в @CryptoBot</div></span><span class="wdarr">›</span></button>
+    <button class="depc" data-wm="gift"><span class="chip wdgift" style="--cs:&quot;🎁&quot;"></span><span class="grow"><b>Подарком</b><div class="muted" style="font-size:12px">подарок Telegram на эту сумму</div></span><span class="wdarr">›</span></button>
+    <button class="depc" data-wm="trc20"><span class="chip" data-c="usdt" style="--cs:&quot;₮&quot;"></span><span class="grow"><b>На адрес USDT</b><div class="muted" style="font-size:12px">Tether · сеть TRON (TRC-20)</div></span><span class="wdarr">›</span></button>
+  </div>
+  <div id="wd2" hidden style="margin-top:16px">
+    <div class="row" style="margin-bottom:12px"><button class="ghostbtn" id="wdBack">← Способ</button><div class="grow" style="text-align:right"><b id="wdTitle"></b></div></div>
+    <div class="lbl"><span>Сумма вывода</span><span id="wdMin"></span></div>
+    <div class="depin"><input id="wdAmt" type="number" inputmode="decimal" step="any" min="0" placeholder="0" autocomplete="off"><span id="wdSym"></span><button class="wdall" id="wdAll">Всё</button></div>
+    <div class="wdconv" id="wdConv"></div>
+    <div id="wdAddrBox" hidden style="margin-top:12px">
+      <div class="lbl">Твой адрес USDT TRC-20</div>
+      <div class="depin"><input id="wdAddr" type="text" placeholder="T…" autocomplete="off" spellcheck="false" style="font-size:14px"><button class="wdall" id="wdPaste">Вставить</button></div>
+    </div>
+    <ul class="paynote" id="wdNote"></ul>
+    <div class="deperr" id="wdErr"></div>
+    <button class="gbtn cta" id="wdGo">Вывести</button>
+  </div>
+  <div id="wdHistBox" hidden style="margin-top:18px">
+    <div class="lbl">Мои заявки</div>
+    <div id="wdHist"></div>
+  </div>
 </div></div>
 
 <div class="sheet" id="sh-ref"><div class="bd"></div><div class="body glass">
@@ -1294,7 +1339,7 @@ function closeGame(silent){
   if (busy[game]){ if (!silent){ toast('Сначала доиграй раунд', 'l'); haptic('err') } return false }
   $('g-' + game).classList.remove('on'); game = null; $('nav').classList.remove('hide'); document.body.style.overflow = ''; document.body.classList.remove('ingame'); backBtn(); return true;
 }
-function openSheet(name){ closeSheet(); sheet = name; $('sh-' + name).classList.add('on'); if (name === 'wallet'){ renderPacks(); depReset() } if (name === 'cur'){ curList(); rateInfo() } haptic('light'); backBtn() }
+function openSheet(name){ closeSheet(); sheet = name; $('sh-' + name).classList.add('on'); if (name === 'wallet'){ renderPacks(); depReset() } if (name === 'withdraw') wdReset(); if (name === 'cur'){ curList(); rateInfo() } haptic('light'); backBtn() }
 // выбор валюты отображения: баланс хранится в USDT, показывается в выбранной валюте
 function curList(){
   $('curList').innerHTML = Object.keys(CUR).map(k => `<button class="depc ${S.cur === k ? 'on' : ''}" data-vc="${k}"><span class="chip" data-c="${k}" style="--cs:${JSON.stringify(CUR[k].s).replace(/"/g, '&quot;')}"></span><span class="grow"><b>${CUR[k].t}</b><div class="muted" style="font-size:12px">${{ usdt:'Tether', ton:'Toncoin', rub:'Российский рубль', uah:'Украинская гривна', stars:'Telegram Stars · 1 ⭐ = 1 ₽' }[k]}</div></span><b>${(Math.floor(S.bal * RATES[k] * 10 ** DEC[k] + 1e-7) / 10 ** DEC[k]).toLocaleString('ru-RU', { minimumFractionDigits: DEC[k], maximumFractionDigits: DEC[k] })} ${CUR[k].n}</b></button>`).join('');
@@ -1457,6 +1502,63 @@ async function starsPay(stars){
   }catch(e){ toast('Не удалось создать счёт, попробуй позже', 'l') }
   finally{ starsBusy = false }
 }
+/* ---------- вывод: заявка уходит на сервер, админ выплачивает вручную ---------- */
+const WD_MIN = 5; // USDT
+const WD_M = {
+  cryptobot: { t: 'Вывод в CryptoBot', note: ['Сумма придёт в <b>USDT на твой аккаунт в @CryptoBot</b>.', 'Если ещё не пользовался — открой @CryptoBot и нажми Start.'] },
+  gift: { t: 'Вывод подарком', note: ['Мы отправим <b>подарок Telegram</b> на сумму вывода на твой аккаунт.', 'Подарок подбирается по ближайшей стоимости, не дороже суммы вывода.'] },
+  trc20: { t: 'Вывод USDT TRC-20', note: ['Проверь адрес: перевод в <b>сети TRON (TRC-20)</b> нельзя отменить.', 'Деньги на неверный адрес или в другой сети будут потеряны.'] },
+};
+const WD_ERR = { bad_amount: 'Неверная сумма', bad_address: 'Неверный адрес TRC-20', too_many: 'У тебя уже 3 заявки в обработке', bad_init_data: 'Перезапусти приложение и попробуй ещё раз' };
+let wdM = '';
+const fmtIn = (usdt, c) => (usdt * RATES[c]).toLocaleString('ru-RU', { minimumFractionDigits: DEC[c], maximumFractionDigits: DEC[c] }) + ' ' + CUR[c].n;
+const convHtml = usdt => ['usdt', 'uah', 'rub', 'stars'].map(c => `<span>${fmtIn(usdt, c)}</span>`).join('');
+const wdUsdt = () => { const v = parseFloat(String($('wdAmt').value).replace(',', '.')); return v > 0 ? v / RATES[S.cur] : 0 };
+function wdReset(){
+  wdM = ''; $('wd1').hidden = false; $('wd2').hidden = true; $('wdErr').textContent = '';
+  $('wdBalConv').innerHTML = convHtml(S.bal); wdHistLoad();
+}
+function wdOpen(m){
+  wdM = m; const d = WD_M[m];
+  $('wd1').hidden = true; $('wd2').hidden = false; $('wdTitle').textContent = d.t;
+  $('wdSym').textContent = CUR[S.cur].n; $('wdMin').textContent = 'минимум ' + fmtIn(WD_MIN, S.cur);
+  $('wdAmt').value = ''; $('wdAmt').placeholder = curAmt(WD_MIN, S.cur, true); $('wdConv').innerHTML = convHtml(0);
+  $('wdAddrBox').hidden = m !== 'trc20'; $('wdAddr').value = '';
+  $('wdNote').innerHTML = d.note.map(x => `<li>${x}</li>`).join('') + '<li>Заявки обрабатываются вручную, обычно до 24 часов.</li>';
+  $('wdErr').textContent = ''; $('wdGo').textContent = 'Вывести'; haptic('light');
+}
+$('wd1').addEventListener('click', e => { const b = e.target.closest('[data-wm]'); if (b) wdOpen(b.dataset.wm) });
+$('wdBack').onclick = () => { $('wd1').hidden = false; $('wd2').hidden = true };
+$('wdAmt').addEventListener('input', () => { const u = wdUsdt(); $('wdConv').innerHTML = convHtml(u); $('wdErr').textContent = ''; $('wdGo').textContent = u > 0 ? 'Вывести ' + fmtIn(u, S.cur) : 'Вывести' });
+$('wdAll').onclick = () => { const p = 10 ** DEC[S.cur]; $('wdAmt').value = Math.floor(S.bal * RATES[S.cur] * p) / p; $('wdAmt').dispatchEvent(new Event('input')); haptic('tick') };
+$('wdPaste').onclick = async () => { try{ $('wdAddr').value = (await navigator.clipboard.readText()).trim(); $('wdErr').textContent = '' }catch(e){ toast('Вставь адрес вручную', 'l') } };
+$('wdGo').onclick = async () => {
+  const u = Math.floor(wdUsdt() * 100) / 100, addr = $('wdAddr').value.trim(), err = t => { $('wdErr').textContent = t; haptic('err') };
+  if (!(u > 0)) return err('Введи сумму вывода');
+  if (u < WD_MIN) return err('Минимальный вывод: ' + fmtIn(WD_MIN, S.cur));
+  if (u > S.bal + 1e-9) return err('Недостаточно средств на балансе');
+  if (wdM === 'trc20' && !/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(addr)) return err('Это не похоже на адрес TRC-20: он начинается с T и состоит из 34 символов');
+  if (!tgInit()) return err('Вывод работает только внутри Telegram');
+  const btn = $('wdGo'); btn.disabled = true; btn.textContent = 'Отправляю заявку…';
+  try{
+    const r = await api('/api/withdraw', { method: wdM, usdt: u, address: addr, stats: { bal: fmt(S.bal), played: S.played, wagered: fmt(S.wagered) } });
+    if (!r.ok) throw new Error(r.error);
+    S.bal = r6(S.bal - u); save(); render(true);
+    haptic('ok'); toast('Заявка #' + r.id + ' отправлена · ' + fmtIn(u, S.cur), 'w'); wdReset();
+  }catch(e){ err(WD_ERR[e.message] || 'Не удалось отправить заявку, попробуй позже') }
+  finally{ btn.disabled = false; if (!$('wd2').hidden) btn.textContent = 'Вывести' }
+};
+async function wdHistLoad(){
+  if (!tgInit()) return;
+  try{
+    const r = await api('/api/withdraw/list'); if (!r.ok || !r.list.length) return;
+    const ST = { pending: 'в обработке', paid: 'выплачено', rejected: 'отклонено' }, MN = { cryptobot: '🤖 CryptoBot', gift: '🎁 Подарок', trc20: '₮ TRC-20' };
+    $('wdHist').innerHTML = r.list.map(w => `<div class="wdh"><div class="grow"><b>${MN[w.method] || w.method}</b> · ${fmtIn(w.usdt, S.cur)}<div class="muted" style="font-size:11px">#${w.id} · ${new Date(w.created).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</div></div><span class="st ${w.status}">${ST[w.status] || w.status}</span></div>`).join('');
+    $('wdHistBox').hidden = false;
+  }catch(e){}
+}
+document.addEventListener('curchange', () => { if (sheet === 'withdraw') wdReset() });
+
 // оплата через @CryptoBot: сервер создаёт счёт в долларах, игрок платит любой монетой
 let cryptoBusy = false, cryptoWait = 0;
 async function cryptoPay(usd){

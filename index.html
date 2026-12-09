@@ -726,6 +726,94 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 .vcard .vt small{font-size:12px;color:rgba(255,255,255,.75);font-weight:600}
 .vcard .vt u{margin-top:auto;text-decoration:none;font-size:12px;font-weight:800;color:#1c1300;background:linear-gradient(#ffe58a,#f0b429);padding:7px 14px;border-radius:99px}
 .vcard svg{position:absolute;right:12px;top:8px;height:134px;width:174px}
+/* ======================= РЫБАК ======================= */
+#g-fish{background:radial-gradient(ellipse 100% 45% at 50% 18%,rgba(62,150,220,.28),transparent 70%),linear-gradient(#071a2c 0%,#06121f 50%,#040a12 100%)}
+.fsbox{position:relative;border-radius:24px;overflow:hidden;margin-bottom:12px;height:300px;border:1px solid rgba(160,215,255,.28);box-shadow:0 14px 34px rgba(0,0,0,.5);background:#0b2238}
+.fsbox canvas{width:100%;height:100%;display:block}
+.fstag{position:absolute;left:10px;top:10px;padding:6px 11px;border-radius:99px;font-size:11.5px;font-weight:800;background:rgba(4,14,26,.55);border:1px solid rgba(255,255,255,.2)}
+#fsSnd{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;background:rgba(4,14,26,.55);border:1px solid rgba(255,255,255,.2);font-size:14px}
+.fsres{position:absolute;left:0;right:0;bottom:14px;text-align:center;pointer-events:none;opacity:0;transform:translateY(12px) scale(.9);transition:opacity .25s,transform .35s cubic-bezier(.2,1.5,.4,1);text-shadow:0 2px 12px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.8)}
+.fsres.on{opacity:1;transform:none}
+.fsres b{display:block;font-family:Unbounded;font-weight:900;font-size:34px;line-height:1.1;color:#fff}
+.fsres span{font-weight:800;font-size:14px}
+.fsres.w b{color:var(--gold)}
+.fsres.l b{color:#c3cfdb;font-size:24px}
+.fsfade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .6s}
+.fsfade.on{opacity:1}
+.fsplace button{padding:8px 2px;line-height:1.25}
+.fsplace small{display:block;font-size:10px;font-weight:600;opacity:.7}
+.fsoffer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.fsoffer[hidden],#fsBonusUI[hidden],#fsMainUI[hidden],.fsmodal[hidden]{display:none}
+.fsoffer .cta{margin:0;padding:13px 6px;font-size:14px}
+.fsoffer small{display:block;font:600 11px Inter,sans-serif;opacity:.8;margin-top:2px}
+#fsBait{color:#fff;background:linear-gradient(135deg,#ff8a3d,#d93a52);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 22px rgba(255,100,60,.35)}
+.fstab{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:12px}
+.fstab div{padding:6px 2px;border-radius:12px;text-align:center;background:rgba(0,0,0,.24);border:1px solid transparent;min-width:0}
+.fstab div.hit{border-color:var(--gold);background:rgba(255,210,63,.18)}
+.fstab img{width:100%;max-width:58px;height:30px;object-fit:contain;display:block;margin:0 auto}
+.fstab small{display:block;font-size:10px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fstab b{display:block;font-size:13px;color:var(--gold)}
+.fsbuy{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.fsbuy button{position:relative;overflow:hidden;padding:12px 10px;border-radius:18px;text-align:left;color:#fff;border:1px solid rgba(150,190,255,.45);background:radial-gradient(circle at 88% 12%,#f5f1d4 0 11px,rgba(245,241,212,.28) 12px,transparent 42px),linear-gradient(160deg,#16265a,#0a1230)}
+.fsbuy button.st{border-color:rgba(190,140,255,.5);background:linear-gradient(115deg,transparent 78%,rgba(255,255,255,.28) 79%,transparent 81%),linear-gradient(160deg,#4a2a78,#160d2c)}
+.fsbuy b{display:block;font-size:13px;font-weight:800;padding-right:26px}
+.fsbuy span{display:block;font-family:Unbounded;font-weight:900;font-size:14px;color:var(--gold);margin-top:5px}
+.fsbuy small{font-size:10.5px;color:rgba(255,255,255,.7);font-weight:600}
+.fshud{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.fshud small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.fshud b{font-family:Unbounded;font-size:18px}
+.fshud .sum{text-align:center}
+.fshud .sum b{font-size:22px;color:var(--gold)}
+.fsgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:12px;min-height:118px;align-content:start}
+.fsgrid div{position:relative;padding:5px 2px;border-radius:11px;text-align:center;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);animation:zoom .3s cubic-bezier(.2,1.5,.4,1)}
+.fsgrid img{width:100%;height:24px;object-fit:contain;display:block}
+.fsgrid b{font-size:11px}
+.fsgrid .x0{opacity:.4}
+.fsgrid .big{border-color:var(--gold);background:rgba(255,210,63,.2)}
+.fsgrid i{position:absolute;right:-2px;top:-5px;font-style:normal;font-size:9px;font-weight:900;padding:1px 5px;border-radius:8px;background:var(--lime);color:#0a1606}
+.fsmodal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,14,.82);overflow:auto}
+.fscard{width:100%;max-width:400px;margin:auto;padding:18px;border-radius:26px;border:1px solid rgba(160,190,255,.35);background:linear-gradient(170deg,#17275c,#080d20);text-align:center;animation:zoom .3s cubic-bezier(.2,1.3,.4,1)}
+.fscard h3{margin:0 0 4px;font-family:Unbounded;font-size:18px}
+.fscard p{margin:6px 0;font-size:13px;color:rgba(255,255,255,.75);line-height:1.45}
+.fscard .fstab{grid-template-columns:repeat(3,1fr)}
+.fscard .cta{margin-top:10px}
+.fsfin{background:radial-gradient(circle at 74% 13%,#fff4cf 0 32px,rgba(255,244,207,.3) 33px,transparent 150px),linear-gradient(#070d2c,#24387c 44%,#0d1f4c 44.3%,#050b22)}
+.fsfin.storm{background:linear-gradient(100deg,transparent 62%,rgba(220,210,255,.35) 62.4%,transparent 63%),linear-gradient(#120c26,#3d2f66 44%,#1b1740 44.3%,#06050f)}
+.fsfin .fscard{background:none;border:0}
+.fsfin .fscard h3{font-size:22px}
+.fsfin .fscard h3,.fsfin .fscard p{text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.fstro{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;margin:16px 0;padding:18px 8px 14px;border-radius:8px;border:1px solid #2b190c;background:repeating-linear-gradient(90deg,rgba(0,0,0,.5) 0 2px,transparent 2px 46px),repeating-linear-gradient(88deg,rgba(255,220,170,.05) 0 1px,transparent 1px 5px),linear-gradient(#9a6c42,#5b3a20);box-shadow:inset 0 2px 0 rgba(255,230,190,.35),0 14px 26px rgba(0,0,0,.6)}
+.fstro b{text-shadow:0 1px 4px #000}
+.fstro div{width:78px}
+.fstro img{width:100%;height:42px;object-fit:contain;filter:drop-shadow(0 5px 4px rgba(0,0,0,.6))}
+.fstro b{font-size:12px}
+.fsgoldn{font-family:Unbounded;font-weight:900;font-size:34px;line-height:1.15;background:linear-gradient(#fff6cf,#ffd23f 45%,#c98a10);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 10px rgba(255,190,40,.45));word-break:break-word}
+/* аквариум в профиле */
+.aqtank{position:relative;height:170px;border-radius:18px;overflow:hidden;margin-top:12px;border:1px solid rgba(170,225,255,.4);background:linear-gradient(105deg,rgba(255,255,255,.16) 0 8%,transparent 9% 15%,rgba(255,255,255,.08) 16% 19%,transparent 20%),radial-gradient(ellipse 60% 24% at 24% 104%,#e2c489,#b8935a 97%,transparent 99%),radial-gradient(ellipse 70% 18% at 78% 103%,#d3b274,#a37f49 97%,transparent 99%),linear-gradient(#3aa3cf,#0e4d7c 62%,#07304f);background-origin:border-box}
+.aqtank img{position:absolute;width:84px;animation:aqswim linear infinite;will-change:transform}
+.aqtank i{position:absolute;bottom:-10px;width:7px;height:7px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.18);animation:aqbub linear infinite}
+.aqtank p{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:13px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+@keyframes aqswim{0%{transform:translateX(-90px) scaleX(1)}48%{transform:translateX(var(--w)) scaleX(1)}50%{transform:translateX(var(--w)) scaleX(-1)}98%{transform:translateX(-90px) scaleX(-1)}100%{transform:translateX(-90px) scaleX(1)}}
+@keyframes aqbub{to{transform:translateY(-190px);opacity:0}}
+.aqgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.aqgrid div{padding:7px 3px;border-radius:13px;text-align:center;background:rgba(0,0,0,.24);border:1px solid rgba(140,210,255,.22)}
+.aqgrid img{width:100%;max-width:80px;height:38px;object-fit:contain;display:block;margin:0 auto 2px}
+.aqgrid .no{border-color:transparent}
+.aqgrid .no img{filter:brightness(0) invert(.62);opacity:.35}
+.aqgrid b{display:block;font-size:11.5px}
+.aqgrid small{font-size:10.5px;color:var(--muted)}
+.aqbadge{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:99px;font-weight:800;font-size:12.5px;color:#2a1c04;background:linear-gradient(135deg,#fff0b0,#f0b429)}
+.aqbadge[hidden]{display:none}
+/* карточка на главной */
+.icard.fcard{grid-column:1/-1;position:relative;height:150px;line-height:1.2;text-align:left;border:1px solid rgba(110,200,255,.7);background:radial-gradient(circle at 60% 22%,#fff8dc 0 15px,rgba(255,240,190,.35) 16px,transparent 74px),linear-gradient(#0c1b45 0%,#27508c 47%,#0f3d66 47.6%,#041527 100%)}
+.fcard .vt{position:absolute;left:16px;top:14px;bottom:14px;width:46%;display:flex;flex-direction:column;align-items:flex-start;gap:5px;z-index:2}
+.fcard .vt em{font-style:normal;font-size:11px;font-weight:900;color:#04202f;background:#7fe0ff;padding:3px 9px;border-radius:99px}
+.fcard .vt b{font-family:Unbounded;font-size:22px;color:#fff}
+.fcard .vt small{font-size:12px;color:rgba(255,255,255,.82);font-weight:600}
+.fcard .vt u{margin-top:auto;text-decoration:none;font-size:12px;font-weight:800;color:#04202f;background:linear-gradient(#b6f0ff,#3ec0f0);padding:7px 14px;border-radius:99px}
+.fcard img.f{position:absolute;right:4px;top:12px;width:190px;height:auto;transform:rotate(-24deg);filter:drop-shadow(0 0 14px rgba(255,190,60,.7))}
+.fcard svg{position:absolute;left:0;bottom:0;width:100%;height:58px}
+@media(min-width:900px){.icard.vcard,.icard.fcard{grid-column:span 2}.fsbox{height:min(62vh,560px)}}
 /* ---------- кешбек ---------- */
 .cbcard{position:relative;overflow:hidden;border-color:rgba(61,252,159,.35)!important}
 .cbcard::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(61,252,159,.22),transparent 70%);pointer-events:none}
@@ -928,7 +1016,7 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 
     <div class="ticker" id="ticker"></div>
 
-    <div class="h">Игры <small>9 игр</small></div>
+    <div class="h">Игры <small>10 игр</small></div>
     <div class="ggrid" id="ggrid"></div>
   </section>
 
@@ -1021,6 +1109,7 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
       <div class="ava" id="avaBig"></div>
       <h2 id="pName">Игрок</h2>
       <div class="muted" id="pUser"></div>
+      <div class="aqbadge" id="aqBadge" hidden>🏅 Мастер рыбалки</div>
       <button class="pid" id="pId" hidden>ID: <b id="pIdV"></b> <span>⧉</span></button>
       <div class="lvl">⭐ Уровень <span id="pLvl">1</span></div>
       <div class="pbar" style="max-width:220px;margin:10px auto 0"><i id="pXp" style="width:0"></i></div>
@@ -1041,6 +1130,11 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
       <div class="row"><div class="grow"><b class="invh">🎒 Инвентарь</b><div class="muted" style="font-size:12px" id="invSub">0 предметов</div></div><div class="invtot"><small>Стоимость</small><b id="invTot">0</b></div></div>
       <div class="invgrid" id="invGrid"></div>
       <button class="gbtn cta" id="invSellAll" hidden>Продать всё</button>
+    </div>
+    <div class="glass card">
+      <div class="row"><div class="grow"><b class="invh">🐠 Аквариум</b><div class="muted" style="font-size:12px" id="aqSub"></div></div><button class="ghostbtn sbtn" data-go="fish">На рыбалку</button></div>
+      <div class="aqtank" id="aqTank"></div>
+      <div class="aqgrid" id="aqGrid"></div>
     </div>
     <div class="glass card">
       <div class="lbl" style="font-size:14px;color:#fff">История игр</div>
@@ -1156,6 +1250,27 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
     <div class="vhist" id="vHist"></div>
   </div>
 </div></section>
+
+<section class="gscreen" id="g-fish"><div class="inner">
+  <div class="ghead glass"><button class="back">←</button><h2>🎣 Рыбак</h2><div class="balpill"><span class="chip"></span><span class="balv">0</span></div></div>
+  <div class="fsbox"><canvas id="fsCv"></canvas><div class="fstag" id="fsTag"></div><button id="fsSnd" aria-label="Звук">🔊</button><div class="fsres" id="fsRes"></div><div class="fsfade" id="fsFade"></div></div>
+  <div class="panel glass">
+    <div id="fsMainUI">
+      <div class="seg fsplace" id="fsPlace"><button data-p="0" class="on">🌿<br>Мелководье<small>спокойно</small></button><button data-p="1">🌊<br>Озеро<small>средне</small></button><button data-p="2">🌑<br>Глубина<small>рискованно</small></button></div>
+      <div class="lbl" style="margin-top:12px">Ставка</div><div class="bet" data-bet="fish"></div>
+      <button class="gbtn cta" id="fsBtn">Закинуть</button>
+      <div class="fsoffer" id="fsOffer" hidden><button class="gbtn cta" id="fsTake"></button><button class="gbtn cta" id="fsBait"></button></div>
+      <div class="fstab" id="fsTab"></div>
+      <div class="fsbuy"><button data-b="0"><b style="font-size:12px;white-space:nowrap">Ночная рыбалка</b><span id="fsP0"></span><small>10 забросов под луной</small></button><button class="st" data-b="1"><b>⛈ Шторм</b><span id="fsP1"></span><small>все уловы ×3</small></button></div>
+    </div>
+    <div id="fsBonusUI" hidden>
+      <div class="fshud"><div><small>Забросов</small><b id="fsLeft">10</b></div><div class="sum"><small>Улов</small><b id="fsSum">0</b></div><button class="ghostbtn" id="fsSkip" style="width:auto;margin:0;padding:10px 14px">⏩ Пропустить</button></div>
+      <div class="fsgrid" id="fsGrid"></div>
+    </div>
+  </div>
+</div>
+<div class="fsmodal" id="fsModal" hidden></div>
+</section>
 
 <section class="gscreen" id="g-dice"><div class="inner">
   <div class="ghead glass"><button class="back">←</button><h2>🎲 Дайс</h2><div class="balpill"><span class="chip"></span><span class="balv">0</span></div></div>
@@ -1461,7 +1576,7 @@ const cn = () => (CUR[(typeof S !== 'undefined' && S.cur)] || CUR.usdt).n;
 const M = n => fmt(n) + ' ' + cn();
 const UAH = v => v / (RATES.uah || 41.5); // гривны → USDT по текущему курсу
 const H = 36e5, DAY = 864e5;
-const GAMES = { mines:['💎','Мины'], bj:['🃏','Блэкджек'], crash:['🚀','Ракета'], dice:['🎲','Дайс'], plinko:['🔮','Плинко'], flight:['🛩️','Полёт'], up:['⚡','Апгрейд'], slot:['🎁','Gift Rush'], poop:['💩','Перебежка'], case:['🧰','Кейс'], vault:['🔐','Сейф'] };
+const GAMES = { mines:['💎','Мины'], bj:['🃏','Блэкджек'], crash:['🚀','Ракета'], dice:['🎲','Дайс'], plinko:['🔮','Плинко'], flight:['🛩️','Полёт'], up:['⚡','Апгрейд'], slot:['🎁','Gift Rush'], poop:['💩','Перебежка'], case:['🧰','Кейс'], vault:['🔐','Сейф'], fish:['🎣','Рыбак'] };
 const CARDS = [
   { g:'poop',   c:'c-poop',   e:'💩', n:'Перебежка', d:'Прыгай по люкам через дорогу и не попади под машину', max:'×1000+', wide:1 },
   { g:'up',     c:'c-up',     e:'⚡', n:'Апгрейд',   d:'Сам выбираешь шанс',  max:'до ×94' },
@@ -1634,11 +1749,13 @@ function openGame(name){
   if (name === 'poop') poop.resize();
   if (name === 'up') upg.upd();
   if (name === 'vault') vault.ui();
+  if (name === 'fish') fish.open();
   haptic('light'); backBtn();
 }
 function closeGame(silent){
   if (!game) return true;
   if (busy[game]){ if (!silent){ toast('Сначала доиграй раунд', 'l'); haptic('err') } return false }
+  if (game === 'fish') fish.leave(); // несобранный улов забираем сами
   $('g-' + game).classList.remove('on'); game = null; $('nav').classList.remove('hide'); document.body.style.overflow = ''; document.body.classList.remove('ingame'); backBtn(); return true;
 }
 function openSheet(name){ closeSheet(); sheet = name; $('sh-' + name).classList.add('on'); if (name === 'wallet'){ renderPacks(); depReset() } if (name === 'withdraw') wdReset(); if (name === 'cur'){ curList(); rateInfo() } haptic('light'); backBtn() }
@@ -2484,7 +2601,7 @@ $('dailyBtn').onclick = () => {
 const TASKS = [
   { id:'p10',  e:'🎮', n:'Сыграй 10 раз',          r:300,  v:() => S.played, goal:10 },
   { id:'w5',   e:'🏆', n:'Выиграй 5 раз',          r:300,  v:() => S.won, goal:5 },
-  { id:'all8', e:'🧭', n:'Попробуй все 9 игр',      r:1500, v:() => ['mines','bj','crash','dice','plinko','flight','up','poop','vault'].filter(g => S.tried[g]).length, goal:9 },
+  { id:'all8', e:'🧭', n:'Попробуй все 10 игр',      r:1500, v:() => ['mines','bj','crash','dice','plinko','flight','up','poop','vault','fish'].filter(g => S.tried[g]).length, goal:10 },
   { id:'wag',  e:'💸', n:'Поставь в сумме 10 000',   r:1000, v:() => S.wagered, goal:10000 },
   { id:'x10',  e:'🚀', n:'Поймай множитель ×10',   r:1500, v:() => Math.floor(S.bestMult), goal:10 },
   { id:'p100', e:'🔥', n:'Сыграй 100 раз',         r:2500, v:() => S.played, goal:100 },
@@ -2533,7 +2650,7 @@ function renderProfile(){
   const L = level();
   $('pLvl').textContent = L.l; $('pXp').style.width = (L.p * 100) + '%'; $('pXpTxt').textContent = 'До следующего уровня: поставь ещё ' + fmt(L.left);
   $('stPlayed').textContent = num(S.played); $('stWon').textContent = num(S.won); $('stBest').textContent = fmt(S.best); $('stWag').textContent = fmt(S.wagered);
-  renderInv();
+  renderInv(); fish.aquarium();
   $('hapSw').classList.toggle('on', S.haptics);
   $('snowSw').classList.toggle('on', S.snow !== false);
   $('histList').innerHTML = S.hist.length ? S.hist.slice(0, 15).map(h => {
@@ -3943,6 +4060,312 @@ const vault = (() => {
   return { ui, settle, recover };
 })();
 
+/* ======================= РЫБАК ======================= */
+// Рисунки улова: каждая рыба собирается из параметров (тело, плавники, чешуя, узор) и превращается в картинку.
+// Все рыбы смотрят вправо, рот в точке (FS_NOSE, 60) поля 220×120.
+const FS_NOSE = 198;
+const FS_IMG = (() => {
+  const wrap = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="440" height="240" viewBox="0 0 220 120">${s}</svg>`);
+  const lg = (id, st, v = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${v ? 0 : 1}" y2="${v ? 1 : 0}">${st.map(s => `<stop offset="${s[0]}" stop-color="${s[1]}"${s[2] != null ? ` stop-opacity="${s[2]}"` : ''}/>`).join('')}</linearGradient>`;
+  function fish(o){
+    const { c, fin, h, px = 122, N = FS_NOSE, tail = 30, tailL = 40, dors = [], spots = '', over = '', under = '', scales = .3, eye = '#f3c64a', head = .55, anal = [78, 62, 14], pel = 1 } = o;
+    const T = 60 - h, B = 60 + h * .95;
+    const body = `M44 55.5 C${px - 46} 54 ${px - 34} ${T} ${px} ${T} C${px + 34} ${T} ${N - 24} ${60 - h * head} ${N} 59 Q${N + 1.5} 61 ${N - 2} 63 C${N - 18} ${60 + h * .62} ${px + 30} ${B} ${px - 2} ${B} C${px - 34} ${B} ${px - 48} 66 44 64.5 Z`;
+    const rays = (x0, y0, x1, y1, X0, Y0, X1, Y1, n) => Array.from({ length: n }, (_, i) => { const k = (i + .5) / n; return `M${(x0 + (x1 - x0) * k).toFixed(1)} ${(y0 + (y1 - y0) * k).toFixed(1)}L${(X0 + (X1 - X0) * k).toFixed(1)} ${(Y0 + (Y1 - Y0) * k).toFixed(1)}` }).join('');
+    const finP = (d, r) => `<path d="${d}" fill="url(#f)" stroke="${fin[1]}" stroke-width=".8" stroke-linejoin="round"/><path d="${r}" stroke="${fin[1]}" stroke-width=".7" opacity=".6" fill="none"/>`;
+    const topY = x => { const k = Math.min(1, Math.abs(x - px) / (x < px ? 78 : 74)); return 60 - h * (1 - k * k * .72) };
+    const tl = 48 - tailL, dorsal = ([a, b, t, spiky]) => { const ya = topY(a) + 3, yb = topY(b) + 3;
+      if (spiky){ const n = 8; let d = `M${b} ${yb}`; for (let i = 0; i <= n; i++){ const k = i / n, x = b + (a - b) * k, y = yb + (ya - yb) * k - t * Math.sin(Math.PI * (.22 + k * .72)); d += `L${(x - 2).toFixed(1)} ${y.toFixed(1)}`; if (i < n) d += `L${(x - (b - a) / n * .7).toFixed(1)} ${(y + 3.4).toFixed(1)}` } return finP(d + `L${a} ${ya}Z`, rays(b, yb, a, ya, b - 3, yb - t * .7, a - 1, ya - t * .25, n)) }
+      return finP(`M${b} ${yb} C${b - 3} ${yb - t * .7} ${b - 8} ${yb - t} ${b - 12} ${yb - t} C${(a + b) / 2 - 4} ${ya - t * .72} ${a + 2} ${ya - t * .55} ${a - 6} ${ya - t * .42} L${a} ${ya} Z`, rays(b, yb, a, ya, b - 11, yb - t * .92, a - 5, ya - t * .4, 7)) };
+    return wrap(`<defs>${lg('b', [[0, c[0]], [.34, c[1]], [.66, c[2]], [1, c[3]]])}${lg('f', [[0, fin[0]], [1, fin[1]]])}${lg('hl', [[0, '#fff', 0], [.5, '#fff', .55], [1, '#fff', 0]])}${lg('hd', [[0, c[0], 0], [1, c[0], .75]], 0)}
+      <pattern id="s" width="8" height="7" patternUnits="userSpaceOnUse"><path d="M0 0Q4 4.6 8 0M-4 3.5Q0 8.1 4 3.5M4 3.5Q8 8.1 12 3.5" fill="none" stroke="#000" stroke-opacity=".5" stroke-width=".7"/><path d="M1 1Q4 4.2 7 1" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".6"/></pattern>
+      <clipPath id="k"><path d="${body}"/></clipPath></defs>${under}
+      ${finP(`M50 60 C40 ${60 - tail * .35} 30 ${60 - tail * .8} ${tl} ${60 - tail} C${tl + 7} ${60 - tail * .5} ${tl + 13} 56 ${tl + 13} 60 C${tl + 13} 64 ${tl + 7} ${60 + tail * .5} ${tl} ${60 + tail} C30 ${60 + tail * .8} 40 ${60 + tail * .35} 50 60Z`, rays(46, 57, 46, 63, tl + 15, 60 - tail * .8, tl + 15, 60 + tail * .8, 13))}
+      ${dors.map(dorsal).join('')}
+      ${finP(`M${anal[0]} ${60 + h * .72} C${anal[0] - 2} ${60 + h * .72 + anal[2]} ${anal[1]} ${62 + h * .5 + anal[2]} ${anal[1] - 7} ${60 + h * .4 + anal[2]} L${anal[1]} ${60 + h * .42}Z`, rays(anal[0], 60 + h * .7, anal[1], 60 + h * .42, anal[0] - 5, 58 + h * .7 + anal[2], anal[1] - 6, 60 + h * .4 + anal[2], 5))}
+      ${pel ? finP(`M${px + 14} ${B - 3} C${px + 10} ${B + 9} ${px + 2} ${B + 15} ${px - 5} ${B + 14} L${px} ${B - 3}Z`, rays(px + 13, B - 2, px + 1, B - 2, px + 5, B + 12, px - 4, B + 12, 4)) : ''}
+      <path d="${body}" fill="url(#b)"/><g clip-path="url(#k)">${scales ? `<rect x="50" y="10" width="${N - 92}" height="100" fill="url(#s)" opacity="${scales}"/>` : ''}${spots}
+        <rect x="${N - 46}" y="10" width="50" height="100" fill="url(#hd)" opacity=".7"/><ellipse cx="${px}" cy="${60 - h * .5}" rx="66" ry="${h * .17}" fill="url(#hl)"/><path d="M50 60 Q${px} ${56} ${N - 38} 57" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1" stroke-dasharray="2 1.6"/>
+        <path d="M44 66 Q${px} ${B + 10} ${N} 62 V120H44Z" fill="#000" opacity=".1"/></g>
+      <path d="M${N - 35} ${60 - h * .68} Q${N - 46} 60 ${N - 37} ${60 + h * .74}" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="1.6"/><path d="M${N - 33.4} ${60 - h * .66} Q${N - 44} 60 ${N - 35.4} ${60 + h * .72}" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1"/>
+      <path d="${body}" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="1"/>
+      ${finP(`M${N - 41} 64 C${N - 50} 62 ${N - 62} 68 ${N - 68} 78 C${N - 58} 80 ${N - 46} 76 ${N - 40} 69Z`, rays(N - 42, 65, N - 41, 69, N - 65, 70, N - 60, 78, 4))}
+      <circle cx="${N - 18}" cy="${60 - h * .2}" r="5" fill="${eye}" stroke="#000" stroke-opacity=".55"/><circle cx="${N - 17.6}" cy="${60 - h * .2}" r="2.7" fill="#0a0a0c"/><circle cx="${N - 19}" cy="${60 - h * .2 - 1.6}" r="1.2" fill="#fff"/>
+      <path d="M${N} 61 Q${N - 6} 64.5 ${N - 12} 63.5" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="1.3" stroke-linecap="round"/>${over}`);
+  }
+  const bars = (xs, col, w, h, op = .55) => xs.map((x, i) => `<path d="M${x} ${60 - h - 2} q${i % 2 ? 3 : -3} ${h} 0 ${h * 1.55}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" fill="none" opacity="${op}"/>`).join('');
+  const dots = (n, col, h, r, op = .8) => Array.from({ length: n }, (_, i) => `<ellipse cx="${(58 + (i * .618 % 1) * 108).toFixed(1)}" cy="${(60 - h * .72 + (i * .383 % 1) * h * 1.25).toFixed(1)}" rx="${r}" ry="${r * .62}" fill="${col}" opacity="${op}"/>`).join('');
+  const im = {};
+  im.karas = fish({ c: ['#6b4a12', '#c79331', '#e9c564', '#fbeeb8'], fin: ['#c87a2e', '#7a3c12'], h: 33, px: 120, tail: 27, dors: [[78, 142, 15]], scales: .42 });
+  im.okun = fish({ c: ['#2d4a1c', '#7c9a3a', '#cfd68a', '#fbf6dc'], fin: ['#ff6a33', '#b32312'], h: 27, px: 128, tail: 26, dors: [[108, 152, 22, 1], [76, 102, 15]], spots: bars([68, 84, 101, 118, 136, 152], '#16270c', 7, 27) });
+  im.plotva = fish({ c: ['#3f5f78', '#a9bfcc', '#eef4f6', '#ffffff'], fin: ['#ff5a3c', '#a8261a'], h: 24, px: 120, tail: 26, dors: [[96, 124, 19]], eye: '#ff5a32', scales: .34 });
+  im.shuka = fish({ c: ['#26401a', '#5f8236', '#a9b866', '#f1eec6'], fin: ['#c06a2c', '#5e2c10'], h: 17, px: 118, tail: 24, dors: [[64, 88, 19]], anal: [80, 62, 17], head: .36, spots: dots(34, '#eef0a2', 17, 3.2), scales: .18, over: '<path d="M199 60 Q186 63 172 62" fill="none" stroke="#1c2a10" stroke-width="1.6"/><path d="M194 62l-1.4 2.4-1.4-2M189 62.6l-1.4 2.4-1.4-2" fill="#fff"/>' });
+  im.sudak = fish({ c: ['#3a4a3a', '#8b9a78', '#dfe2c8', '#ffffff'], fin: ['#a7a88a', '#555a44'], h: 20, px: 122, tail: 25, dors: [[106, 146, 20, 1], [72, 100, 15]], spots: bars([66, 80, 94, 109, 124, 139, 152], '#23301f', 5, 20, .4), eye: '#dfeccb', scales: .24 });
+  im.som = fish({ c: ['#1f2420', '#4b5142', '#85846a', '#d6cfb4'], fin: ['#4d5243', '#1c201b'], h: 22, px: 140, tail: 18, tailL: 34, dors: [[128, 140, 12]], anal: [112, 58, 13], head: .82, scales: 0, eye: '#c9b25a', spots: dots(26, '#14180f', 22, 5, .28), over: '<path d="M194 58 C206 44 212 34 204 18M192 64 C204 74 208 88 198 102M184 66 C188 78 186 88 176 96" fill="none" stroke="#20251f" stroke-width="2.2" stroke-linecap="round"/>' });
+  im.osetr = fish({ c: ['#3c4750', '#75838c', '#c3ccd0', '#ffffff'], fin: ['#8a979e', '#3c474e'], h: 17, px: 122, tail: 24, tailL: 44, dors: [[66, 86, 15]], head: .4, scales: 0, eye: '#d9c98a', under: '<path d="M50 58 C34 50 20 34 2 20 C14 40 24 56 46 64Z" fill="#59666e" stroke="#2e383e"/>', spots: [58, 72, 86, 100, 114, 128, 142, 156].map((x, i) => `<path d="M${x} ${48 - Math.sin(i / 7 * 3.1) * 3}l6-5 6 5-6 3z" fill="#e7edf0" stroke="#37424a" stroke-width=".8"/><path d="M${x} 61l5-3.4 5 3.4-5 3.4z" fill="#dfe6ea" stroke="#37424a" stroke-width=".7"/>`).join(''), over: '<path d="M183 66v8M187 66v8M179 66v7" stroke="#46525a" stroke-width="1.3" stroke-linecap="round"/>' });
+  im.mech = fish({ c: ['#12264f', '#2f5c9e', '#a9c7e2', '#f6fbff'], fin: ['#28508f', '#0e1d40'], h: 20, px: 108, N: 160, tail: 36, tailL: 38, dors: [[104, 130, 34]], anal: [74, 60, 14], pel: 0, scales: 0, eye: '#cfe6ff', over: '<path d="M154 55 L219 58.4 L154 63Z" fill="#274a82" stroke="#0e1d40" stroke-width=".8"/><path d="M158 57.2L212 58.5" stroke="#bcd7f5" stroke-width="1" opacity=".8"/>' });
+  im.gold = fish({ c: ['#e0620a', '#ff9d1c', '#ffd75a', '#fff6c8'], fin: ['#ffe27a', '#ff7d12'], h: 30, px: 124, tail: 44, tailL: 46, dors: [[84, 146, 27]], anal: [88, 66, 24], scales: .4, eye: '#fff3b0', over: '<g transform="translate(3 12)"><path d="M150 30l-3-18 9 8 7-13 7 13 9-8-3 18z" fill="#ffd23f" stroke="#9a5f00" stroke-width="1.2" stroke-linejoin="round"/><path d="M151 27h24" stroke="#fff3b0" stroke-width="2"/><circle cx="163" cy="22" r="2.6" fill="#ff3b5c"/><circle cx="163" cy="6.5" r="2.2" fill="#fff3b0"/></g>' });
+  im.boot = wrap(`<defs>${lg('a', [[0, '#8a5a34'], [.5, '#5e3a1f'], [1, '#2e1a0c']])}${lg('z', [[0, '#3b2a1c'], [1, '#150d07']])}</defs><path d="M82 8 C96 3 118 3 130 8 L132 56 C146 64 166 66 176 78 C181 86 180 96 178 100 L80 100 C76 70 84 40 82 8Z" fill="url(#a)" stroke="#1e1007" stroke-width="1.6"/><path d="M78 99h102v9q0 4-5 4h-44l-3-5h-14l-2 5H82q-5 0-5-6z" fill="url(#z)"/><ellipse cx="106" cy="8" rx="24" ry="5.4" fill="#1b0f07"/><path d="M128 26l-22 4M129 36l-24 5M130 47l-24 6M134 58l-20 11" stroke="#e8d9b8" stroke-width="2.4" stroke-linecap="round"/><path d="M144 70q14 4 24 14" stroke="#c99a6a" stroke-width="2" fill="none" opacity=".6"/><path d="M86 14q-3 40-2 80" stroke="#c99a6a" stroke-width="3" fill="none" opacity=".35"/><path d="M150 98q12-12 26-6" stroke="#2e1a0c" fill="none" stroke-width="1.4"/><path d="M92 4q-12 16-4 34t-6 30M120 6q10 18 2 30" stroke="#3f8a4a" stroke-width="3.4" fill="none" stroke-linecap="round"/>`);
+  im.weed = wrap(`<defs>${lg('a', [[0, '#7fc65a'], [1, '#1d5a2c']])}</defs>${[[110, 0, 70, 112, 11], [112, 0, 92, 116, 12], [110, 0, 112, 118, 12], [108, 0, 134, 114, 11], [110, 0, 154, 104, 10], [110, 4, 54, 92, 8]].map((p, i) => `<path d="M${p[0]} ${p[1]} C${p[2] + 34} 26 ${p[2] - 22} 62 ${p[2]} ${p[3]}" stroke="#123a1c" stroke-width="${p[4] + 2}" fill="none" stroke-linecap="round"/><path d="M${p[0]} ${p[1]} C${p[2] + 34} 26 ${p[2] - 22} 62 ${p[2]} ${p[3]}" stroke="url(#a)" stroke-width="${p[4]}" fill="none" stroke-linecap="round"/><path d="M${p[0]} ${p[1]} C${p[2] + 34} 26 ${p[2] - 22} 62 ${p[2]} ${p[3]}" stroke="#c8f09a" stroke-width="1.2" fill="none" opacity=".6"/>`).join('')}`);
+  im.chest = wrap(`<defs>${lg('a', [[0, '#b0713a'], [.5, '#7a451c'], [1, '#43230c']])}${lg('g', [[0, '#fff3b8'], [.5, '#f2bf3c'], [1, '#8f5f0c']])}<radialGradient id="r"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#ffc233" stop-opacity="0"/></radialGradient></defs><ellipse cx="110" cy="44" rx="92" ry="42" fill="url(#r)"/><path d="M58 42 C58 14 72 4 88 4 H132 C148 4 162 14 162 42Z" fill="url(#a)" stroke="#2a1405" stroke-width="1.6"/><path d="M62 38 C63 18 74 10 88 10H132C146 10 157 18 158 38Z" fill="#2a1405"/>${Array.from({ length: 20 }, (_, i) => `<ellipse cx="${68 + (i * 29 % 86)}" cy="${48 - (i * 7 % 17)}" rx="7" ry="4.4" fill="url(#g)" stroke="#8f5f0c" stroke-width=".8"/>`).join('')}<path d="M104 24l6-9 6 9-6 10z" fill="#7df0ff" stroke="#fff"/><circle cx="84" cy="36" r="4" fill="#ff4d6a" stroke="#fff" stroke-opacity=".6"/><circle cx="138" cy="35" r="4" fill="#5df09c" stroke="#fff" stroke-opacity=".6"/><path d="M54 50H166V106Q166 112 160 112H60Q54 112 54 106Z" fill="url(#a)" stroke="#2a1405" stroke-width="1.6"/><path d="M54 70H166M54 90H166" stroke="#2a1405" stroke-opacity=".6"/><path d="M66 50v62M154 50v62" stroke="url(#g)" stroke-width="8"/><rect x="52" y="47" width="116" height="8" rx="2" fill="url(#g)" stroke="#6b4406" stroke-width=".8"/><rect x="99" y="52" width="22" height="24" rx="4" fill="url(#g)" stroke="#6b4406"/><circle cx="110" cy="61" r="3.2" fill="#2a1405"/><path d="M108.6 62h2.8l1.2 7h-5.2z" fill="#2a1405"/>`);
+  im.none = wrap(`<path d="M110 8V62C110 88 78 88 78 66" fill="none" stroke="#1d242c" stroke-width="7" stroke-linecap="round"/><path d="M110 8V62C110 88 78 88 78 66" fill="none" stroke="#cfd9e2" stroke-width="4" stroke-linecap="round"/><path d="M78 66l-6 12M78 64l11 9" stroke="#cfd9e2" stroke-width="3.4" stroke-linecap="round"/><circle cx="110" cy="9" r="6" fill="none" stroke="#cfd9e2" stroke-width="3.4"/><path d="M128 78c7 9 9 13 9 17a9 9 0 0 1-18 0c0-4 2-8 9-17z" fill="#6cc6ff" opacity=".85"/>`);
+  return im;
+})();
+const FS_PIC = {}; Object.keys(FS_IMG).forEach(k => { const i = new Image(); i.src = FS_IMG[k]; FS_PIC[k] = i });
+const FS_NAME = { karas:'Карась', okun:'Окунь', shuka:'Щука', plotva:'Плотва', sudak:'Судак', som:'Сом', osetr:'Осётр', mech:'Рыба-меч', gold:'Золотая рыбка', boot:'Старый ботинок', weed:'Тина', chest:'Сундук', none:'Пусто' };
+const FS_SPEC = ['karas', 'okun', 'plotva', 'sudak', 'shuka', 'som', 'osetr', 'mech', 'gold']; // виды для аквариума
+(() => {
+  const b = document.createElement('button'); b.className = 'icard fcard'; b.dataset.go = 'fish'; b.setAttribute('aria-label', 'Рыбак');
+  b.innerHTML = `<span class="vt"><em>NEW · до ×900</em><b>Рыбак</b><small>Закинь удочку и вытащи золотую рыбку</small><u>Играть</u></span><img class="f" src="${FS_IMG.gold}" alt=""><svg viewBox="0 0 344 58" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26 Q28 14 58 24 T118 24 T178 22 T238 24 T298 20 T344 24 V58 H0Z" fill="#0d4a78" opacity=".85"/><path d="M0 38 Q34 28 70 36 T140 36 T210 35 T280 37 T344 33 V58 H0Z" fill="#062a49"/><path d="M196 25q16-7 32 0M248 22q22-9 46 1M214 33q30-8 66 0" stroke="#d6f3ff" stroke-width="1.6" fill="none" opacity=".75"/></svg>`;
+  $('ggrid').prepend(b);
+})();
+const fish = (() => {
+  /* ---------- математика: [улов, множитель, шанс в % ] ---------- */
+  const PLACES = [
+    { n:'Мелководье', t:[['boot', 0, 30], ['karas', 1, 35], ['okun', 1.5, 25], ['shuka', 2.4, 10]] },               // 96,5%
+    { n:'Озеро',      t:[['weed', 0, 45], ['plotva', 1, 30], ['sudak', 2, 17], ['shuka', 3.5, 7], ['chest', 7.5, 1]] }, // 96%
+    { n:'Глубина',    t:[['none', 0, 60.9], ['som', 1.2, 25], ['osetr', 3, 10], ['mech', 8, 4], ['gold', 40, .1]] },  // 96%
+  ];
+  // бонус: рыба-меч и всё, что дороже, дают ещё один заброс → в среднем 12,5 заброса × 9,55 = 119,4 ставки из 125
+  const NIGHT = [['none', 0, 30], ['som', 2.5, 30], ['osetr', 8, 20], ['mech', 20, 15, 1], ['chest', 60, 4.5, 1], ['gold', 300, .5, 1]];
+  const BON = [{ n:'Ночная рыбалка', cost:125, k:1, sc:'moon' }, { n:'Шторм', cost:375, k:3, sc:'storm' }];
+  const BAIT = .48, BAITS = 3;
+  const roll = t => { let r = Math.random() * 100; for (const x of t){ r -= x[2]; if (r < 0) return x } return t[0] };
+  function rollBonus(k){ const list = []; let left = 10, sum = 0; while (left > 0){ left--; const x = roll(NIGHT); list.push(x); sum += x[1] * k; if (x[3]) left++ } return { list, sum } }
+
+  /* ---------- звук ---------- */
+  let ac = null, nb = null; const sndOn = () => S.vsnd !== false;
+  function audio(){ if (!sndOn()) return; try{ ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); if (!nb){ nb = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1 } }catch(e){ ac = null } }
+  function tone(f, dur, vol, type = 'sine', at = 0, to = 0){ if (!ac || !sndOn() || skip) return; const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + .02) }
+  function noise(dur, vol, f0, f1, at = 0){ if (!ac || !nb || !sndOn() || skip) return; const t = ac.currentTime + at, s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = nb; b.type = 'bandpass'; b.Q.value = .8; b.frequency.setValueAtTime(f0, t); b.frequency.exponentialRampToValueAtTime(f1, t + dur); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(b).connect(g).connect(ac.destination); s.start(t); s.stop(t + dur) }
+  const sPlash = v => { noise(.45, .35 * v, 1800, 300); noise(.25, .2 * v, 4000, 900, .05) }, sReel = () => { for (let i = 0; i < 9; i++) tone(1500, .02, .04, 'square', i * .055) };
+  const sBell = () => [2093, 2637, 3136].forEach((f, i) => tone(f, .7, .1, 'sine', i * .09)), sWin = () => [523, 659, 784].forEach((f, i) => tone(f, .28, .12, 'triangle', i * .09));
+
+  /* ---------- сцена ---------- */
+  const cv = $('fsCv'), x = cv.getContext('2d'); let W = 0, H = 0, dpr = 1, hz = 0, bg = null, fg = null, on = false, scKey = '', place = 0, scene = null;
+  const SC = {
+    dawn:  { tag:'🌅 Утро',   sky:['#3d5c98', '#c98aa6', '#ffd7a6'], w:['#b59aa6', '#4a6286', '#152a48'], sun:'#ffe6ba', sx:.3, sy:.8, r:15, mt:['#9a94b8', '#6b7094', '#2b3a52'], cl:'#ffe3d6', gl:'255,232,205' },
+    day:   { tag:'☀️ День',   sky:['#2c82d4', '#79bdee', '#dcf1fa'], w:['#8fd0ec', '#2f86b8', '#0b4370'], sun:'#ffffff', sx:.42, sy:.42, r:14, mt:['#a9c5da', '#6f99b4', '#2d5b50'], cl:'#ffffff', gl:'255,255,255' },
+    dusk:  { tag:'🌇 Вечер',  sky:['#27295c', '#c24f70', '#ffb45e'], w:['#e2916c', '#7a4468', '#1d183c'], sun:'#ffd98a', sx:.3, sy:.84, r:18, mt:['#8f5478', '#5a3a66', '#211c38'], cl:'#ff9f88', gl:'255,205,140', fly:1 },
+    night: { tag:'🌙 Ночь',   sky:['#040920', '#0e1d44', '#2c4778'], w:['#2c4a7a', '#12244a', '#040a1a'], sun:'#f3f1dc', sx:.4, sy:.5, r:15, mt:['#2a3d66', '#192a4e', '#08101f'], cl:'#4a6190', gl:'200,220,255', star:1, fly:1 },
+    moon:  { tag:'🌕 Лунное озеро', sky:['#050a2a', '#1a2766', '#4a5fae'], w:['#4d68b4', '#17306e', '#050b26'], sun:'#fff6d2', sx:.36, sy:.46, r:40, mt:['#39498a', '#202e66', '#090f28'], cl:'#6478bd', gl:'190,235,255', star:1, fly:1, bio:1 },
+    storm: { tag:'⛈ Шторм',  sky:['#07060f', '#1d1a34', '#4b4468'], w:['#4c4a6e', '#1d1f3c', '#06070f'], sun:'#b9b3d6', sx:.7, sy:.3, r:0, mt:['#383655', '#232240', '#0b0b18'], cl:'#3d3a58', gl:'205,200,255', rain:1, bio:1 },
+  };
+  const byClock = () => { const h = new Date().getHours(); return h >= 5 && h < 9 ? 'dawn' : h >= 9 && h < 17 ? 'day' : h >= 17 && h < 21 ? 'dusk' : 'night' };
+  const rnd = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 };
+  const rgba = (h, a) => `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a})`;
+  const layer = (w, h) => { const c = document.createElement('canvas'); c.width = Math.ceil(w * dpr); c.height = Math.ceil(h * dpr); const g = c.getContext('2d'); g.scale(dpr, dpr); return [c, g] };
+  function build(){
+    const c = SC[scKey]; scene = c; const R = rnd(11 + place * 7); let g;
+    [bg, g] = layer(W, hz);
+    let gr = g.createLinearGradient(0, 0, 0, hz); c.sky.forEach((s, i) => gr.addColorStop([0, .58, 1][i], s)); g.fillStyle = gr; g.fillRect(0, 0, W, hz);
+    if (c.star) for (let i = 0; i < 130; i++){ g.fillStyle = `rgba(255,255,255,${.25 + R() * .7})`; const s = R() < .1 ? 1.5 : .8; g.beginPath(); g.arc(R() * W, R() * hz * .8, s * (.5 + R() * .5), 0, 7); g.fill() }
+    if (c.r){ const sx = c.sx * W, sy = c.sy * hz, rr = c.r;
+      gr = g.createRadialGradient(sx, sy, rr * .6, sx, sy, rr * 7); gr.addColorStop(0, rgba(c.sun, .75)); gr.addColorStop(.25, rgba(c.sun, .25)); gr.addColorStop(1, rgba(c.sun, 0)); g.fillStyle = gr; g.fillRect(0, 0, W, hz);
+      g.fillStyle = c.sun; g.beginPath(); g.arc(sx, sy, rr, 0, 7); g.fill();
+      if (c.star){ g.save(); g.clip(); [[-.35, -.2, .28], [.2, .25, .34], [.35, -.35, .18], [-.2, .5, .2], [.05, -.55, .14]].forEach(k => { g.fillStyle = 'rgba(150,150,140,.28)'; g.beginPath(); g.arc(sx + k[0] * rr, sy + k[1] * rr, k[2] * rr, 0, 7); g.fill() }); g.restore() } }
+    // облака из мягких клубов, снизу темнее
+    for (let i = 0; i < (c.rain ? 16 : 6); i++){ const cx = R() * W * 1.1, cy = hz * (c.rain ? .02 + R() * .4 : .1 + R() * .38), w = 34 + R() * 60;
+      for (let k = 0; k < 14; k++){ const px = cx + (R() - .5) * w * 1.7, py = cy + (R() - .5) * 9 - (1 - Math.abs(px - cx) / w) * 5, r = 7 + R() * 14 * (c.rain ? 1.8 : 1); gr = g.createRadialGradient(px, py - r * .3, 0, px, py, r); const a = c.rain ? .42 : c.star ? .13 : .3; gr.addColorStop(0, rgba(c.cl, a)); gr.addColorStop(1, rgba(c.cl, 0)); g.fillStyle = gr; g.beginPath(); g.ellipse(px, py, r * 1.7, r, 0, 0, 7); g.fill() } }
+    // горы: ломаный хребет, снег на вершинах, дымка у подножия
+    const ridge = (base, amp, seed, rough) => { const q = rnd(seed), ph = [q() * 6, q() * 6, q() * 6]; return px => { const u = px / W * 6; return base - amp * (.5 + .32 * Math.sin(u * 1.1 + ph[0]) + .2 * Math.sin(u * 2.7 + ph[1]) + rough * (Math.abs((u * 2.3 + ph[2]) % 1 - .5) - .25)) } };
+    const mount = (f, col, snowA, haze) => { g.beginPath(); g.moveTo(0, hz); for (let px = 0; px <= W; px += 2) g.lineTo(px, f(px)); g.lineTo(W, hz); g.closePath(); gr = g.createLinearGradient(0, hz * .42, 0, hz); gr.addColorStop(0, col); gr.addColorStop(1, haze); g.fillStyle = gr; g.fill();
+      if (snowA){ g.save(); g.clip(); for (let px = 0; px < W; px += 3){ const y = f(px), d = 5 + R() * 13 * Math.max(0, (hz * .74 - y) / (hz * .3)); if (y < hz * .74){ gr = g.createLinearGradient(0, y, 0, y + d); gr.addColorStop(0, `rgba(255,255,255,${snowA})`); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(px, y, 3.2, d) } } g.restore() } };
+    const hazeC = c.sky[2];
+    if (place < 2){ mount(ridge(hz * .86, hz * .42, 5 + place, .5), c.mt[0], c.star || c.rain ? .25 : .65, hazeC); mount(ridge(hz * .95, hz * .26, 9 + place, .3), c.mt[1], 0, c.mt[0]) }
+    else { mount(ridge(hz * 1.03, hz * .16, 21, .4), c.mt[0], 0, hazeC); // открытая вода: далёкий остров и маяк
+      const lx = W * .83, ly = hz * .95; g.fillStyle = c.mt[2]; g.beginPath(); g.ellipse(lx, hz + 2, 46, 13, 0, 0, 7); g.fill(); g.fillStyle = '#e9e4da'; g.beginPath(); g.moveTo(lx - 5, ly); g.lineTo(lx - 3, ly - 34); g.lineTo(lx + 3, ly - 34); g.lineTo(lx + 5, ly); g.fill(); g.fillStyle = '#c8323c'; g.fillRect(lx - 4.2, ly - 13, 8.4, 6); g.fillRect(lx - 3.6, ly - 27, 7.2, 6); g.fillStyle = '#2a2f38'; g.fillRect(lx - 4, ly - 41, 8, 2); g.fillStyle = '#ffe28a'; g.fillRect(lx - 2.6, ly - 39, 5.2, 5); }
+    // лес на дальнем берегу
+    if (place < 2) for (let row = 0; row < 2; row++){ const col = row ? c.mt[2] : c.mt[1]; for (let px = -4; px < W + 6; px += 3 + R() * 4){ const h = (place ? 9 : 16) * (.6 + R() * .9) * (row ? 1 : 1.25), b = hz + 1, w = h * .24; g.fillStyle = col; g.beginPath(); for (let k = 0; k < 4; k++){ const yy = b - h + h * .24 * k; g.moveTo(px, yy - h * .05); g.lineTo(px - w * (.4 + k * .22), yy + h * .3); g.lineTo(px + w * (.4 + k * .22), yy + h * .3) } g.fill() } }
+    gr = g.createLinearGradient(0, hz - 14, 0, hz); gr.addColorStop(0, rgba(hazeC, 0)); gr.addColorStop(1, rgba(hazeC, .4)); g.fillStyle = gr; g.fillRect(0, hz - 14, W, 14);
+    // передний план: мостки, камыш, фонарь
+    [fg, g] = layer(W, H); const dark = c.star || c.rain || c.fly, py = H - 30;
+    if (place === 0 || scKey === 'moon'){ // камыш и кувшинки
+      for (let s = 0; s < 2; s++) for (let i = 0; i < 15; i++){ const bx = s ? W - R() * 26 : R() * 46, h = 46 + R() * 62, lean = (R() - .5) * 22 + (s ? -8 : 8); g.strokeStyle = dark ? ['#12251c', '#1b3324', '#0c1a14'][i % 3] : ['#3c6b34', '#5b8f45', '#2a5128'][i % 3]; g.lineWidth = 1.6 + R() * 1.5; g.lineCap = 'round'; g.beginPath(); g.moveTo(bx, H); g.quadraticCurveTo(bx + lean * .2, H - h * .6, bx + lean, H - h); g.stroke(); if (i % 4 === 0){ g.strokeStyle = dark ? '#2e1d12' : '#6b4122'; g.lineWidth = 5; g.beginPath(); g.moveTo(bx + lean * .86, H - h * .93); g.lineTo(bx + lean * 1.02, H - h * 1.12); g.stroke() } }
+      [[.16, .62, 13], [.24, .7, 17], [.7, .5, 10]].forEach(l => { const lx = l[0] * W, ly = hz + (H - hz) * l[1]; g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(lx + 1, ly + 2, l[2], l[2] * .32, 0, 0, 7); g.fill(); gr = g.createLinearGradient(lx - l[2], ly, lx + l[2], ly); gr.addColorStop(0, dark ? '#1d4a34' : '#6fae4d'); gr.addColorStop(1, dark ? '#0f2c22' : '#39732f'); g.fillStyle = gr; g.beginPath(); g.moveTo(lx, ly); g.ellipse(lx, ly, l[2], l[2] * .32, 0, .35, 6.1); g.closePath(); g.fill() });
+    }
+    gr = g.createLinearGradient(0, py, 0, H); gr.addColorStop(0, dark ? '#5a4436' : '#b98d5f'); gr.addColorStop(1, dark ? '#1f1510' : '#6e4a2a'); g.fillStyle = gr; g.fillRect(W * .5, py, W * .5, 30);
+    g.fillStyle = dark ? '#1a110c' : '#4a3019'; g.fillRect(W * .5, py + 24, W * .5, 6);
+    for (let i = 0; i < 9; i++){ const a = W * .5 + i * W * .062; g.strokeStyle = 'rgba(0,0,0,.5)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(a + 8, py); g.lineTo(a, py + 24); g.stroke(); g.strokeStyle = 'rgba(255,235,200,.16)'; g.lineWidth = .8; g.beginPath(); g.moveTo(a + 9.5, py); g.lineTo(a + 1.5, py + 24); g.stroke(); for (let k = 0; k < 3; k++){ g.strokeStyle = 'rgba(30,15,5,.22)'; g.beginPath(); g.moveTo(a + 4 + k * 5 + 6, py + 2); g.lineTo(a + 4 + k * 5, py + 22); g.stroke() } }
+    g.fillStyle = 'rgba(255,240,210,.3)'; g.fillRect(W * .5, py, W * .5, 1.4);
+    const post = W * .53; gr = g.createLinearGradient(post - 6, 0, post + 6, 0); gr.addColorStop(0, dark ? '#6a503e' : '#c79a68'); gr.addColorStop(1, dark ? '#1d130d' : '#63421f'); g.fillStyle = gr; g.fillRect(post - 6, py - 34, 12, 64); g.fillStyle = dark ? '#7a5f4b' : '#dcb485'; g.beginPath(); g.ellipse(post, py - 34, 6, 2.2, 0, 0, 7); g.fill();
+    g.strokeStyle = dark ? '#9c8a6c' : '#e6d2a6'; g.lineWidth = 2.2; for (let k = 0; k < 3; k++){ g.beginPath(); g.moveTo(post - 6, py - 16 + k * 3); g.lineTo(post + 6, py - 14 + k * 3); g.stroke() }
+    // фонарь на столбике
+    g.fillStyle = '#1b1d22'; g.fillRect(post - 5, py - 56, 10, 3); g.fillRect(post - 6, py - 38, 12, 3.5); g.strokeStyle = '#1b1d22'; g.lineWidth = 1.2; g.strokeRect(post - 4.5, py - 53, 9, 15); g.beginPath(); g.arc(post, py - 57, 4, Math.PI, 0); g.stroke(); g.fillStyle = dark ? '#ffdf8a' : 'rgba(220,240,255,.45)'; g.fillRect(post - 3.6, py - 52, 7.2, 13);
+    if (dark){ gr = g.createRadialGradient(post, py - 46, 1, post, py - 46, 62); gr.addColorStop(0, 'rgba(255,205,110,.75)'); gr.addColorStop(.3, 'rgba(255,180,80,.22)'); gr.addColorStop(1, 'rgba(255,170,60,0)'); g.fillStyle = gr; g.fillRect(post - 64, py - 110, 128, 128) }
+    $('fsTag').textContent = c.tag + (scKey === 'moon' || scKey === 'storm' ? '' : ' · ' + PLACES[place].n);
+  }
+  function setScene(k){ if (k !== scKey){ scKey = k; if (W) build() } }
+  function resize(){ const r = cv.getBoundingClientRect(); if (!r.width) return; dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; hz = Math.round(H * .4); cv.width = W * dpr; cv.height = H * dpr; build() }
+
+  // состояние анимации
+  const A0 = { th:-.42, bend:0, bob:0, bx:0, by:0, sink:0, item:null, ip:0, big:1, uw:0, uk:null, ut:0 };
+  let A = { ...A0 }, parts = [], rings = [], flash = 0, skip = false, sp = 1;
+  const flies = Array.from({ length: 16 }, (_, i) => ({ a: i * 2.4, b: i * 1.7, x: (i * .618) % 1, y: .34 + (i * .37 % 1) * .46 }));
+  const ease = { lin: k => k, io: k => k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2, out: k => 1 - (1 - k) ** 3, in: k => k * k, back: k => 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2 };
+  const tw = (ms, f, e = 'io') => new Promise(r => { if (skip){ f(1); return r() } const t0 = performance.now(), d = ms / sp; (function s(){ const k = skip ? 1 : Math.min(1, (performance.now() - t0) / d); f(ease[e](k)); k < 1 ? requestAnimationFrame(s) : r() })() });
+  const wait = ms => tw(ms, () => {});
+  const lerp = (a, b, k) => a + (b - a) * k, spot = () => [W * .34, hz + (H - hz) * .4];
+  function rod(){ const L = H * .82, bx = W * .9, by = H + 6, d = (a, l) => [bx + Math.sin(a) * l, by - Math.cos(a) * l]; const m = d(A.th * .72, L * .55), t = d(A.th, L); return { b: [bx, by], m, t: [t[0] - A.bend * 26, t[1] + A.bend * 34] } }
+  function splash(px, py, n, v){ if (skip) return; for (let i = 0; i < n; i++) parts.push({ x: px + (Math.random() - .5) * 12, y: py, vx: (Math.random() - .5) * 110 * v, vy: -(60 + Math.random() * 150) * v, r: 1 + Math.random() * 2.2, y0: py + 4 }); rings.push({ x: px, y: py, t: 0 }, { x: px, y: py, t: -.22 }) }
+
+  function water(t){
+    const c = scene; let g = x.createLinearGradient(0, hz, 0, H); g.addColorStop(0, c.w[0]); g.addColorStop(.32, c.w[1]); g.addColorStop(1, c.w[2]); x.fillStyle = g; x.fillRect(0, hz, W, H - hz);
+    const wav = scKey === 'storm' ? 2.4 : place === 2 ? 1.5 : 1, rh = Math.min(hz, (H - hz) * .72);
+    for (let y = 0; y < rh; y += 2){ const dx = (Math.sin(y * .42 - t * 2.3) + Math.sin(y * .17 + t * 1.4)) * (.7 + y * .035) * wav; x.globalAlpha = .62 * (1 - y / rh) ** 1.15; x.drawImage(bg, 0, (hz - y - 2) * dpr, W * dpr, 2 * dpr, dx - 8, hz + y, W + 16, 2.2) }
+    x.globalAlpha = 1;
+    // рябь: чем ближе, тем крупнее
+    const sx = c.sx * W;
+    for (let r = 0; r < 30; r++){ const k = r / 29, y = hz + 2 + k ** 1.7 * (H - hz), s = .35 + k * 2.1;
+      for (let i = 0; i < 8; i++){ const h = Math.sin(r * 12.9 + i * 78.2) * 43758.5, f = h - Math.floor(h), px = ((f * W * 1.3 + t * (5 + 9 * k) * (r % 2 ? 1 : -.6) * wav) % (W * 1.2) + W * 1.2) % (W * 1.2) - W * .1, a = (.04 + .13 * Math.abs(Math.sin(t * 1.3 + f * 20))) * (1 - k * .35); x.fillStyle = i % 3 ? `rgba(${c.gl},${a})` : `rgba(0,10,30,${a})`; x.beginPath(); x.ellipse(px, y + Math.sin(t * 1.6 + f * 9) * s * wav, 11 * s, .75 * s, 0, 0, 7); x.fill() }
+      if (c.r){ const w = (c.r * .5 + k * 26) * (.6 + .5 * Math.sin(r * 7.3 + t * 2.6)); x.fillStyle = rgba(c.sun, (.5 - k * .34) * (.55 + .45 * Math.sin(t * 3.1 + r * 2.2))); x.beginPath(); x.ellipse(sx + Math.sin(r * 2.1 + t * 1.7) * 4 * s, y, Math.max(2, w), .9 * s, 0, 0, 7); x.fill() } }
+    if (c.bio){ x.globalCompositeOperation = 'lighter'; for (let i = 0; i < 34; i++){ const f = (i * .618) % 1, k = (i * .377) % 1, a = .5 + .5 * Math.sin(t * 1.5 + i * 2.1), px = f * W + Math.sin(t * .5 + i) * 9, py = hz + 12 + k * (H - hz - 14), r = 3 + k * 7; const q = x.createRadialGradient(px, py, 0, px, py, r); q.addColorStop(0, `rgba(80,245,255,${.5 * a})`); q.addColorStop(1, 'rgba(40,160,255,0)'); x.fillStyle = q; x.beginPath(); x.ellipse(px, py, r * 1.6, r * .6, 0, 0, 7); x.fill() } x.globalCompositeOperation = 'source-over' }
+  }
+  function drawItem(k, hx, hy, w, rot, glow){
+    const im = FS_PIC[k]; if (!im.complete || !im.naturalWidth) return; const h = w * 120 / 220; x.save(); x.translate(hx, hy);
+    if (glow){ const g = x.createRadialGradient(0, w * .4, 4, 0, w * .4, w * .85); g.addColorStop(0, 'rgba(255,225,120,.75)'); g.addColorStop(1, 'rgba(255,200,60,0)'); x.fillStyle = g; x.fillRect(-w, -w * .6, w * 2, w * 2) }
+    if (FS_SPEC.includes(k)){ x.rotate(-Math.PI / 2 + rot); const nx = k === 'mech' ? 219 : FS_NOSE; x.drawImage(im, -nx / 220 * w, -h / 2, w, h) } else { x.rotate(rot); x.drawImage(im, -w / 2, -2, w, h) }
+    x.restore();
+  }
+  // подводный кадр: рыба тянет леску, тело изгибается по полосам
+  function under(t){
+    const k = A.uw, top = H * (1 - k) - 12 + 12 * (1 - k), q = A.ut; x.save(); x.beginPath(); x.moveTo(0, H); x.lineTo(0, top); for (let px = 0; px <= W; px += 6) x.lineTo(px, top + Math.sin(px * .05 + t * 5) * 6 * (k < 1 ? 1 : 0) - (k >= 1 ? 14 : 0)); x.lineTo(W, H); x.closePath(); x.clip();
+    const dk = scene.star || scene.rain || scene.fly; let g = x.createLinearGradient(0, 0, 0, H); (dk ? ['#1d5f8c', '#0b2f58', '#030d1f'] : ['#58c4de', '#1676a4', '#06304f']).forEach((s, i) => g.addColorStop(i / 2, s)); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.globalCompositeOperation = 'lighter'; for (let i = 0; i < 7; i++){ const a = W * (.06 + i * .15) + Math.sin(t * .6 + i) * 12, w = 10 + i % 3 * 12; g = x.createLinearGradient(0, 0, 0, H * .85); g.addColorStop(0, `rgba(190,240,255,${.2 + .07 * Math.sin(t + i * 2)})`); g.addColorStop(1, 'rgba(190,240,255,0)'); x.fillStyle = g; x.beginPath(); x.moveTo(a, 0); x.lineTo(a + w, 0); x.lineTo(a + w - 50, H * .85); x.lineTo(a - 70, H * .85); x.fill() } x.globalCompositeOperation = 'source-over';
+    x.fillStyle = dk ? '#04101f' : '#0a3550'; x.beginPath(); x.moveTo(0, H); for (let px = 0; px <= W; px += 8) x.lineTo(px, H - 20 - 9 * Math.sin(px * .021 + 1) - 5 * Math.sin(px * .07)); x.lineTo(W, H); x.fill();
+    for (let i = 0; i < 11; i++){ const bx = (i * .618 % 1) * W, h = 40 + (i * .37 % 1) * 80; x.strokeStyle = dk ? '#0a2a2c' : '#136058'; x.lineWidth = 5; x.lineCap = 'round'; x.beginPath(); x.moveTo(bx, H - 8); x.bezierCurveTo(bx + Math.sin(t * 1.2 + i) * 12, H - h * .4, bx - Math.sin(t * 1.2 + i) * 14, H - h * .7, bx + Math.sin(t * 1.3 + i) * 20, H - h); x.stroke() }
+    const isF = FS_SPEC.includes(A.uk), w = Math.min(W * .74, 330), h = w * 120 / 220, fx = lerp(-w * .5, W * .5, ease.out(Math.min(1, q * 1.5))) + Math.sin(t * 5) * 7, fy = H * .56 + Math.sin(t * 3.4) * 10 - Math.max(0, q - .72) * H * 1.5, im = FS_PIC[A.uk], nose = isF ? fx + w * ((A.uk === 'mech' ? 160 : FS_NOSE) / 220 - .5) : fx, ny = isF ? fy : fy - h * .46;
+    x.strokeStyle = 'rgba(240,250,255,.85)'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(W * .86, -10); x.quadraticCurveTo(lerp(nose, W * .86, .5) + Math.sin(t * 24) * 2.4, ny * .5, nose, ny); x.stroke();
+    if (A.uk === 'gold' || A.uk === 'chest'){ g = x.createRadialGradient(fx, fy, 10, fx, fy, w * .72); g.addColorStop(0, 'rgba(255,215,100,.65)'); g.addColorStop(1, 'rgba(255,190,60,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H) }
+    if (im.complete && im.naturalWidth){ if (isF){ const n = 44, iw = im.naturalWidth / n; for (let i = 0; i < n; i++){ const u = 1 - i / n; x.drawImage(im, i * iw, 0, iw, im.naturalHeight, fx - w / 2 + i * w / n, fy - h / 2 + Math.sin(t * 13 + u * 3.6) * (u ** 1.8) * h * .2, w / n + .6, h) } } else { const ww = w * .72; x.drawImage(im, fx - ww / 2, fy - ww * .27, ww, ww * 120 / 220) } }
+    for (let i = 0; i < 26; i++){ const f = (i * .618) % 1, p = (t * (.25 + f * .4) + f * 3) % 1, r = 1.4 + (i % 5) * .9, px = (i < 13 ? nose + Math.sin(i * 9) * 46 : f * W) + Math.sin(t * 3 + i) * 4, py = H - p * H * 1.1; x.strokeStyle = `rgba(225,248,255,${.75 * (1 - p)})`; x.lineWidth = 1; x.beginPath(); x.arc(px, py, r, 0, 7); x.stroke() }
+    if (k < 1){ x.strokeStyle = 'rgba(255,255,255,.75)'; x.lineWidth = 3; x.beginPath(); for (let px = 0; px <= W; px += 6) px ? x.lineTo(px, top + Math.sin(px * .05 + t * 5) * 6) : x.moveTo(0, top + Math.sin(t * 5) * 6); x.stroke() }
+    x.restore();
+  }
+  let last = 0;
+  function frame(now){
+    if (game !== 'fish'){ on = false; return } requestAnimationFrame(frame); if (!bg || skip && A.ut === -1) return;
+    const t = now / 1000, dt = Math.min(.05, t - last || .016); last = t; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    x.drawImage(bg, 0, 0, W, hz); water(t);
+    if (scene.rain){ if (Math.random() < .006) flash = 1; if (flash > .02){ x.fillStyle = `rgba(215,205,255,${flash * .5})`; x.fillRect(0, 0, W, H); if (flash > .6){ x.strokeStyle = '#fff'; x.lineWidth = 2; x.beginPath(); let lx = W * .2 + (Math.floor(t) * 97 % 100) / 100 * W * .6, ly = 0; x.moveTo(lx, 0); while (ly < hz){ ly += 12; lx += (Math.random() - .5) * 20; x.lineTo(lx, ly) } x.stroke() } flash *= .86 } }
+    const r = rod(), [sx, sy] = spot(), bobY = Math.sin(t * 2.2) * 1.6;
+    rings = rings.filter(q => (q.t += dt) < 1.3); rings.forEach(q => { if (q.t < 0) return; const k = q.t / 1.3; x.strokeStyle = `rgba(${scene.gl},${.7 * (1 - k)})`; x.lineWidth = 1.5; x.beginPath(); x.ellipse(q.x, q.y, 6 + k * 46, (6 + k * 46) * .3, 0, 0, 7); x.stroke() });
+    // поплавок: в воздухе, на воде или под водой
+    const inW = A.bob >= 1, hang = A.bob <= 0, bx = hang ? r.t[0] + Math.sin(t * 1.5) * 3 : inW ? sx : A.bx, by = hang ? r.t[1] + 44 : inW ? sy + bobY + A.sink * 15 : A.by;
+    let hook = [bx, by];
+    if (A.item){ const up = A.ip, hx = lerp(sx, r.t[0] - 4, up) + Math.sin(t * 2.4) * 5 * up, hy = lerp(sy + 6, Math.max(26, r.t[1] + 30), up); hook = [hx, hy] }
+    // леска
+    const slack = A.item ? 0 : inW ? (1 - A.sink) * 26 : hang ? 0 : 12; x.strokeStyle = scene.star || scene.rain ? 'rgba(225,235,255,.75)' : 'rgba(255,255,255,.85)'; x.lineWidth = .9; x.beginPath(); x.moveTo(r.t[0], r.t[1]); x.quadraticCurveTo((r.t[0] + hook[0]) / 2, (r.t[1] + hook[1]) / 2 + slack, hook[0], hook[1] - (A.item ? 0 : 9)); x.stroke();
+    if (!A.item){ x.save(); if (inW){ x.globalAlpha = .3; x.fillStyle = '#c22'; x.beginPath(); x.ellipse(bx, sy + 8, 3.4, 7, 0, 0, 7); x.fill(); x.globalAlpha = 1; x.beginPath(); x.rect(0, 0, W, sy + 2.5); x.clip() }
+      x.strokeStyle = '#ffe66b'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(bx, by - 8); x.lineTo(bx, by - 15); x.stroke(); const g = x.createLinearGradient(bx - 5, 0, bx + 5, 0); g.addColorStop(0, '#ff6a5e'); g.addColorStop(.4, '#e3222c'); g.addColorStop(1, '#8a0c16'); x.fillStyle = g; x.beginPath(); x.ellipse(bx, by - 2, 4.8, 7, 0, 0, 7); x.fill(); x.save(); x.clip(); x.fillStyle = '#fff'; x.fillRect(bx - 6, by - 1, 12, 9); x.restore(); x.fillStyle = 'rgba(255,255,255,.7)'; x.beginPath(); x.ellipse(bx - 1.6, by - 5, 1, 2, 0, 0, 7); x.fill(); x.restore() }
+    else { x.save(); if (A.ip < .5){ x.beginPath(); x.rect(0, 0, W, sy + 8); x.clip() } drawItem(A.item, hook[0], hook[1], Math.min(W * .42, 190) * A.big, Math.sin(t * 2.6) * .09 + (1 - A.ip) * .3, A.glow); x.restore(); if (!skip && A.ip > .4 && A.item !== 'none' && Math.random() < .25) parts.push({ x: hook[0] + (Math.random() - .5) * 16, y: hook[1] + 60 + Math.random() * 50, vx: 0, vy: 10, r: 1.4, y0: sy + 6 }) }
+    parts = parts.filter(p => { p.vy += 330 * dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.y > p.y0 && p.vy > 0) return false; x.fillStyle = `rgba(${scene.gl},.85)`; x.beginPath(); x.ellipse(p.x, p.y, p.r * .8, p.r * 1.2, 0, 0, 7); x.fill(); return true });
+    x.drawImage(fg, 0, 0, W, H);
+    // удилище сужается к кончику, пробковая ручка и катушка
+    const P = k => { const a = (1 - k) ** 2, b = 2 * k * (1 - k), c = k * k; return [a * r.b[0] + b * r.m[0] + c * r.t[0], a * r.b[1] + b * r.m[1] + c * r.t[1]] };
+    x.lineCap = 'round'; for (let i = 0; i < 22; i++){ const p = P(i / 22), q = P((i + 1) / 22), w = 5.4 * (1 - i / 22) + 1; x.strokeStyle = i < 5 ? '#b98a56' : i % 5 === 0 ? '#c9a14a' : '#15181e'; x.lineWidth = i < 5 ? 8 : w; x.beginPath(); x.moveTo(...p); x.lineTo(...q); x.stroke(); x.strokeStyle = i < 5 ? 'rgba(255,230,190,.45)' : 'rgba(200,225,255,.4)'; x.lineWidth = w * .25; x.beginPath(); x.moveTo(p[0] - w * .22, p[1]); x.lineTo(q[0] - w * .22, q[1]); x.stroke() }
+    const rp = P(.27); x.fillStyle = '#23272f'; x.beginPath(); x.arc(rp[0] - 9, rp[1] + 4, 9, 0, 7); x.fill(); x.strokeStyle = '#c9a14a'; x.lineWidth = 2; x.stroke(); x.strokeStyle = '#cfd6de'; const ra = A.item ? t * 14 : .6; x.beginPath(); x.moveTo(rp[0] - 9, rp[1] + 4); x.lineTo(rp[0] - 9 + Math.cos(ra) * 12, rp[1] + 4 + Math.sin(ra) * 12); x.stroke();
+    if (scene.fly){ x.globalCompositeOperation = 'lighter'; flies.forEach((f, i) => { const a = Math.max(0, Math.sin(t * 1.7 + f.a * 3)), px = f.x * W + Math.sin(t * .6 + f.a) * 16, py = f.y * H + Math.cos(t * .8 + f.b) * 11, g = x.createRadialGradient(px, py, 0, px, py, 8); g.addColorStop(0, `rgba(235,255,130,${.95 * a})`); g.addColorStop(.25, `rgba(200,255,80,${.4 * a})`); g.addColorStop(1, 'rgba(160,255,60,0)'); x.fillStyle = g; x.fillRect(px - 8, py - 8, 16, 16) }); x.globalCompositeOperation = 'source-over' }
+    if (scene.rain){ x.strokeStyle = 'rgba(200,215,255,.34)'; x.lineWidth = 1; x.beginPath(); for (let i = 0; i < 90; i++){ const px = ((i * 61.8 + t * 130) % (W + 60)) - 30, py = (i * 37.7 + t * (560 + i % 7 * 30)) % H; x.moveTo(px, py); x.lineTo(px + 3.4, py + 13) } x.stroke() }
+    if (A.uw > 0) under(t);
+  }
+
+  /* ---------- один заброс ---------- */
+  function res(html, cls){ const r = $('fsRes'); r.innerHTML = html; r.className = 'fsres on ' + cls }
+  const hideRes = () => $('fsRes').classList.remove('on');
+  async function cast(k, o = {}){ // k — что вытащим, o: big — подводный кадр, quick — без долгого ожидания
+    hideRes(); A = { ...A0 }; const r0 = A.th;
+    await tw(o.quick ? 200 : 320, q => A.th = lerp(r0, .34, q)); noise(.22, .12, 900, 3200);
+    const s0 = rod().t, [sx, sy] = spot();
+    tw(150, q => A.th = lerp(.34, -.78, q), 'out').then(() => tw(260, q => A.th = lerp(-.78, r0, q)));
+    await tw(o.quick ? 380 : 560, q => { A.bob = .5; A.bx = lerp(s0[0], sx, q); A.by = lerp(s0[1], sy, q) - Math.sin(q * Math.PI) * H * .2 }, 'io');
+    A.bob = 1; splash(sx, sy, 9, .6); sPlash(.5); haptic('light');
+    if (o.quick) await wait(260); else { await wait(650 + Math.random() * 500); for (let i = 0; i < (k === 'none' ? 1 : 2); i++){ await tw(130, q => A.sink = Math.sin(q * Math.PI) * .4); rings.push({ x: sx, y: sy, t: .1 }); haptic('tick'); tone(420, .06, .08); await wait(260 + Math.random() * 330) } }
+    if (k !== 'none'){ haptic('medium'); tone(190, .2, .25, 'triangle', 0, 90); await tw(o.quick ? 130 : 240, q => { A.sink = q; A.bend = q }, 'out') }
+    if (o.big && !skip){ A.uk = k; sPlash(.8); const n = o.quick ? 1400 : 2100; tw(n, q => A.ut = q, 'lin').then(() => A.ut = 0); await tw(330, q => A.uw = q); for (let i = 0; i < 4; i++) tone(70, .25, .22, 'sine', i * .36, 48); await wait(n - 660); await tw(330, q => A.uw = 1 - q); A.uw = 0 }
+    A.item = k; A.ip = 0; A.glow = !!o.big; A.big = k === 'none' ? .42 : FS_SPEC.includes(k) ? 1 : .8; if (o.grow) A.big *= 1.12 ** o.grow; splash(sx, sy, k === 'none' ? 5 : o.big ? 34 : 18, o.big ? 1.3 : 1); if (k !== 'none') sPlash(o.big ? 1 : .7); sReel();
+    await tw(o.quick ? 330 : 620, q => { A.ip = q; A.bend = (1 - q) * .8 + (k === 'none' ? 0 : .28) }, 'out');
+  }
+
+  /* ---------- игра ---------- */
+  let st = null, running = false; // st: улов, который ждёт решения {bet, win, k, n, baits}
+  const bx = v => '×' + String(v).replace('.', ','), pc = v => String(v).replace('.', ',') + '%';
+  const tabHtml = (t, k = 1) => t.map(r => `<div data-k="${r[0]}"><img src="${FS_IMG[r[0]]}" alt=""><small>${FS_NAME[r[0]].replace('Старый ботинок', 'Ботинок').replace('Золотая рыбка', 'Золотая')}</small><b>${r[1] ? bx(r[1] * k) : '—'}${r[3] ? ' ➕' : ''}</b><small>${pc(r[2])}</small></div>`).join('');
+  function ui(){
+    const b = bets.fish.get(); $('fsBtn').textContent = running ? 'Ждём поклёвку…' : 'Закинуть · ' + M(b); $('fsBtn').hidden = !!st; $('fsBtn').style.display = st ? 'none' : ''; $('fsOffer').hidden = !st; $('fsSnd').textContent = sndOn() ? '🔊' : '🔇';
+    BON.forEach((q, i) => $('fsP' + i).textContent = M(b * q.cost));
+    if (st){ $('fsTake').innerHTML = `Забрать<small>${M(st.win)}</small>`; const l = BAITS - st.baits; $('fsBait').innerHTML = l ? `Живец ×2<small>шанс 48% · ещё ${l} ${l === 1 ? 'раз' : 'раза'}</small>` : 'Живцов нет<small>забирай улов</small>'; $('fsBait').disabled = running || !l; $('fsTake').disabled = running }
+  }
+  function lock(v){ running = v; busy.fish = v; bets.fish.lock(v || !!st); document.querySelectorAll('#fsPlace button,.fsbuy button').forEach(b => b.disabled = v || !!st); $('fsBtn').disabled = v; ui() }
+  const showTab = k => { $('fsTab').innerHTML = tabHtml(PLACES[place].t); $('fsTab').style.gridTemplateColumns = `repeat(${PLACES[place].t.length},1fr)`; if (k){ const e = $('fsTab').querySelector(`[data-k=${k}]`); if (e) e.classList.add('hit') } };
+  // аквариум: запоминаем пойманный вид
+  function log(k){ if (!FS_SPEC.includes(k)) return; if (!S.aq || typeof S.aq !== 'object') S.aq = {}; const had = FS_SPEC.every(f => S.aq[f]), first = !S.aq[k]; S.aq[k] = (S.aq[k] || 0) + 1; if (!had && FS_SPEC.every(f => S.aq[f])) setTimeout(() => { toast('🏅 Аквариум собран! Ты — Мастер рыбалки', 'w'); confetti() }, 1800); else if (first && !skip) setTimeout(() => toast('🐠 Новый вид в аквариуме: ' + FS_NAME[k], 'w'), 900) }
+  async function play(){
+    if (running || st) return; const bet = bets.fish.get(); if (!take(bet, 'fish')) return;
+    audio(); const [k, m] = roll(PLACES[place].t), win = r6(bet * m);
+    S.fp = { b: bet, w: win }; save(); lock(true); showTab(); setScene(byClock()); // итог записан: если закрыть приложение, выигрыш придёт при следующем запуске
+    await cast(k, { big: m >= 3 }); log(k); showTab(k);
+    if (win > 0){ st = { bet, win, k, baits: 0 }; save(); lock(false); res(`<b>${bx(m)}</b><span>${FS_NAME[k]} · ${M(win)}</span>`, m > 1 ? 'w' : ''); if (m > 1) sWin(); if (m >= 3){ sBell(); confetti() } haptic('ok') }
+    else { delete S.fp; pay(bet, 0, 'fish'); lock(false); res(`<b>${FS_NAME[k]}</b><span>×0</span>`, 'l'); tone(200, .3, .1, 'sine', 0, 110); haptic('err') }
+  }
+  function claim(silent){ if (!st || running) return; const s = st; st = null; delete S.fp; pay(s.bet, s.win, 'fish'); lock(false); hideRes(); A = { ...A0 }; if (!silent){ toast('🎣 ' + FS_NAME[s.k] + ': +' + M(s.win), 'w'); if (s.win >= s.bet * 3) confetti() } }
+  async function bait(){
+    if (!st || running || st.baits >= BAITS) return; audio(); const ok = Math.random() < BAIT, s = st; s.baits++; s.win = ok ? r6(s.win * 2) : 0; S.fp = { b: s.bet, w: s.win }; save(); lock(true);
+    await cast(ok ? s.k : 'none', { grow: s.baits });
+    if (ok){ lock(false); res(`<b>${bx(r6(s.win / s.bet))}</b><span>Живец сработал · ${M(s.win)}</span>`, 'w'); sWin(); haptic('ok'); if (s.baits === BAITS){ sBell(); confetti() } }
+    else { st = null; delete S.fp; pay(s.bet, 0, 'fish'); lock(false); res('<b>Сорвалась!</b><span>живец съеден, выигрыш сгорел</span>', 'l'); tone(200, .3, .1, 'sine', 0, 110); haptic('err') }
+  }
+
+  /* ---------- покупка бонуса ---------- */
+  const modal = $('fsModal');
+  function offer(i){ const q = BON[i], b = bets.fish.get(); modal.className = 'fsmodal'; modal.hidden = false;
+    modal.innerHTML = `<div class="fscard"><h3>${i ? '⛈' : '🌕'} ${q.n}</h3><p>10 забросов ${i ? 'в шторм, все уловы ×3' : 'на лунном озере'}. Улов со знаком ➕ даёт ещё один заброс. Множители считаются от ставки ${M(b)}.</p><div class="fstab">${tabHtml(NIGHT, q.k)}</div><p>В среднем бонус возвращает 95,5% цены. Можно поймать и меньше, чем он стоит.</p><button class="gbtn cta" data-x="buy">Купить за ${M(b * q.cost)}</button><button class="ghostbtn" data-x="no" style="width:100%;margin-top:8px">Отмена</button></div>`;
+    modal.onclick = e => { const x = e.target.closest('[data-x]'); if (e.target === modal || x && x.dataset.x === 'no') modal.hidden = true; else if (x && x.dataset.x === 'buy'){ modal.hidden = true; bonus(i) } } }
+  const fade = async v => { $('fsFade').classList.toggle('on', v); await new Promise(r => setTimeout(r, 620)) };
+  async function bonus(i){
+    if (running || st) return; const q = BON[i], bet = bets.fish.get(), cost = r6(bet * q.cost); if (!take(cost, 'fish')) return;
+    audio(); const R = rollBonus(q.k), total = r6(R.sum * bet); S.fp = { b: cost, w: total }; R.list.forEach(r => { skip = true; log(r[0]); skip = false }); save();
+    lock(true); hideRes(); A = { ...A0 }; $('g-fish').scrollTo({ top: 0, behavior: 'smooth' });
+    $('fsMainUI').hidden = true; $('fsBonusUI').hidden = false; $('fsGrid').innerHTML = ''; $('fsSkip').disabled = false; let left = 10, sum = 0; $('fsLeft').textContent = left; $('fsSum').textContent = fmt(0);
+    await fade(true); setScene(q.sc); tone(98, 1.6, .2, 'sine', 0, 147); await fade(false); res(`<b>${i ? '⛈ Шторм' : '🌕 Клёв начался'}</b><span>10 забросов</span>`, 'w'); await wait(900);
+    sp = 1.25;
+    for (const r of R.list){
+      left--; $('fsLeft').textContent = left; await cast(r[0], { quick: true, big: r[1] >= 60 });
+      const m = r[1] * q.k, from = sum; sum = r6(sum + m * bet); if (r[3]) left++; $('fsLeft').textContent = left;
+      const d = document.createElement('div'); d.className = m ? r[3] ? 'big' : '' : 'x0'; d.innerHTML = `<img src="${FS_IMG[r[0]]}" alt=""><b>${m ? bx(m) : '—'}</b>${r[3] ? '<i>+1</i>' : ''}`; $('fsGrid').appendChild(d);
+      if (m){ res(`<b>${bx(m)}</b><span>${FS_NAME[r[0]]}${r[3] ? ' · ещё заброс!' : ''}</span>`, 'w'); r[3] ? sBell() : tone(660, .2, .1, 'triangle'); haptic(r[3] ? 'ok' : 'tick') } else res('<b>Пусто</b>', 'l');
+      await tw(r[3] ? 700 : 420, k => $('fsSum').textContent = fmt(lerp(from, sum, k)), 'out');
+    }
+    skip = false; sp = 1; $('fsSkip').disabled = true; await new Promise(r => setTimeout(r, 350)); finish(q, i, R, cost, total, bet);
+  }
+  function finish(q, i, R, cost, total, bet){
+    delete S.fp; pay(cost, total, 'fish'); const cnt = {}; R.list.forEach(r => { if (r[1]) cnt[r[0]] = (cnt[r[0]] || 0) + 1 });
+    const won = total > cost; modal.className = 'fsmodal fsfin' + (i ? ' storm' : ''); modal.hidden = false;
+    modal.innerHTML = `<div class="fscard"><h3>${won ? 'Отличный улов!' : 'Улов на причале'}</h3><p>${R.list.length} забросов · бонус стоил ${M(cost)}</p><div class="fstro">${NIGHT.slice().reverse().filter(r => cnt[r[0]]).map(r => `<div><img src="${FS_IMG[r[0]]}" alt=""><b>${cnt[r[0]]} шт · ${bx(r[1] * q.k)}</b></div>`).join('') || '<p>Ни одной рыбы</p>'}</div><div class="fsgoldn" id="fsGold">0</div><p>${bx(r6(total / bet))} от ставки</p><button class="gbtn cta" data-x="ok">Забрать</button></div>`;
+    const t0 = performance.now(); (function up(){ const e = $('fsGold'); if (!e) return; const k = Math.min(1, (performance.now() - t0) / 1300); e.textContent = M(total * ease.out(k)); if (k < 1) requestAnimationFrame(up) })();
+    if (won){ confetti(); sBell() } else sWin();
+    modal.onclick = async e => { if (!e.target.closest('[data-x]')) return; modal.onclick = null; await fade(true); modal.hidden = true; modal.innerHTML = ''; hideRes(); A = { ...A0 }; setScene(byClock()); $('fsMainUI').hidden = false; $('fsBonusUI').hidden = true; lock(false); fade(false) };
+  }
+  $('fsSkip').onclick = () => { skip = true; $('fsSkip').disabled = true };
+  $('fsBtn').onclick = play; $('fsTake').onclick = () => claim(); $('fsBait').onclick = bait;
+  $('fsSnd').onclick = () => { S.vsnd = !sndOn(); save(); audio(); tone(880, .1, .1); ui() };
+  $('fsPlace').onclick = e => { const b = e.target.closest('[data-p]'); if (!b || running || st) return; place = +b.dataset.p; [...$('fsPlace').children].forEach(c => c.classList.toggle('on', c === b)); hideRes(); A = { ...A0 }; showTab(); build(); haptic('tick') };
+  document.querySelector('.fsbuy').onclick = e => { const b = e.target.closest('[data-b]'); if (b && !running && !st){ offer(+b.dataset.b); haptic('light') } };
+  const be = document.querySelector('[data-bet="fish"]'); be.addEventListener('input', () => setTimeout(ui)); be.addEventListener('click', () => setTimeout(ui)); document.addEventListener('curchange', ui);
+  addEventListener('resize', () => { if (game === 'fish') resize() });
+
+  /* ---------- аквариум в профиле ---------- */
+  let aqKey = '';
+  function aquarium(){
+    const a = S.aq || {}, got = FS_SPEC.filter(k => a[k]), key = JSON.stringify(a); $('aqBadge').hidden = got.length < FS_SPEC.length; $('aqSub').textContent = `Собрано видов: ${got.length} из ${FS_SPEC.length}`; if (key === aqKey) return; aqKey = key;
+    $('aqTank').innerHTML = [8, 23, 47, 68, 86].map((l, i) => `<i style="left:${l}%;animation-duration:${4 + i * .9}s;animation-delay:-${i * 1.3}s"></i>`).join('') + (got.length ? got.map((k, i) => `<img src="${FS_IMG[k]}" alt="" style="--w:${$('aqTank').clientWidth + 10 || 340}px;top:${6 + (i * 37 % 100) * 1.08}px;width:${k === 'gold' ? 92 : 70 + i % 3 * 10}px;animation-duration:${17 + i * 3.3}s;animation-delay:-${4 + i * 5.1}s">`).join('') : '<p>Пока пусто.<br>Поймай первую рыбу в игре «Рыбак»</p>');
+    $('aqGrid').innerHTML = FS_SPEC.map(k => `<div class="${a[k] ? '' : 'no'}"><img src="${FS_IMG[k]}" alt=""><b>${a[k] ? FS_NAME[k] : '???'}</b><small>${a[k] ? 'поймано: ' + a[k] : 'не поймана'}</small></div>`).join('');
+  }
+  function recover(){ if (!S.fp) return; const r = S.fp; delete S.fp; pay(r.b, r.w, 'fish'); if (r.w > 0) toast('Рыбак: ' + M(r.w) + ' из прошлого раунда', 'w') }
+  setScene(byClock()); showTab(); ui();
+  return { open(){ resize(); setScene(byClock()); ui(); if (!on){ on = true; requestAnimationFrame(frame) } }, leave(){ claim(true); modal.hidden = true }, recover, aquarium, PLACES, NIGHT, rollBonus, test: { setScene, set: o => Object.assign(A, o) } };
+})();
+
 /* ---------- boot ---------- */
 if (tg){ try{ tg.ready(); tg.expand(); tg.setHeaderColor('#0b0820'); tg.setBackgroundColor('#0b0820'); if (tg.disableVerticalSwipes) tg.disableVerticalSwipes() }catch(e){} }
 // при запуске забираем звёзды, оплаченные, пока приложение было закрыто
@@ -3951,7 +4374,7 @@ setTimeout(() => starsClaim(1), 1500);
 if (tg && ['tdesktop','macos'].includes(tg.platform) && tg.requestFullscreen && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0')){
   try{ tg.requestFullscreen() }catch(e){}
 }
-load(() => { migrate(); setCur(S.cur); renderTicker(); caseBadgeUpd(); loadRates(); snow.toggle(); vault.recover() });
+load(() => { migrate(); setCur(S.cur); renderTicker(); caseBadgeUpd(); loadRates(); snow.toggle(); vault.recover(); fish.recover() });
 setInterval(() => { caseBadgeUpd(); if (sheet === 'wallet') renderPacks(); if (current === 'cases') renderCases(); if (current === 'bonus' && !game) renderBonus(); if (sheet === 'case' && caseCur) caseBtn() }, 30000);
 </script>
 </body>

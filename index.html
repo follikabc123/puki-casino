@@ -66,7 +66,9 @@ body[data-cur=uah] .chip{background:linear-gradient(180deg,#4d8bff 0 50%,#ffd23f
 body[data-cur=usdt] .chip{background:radial-gradient(circle at 35% 30%,#b6f5df,#26a17b 48%,#0d5c44);box-shadow:0 0 12px rgba(38,161,123,.55);color:#fff}
 body[data-cur=ton] .chip{background:radial-gradient(circle at 35% 30%,#bfeaff,#0098ea 48%,#00508a);box-shadow:0 0 12px rgba(0,152,234,.55);color:#fff}
 .top .balpill{position:relative}
-.curseg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+body[data-cur=stars] .chip{background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc400 45%,#e08a00);box-shadow:0 0 12px rgba(255,196,0,.6);color:#fff;text-shadow:0 1px 2px rgba(120,60,0,.6)}
+:is(.curseg,.depc) .chip[data-c=stars]{background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc400 45%,#e08a00);color:#fff;text-shadow:0 1px 2px rgba(120,60,0,.6);box-shadow:0 0 10px rgba(255,196,0,.5)}
+.curseg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
 .rate{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}.rate b{color:#fff}.rate span{font-size:11px;opacity:.8}
 .curseg button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);font-size:11px;font-weight:700}
 .curseg button.on{border-color:var(--lime);background:rgba(200,255,62,.14);box-shadow:0 0 14px rgba(200,255,62,.25)}
@@ -1095,10 +1097,12 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 <script>
 const tg = window.Telegram && window.Telegram.WebApp;
 const $ = id => document.getElementById(id);
-const CUR = { usdt:{ s:"₮", n:"USDT", t:"USDT" }, rub:{ s:"₽", n:"₽", t:"RUB" }, uah:{ s:"₴", n:"₴", t:"UAH" } };
-const DEC = { usdt:2, ton:2, rub:0, uah:0 };
+const CUR = { usdt:{ s:"₮", n:"USDT", t:"USDT" }, stars:{ s:"★", n:"⭐", t:"STARS" }, rub:{ s:"₽", n:"₽", t:"RUB" }, uah:{ s:"₴", n:"₴", t:"UAH" } };
+const DEC = { usdt:2, ton:2, rub:0, uah:0, stars:0 };
 // сколько единиц валюты за 1 USDT; это запасной курс, при запуске подтягивается живой
 const RATES = { usdt:1, ton:.32, rub:80, uah:41.5 };
+// Telegram Stars: 1 звезда = 1 рубль, поэтому курс звёзд всегда равен курсу рубля
+Object.defineProperty(RATES, 'stars', { get(){ return RATES.rub }, set(){}, enumerable: false });
 let RATES_T = 0, RATES_LIVE = false;
 const rate = () => RATES[(typeof S !== 'undefined' && S.cur) || 'usdt'] || 1;
 const num = n => Math.floor(n).toLocaleString('ru-RU');
@@ -1219,7 +1223,7 @@ function setCur(c){
 document.addEventListener("click", e => { const b = e.target.closest("[data-cur]"); if (!b || !b.parentElement.classList.contains("curseg")) return; setCur(b.dataset.cur); save(); haptic("tick"); toast("Валюта: " + CUR[S.cur].t) });
 function rateInfo(){
   const t = RATES_T ? new Date(RATES_T).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
-  ["rateInfo", "rateInfo2"].forEach(id => { const el = $(id); if (el) el.innerHTML = `1 USDT = <b>${RATES.rub.toFixed(2)} ₽</b> · <b>${RATES.uah.toFixed(2)} ₴</b><br><span>${RATES_LIVE ? "Курс обновлён " + t : "Курс примерный: не удалось загрузить живой"}</span>` });
+  ["rateInfo", "rateInfo2"].forEach(id => { const el = $(id); if (el) el.innerHTML = `1 USDT = <b>${RATES.rub.toFixed(2)} ₽</b> · <b>${RATES.uah.toFixed(2)} ₴</b> · <b>${Math.round(RATES.stars)} ⭐</b><br><span>${RATES_LIVE ? "Курс обновлён " + t : "Курс примерный: не удалось загрузить живой"}</span>` });
 }
 async function loadRates(force){
   try{ const c = JSON.parse(localStorage.getItem("puki_rates") || "null"); if (c && c.r){ Object.assign(RATES, c.r); RATES_T = c.t; RATES_LIVE = true; if (!force && Date.now() - c.t < 36e5){ Object.values(bets).forEach(b => b.refresh()); rateInfo(); render(); document.dispatchEvent(new Event("curchange")); return } } }catch(e){}
@@ -1291,7 +1295,7 @@ function closeGame(silent){
 function openSheet(name){ closeSheet(); sheet = name; $('sh-' + name).classList.add('on'); if (name === 'wallet'){ renderPacks(); depReset() } if (name === 'cur'){ curList(); rateInfo() } haptic('light'); backBtn() }
 // выбор валюты отображения: баланс хранится в USDT, показывается в выбранной валюте
 function curList(){
-  $('curList').innerHTML = Object.keys(CUR).map(k => `<button class="depc ${S.cur === k ? 'on' : ''}" data-vc="${k}"><span class="chip" data-c="${k}" style="--cs:${JSON.stringify(CUR[k].s).replace(/"/g, '&quot;')}"></span><span class="grow"><b>${CUR[k].t}</b><div class="muted" style="font-size:12px">${{ usdt:'Tether', ton:'Toncoin', rub:'Российский рубль', uah:'Украинская гривна' }[k]}</div></span><b>${(Math.floor(S.bal * RATES[k] * 10 ** DEC[k] + 1e-7) / 10 ** DEC[k]).toLocaleString('ru-RU', { minimumFractionDigits: DEC[k], maximumFractionDigits: DEC[k] })} ${CUR[k].n}</b></button>`).join('');
+  $('curList').innerHTML = Object.keys(CUR).map(k => `<button class="depc ${S.cur === k ? 'on' : ''}" data-vc="${k}"><span class="chip" data-c="${k}" style="--cs:${JSON.stringify(CUR[k].s).replace(/"/g, '&quot;')}"></span><span class="grow"><b>${CUR[k].t}</b><div class="muted" style="font-size:12px">${{ usdt:'Tether', ton:'Toncoin', rub:'Российский рубль', uah:'Украинская гривна', stars:'Telegram Stars · 1 ⭐ = 1 ₽' }[k]}</div></span><b>${(Math.floor(S.bal * RATES[k] * 10 ** DEC[k] + 1e-7) / 10 ** DEC[k]).toLocaleString('ru-RU', { minimumFractionDigits: DEC[k], maximumFractionDigits: DEC[k] })} ${CUR[k].n}</b></button>`).join('');
 }
 $('curList').addEventListener('click', e => { const b = e.target.closest('[data-vc]'); if (!b) return; setCur(b.dataset.vc); save(); curList(); haptic('tick'); setTimeout(closeSheet, 250) });
 function closeSheet(){ if (!sheet) return; if (sheet === 'case' && caseBusy) return; $('sh-' + sheet).classList.remove('on'); sheet = null; backBtn() }
@@ -1422,13 +1426,49 @@ $('depOk').onclick = () => {
 };
 function depList(){
   $('depSum').textContent = curStr(depUsdt, S.cur);
-  // единственный способ — Tether (USDT, TRC-20)
-  $('depList').innerHTML = `<button class="depc ${depPick === 'usdt' ? 'on' : ''}" data-dc="usdt"><span class="chip" data-c="usdt" style="--cs:${JSON.stringify(CUR.usdt.s).replace(/"/g, '&quot;')}"></span><span class="grow"><b>Tether</b><div class="muted" style="font-size:12px">USDT · TRC-20</div></span><b>${payUsdt()} USDT</b></button>`;
+  $('depList').innerHTML = `<button class="depc ${depPick === 'stars' ? 'on' : ''}" data-dc="stars"><span class="chip" data-c="stars"></span><span class="grow"><b>Telegram Stars</b><div class="muted" style="font-size:12px">оплата в Telegram · зачисление сразу</div></span><b>${payStars().toLocaleString('ru-RU')} ⭐</b></button><button class="depc ${depPick === 'usdt' ? 'on' : ''}" data-dc="usdt"><span class="chip" data-c="usdt" style="--cs:${JSON.stringify(CUR.usdt.s).replace(/"/g, '&quot;')}"></span><span class="grow"><b>Tether</b><div class="muted" style="font-size:12px">USDT · TRC-20</div></span><b>${payUsdt()} USDT</b></button>`;
 }
 // адрес для оплаты USDT (TRC-20)
 const PAY_ADDR = 'TVh3vPrrgp6DnyqA3eVYyeMby4RsKvvRss';
 const payUsdt = () => (Math.ceil(depUsdt * 100 - 1e-7) / 100).toFixed(2);
 const payLink = () => `tron:${PAY_ADDR}?amount=${payUsdt()}&token=USDT`;
+
+/* ---------- оплата Telegram Stars через наш сервер (1 ⭐ = 1 ₽) ---------- */
+const API = 'https://puki-server.illyasklyarenko1.workers.dev';
+const payStars = () => Math.max(1, Math.ceil(depUsdt * RATES.stars - 1e-7));
+const tgInit = () => (tg && tg.initData) || '';
+async function api(path, data){
+  const r = await fetch(API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ initData: tgInit() }, data || {})) });
+  return r.json();
+}
+let starsBusy = false;
+async function starsPay(stars){
+  if (!tgInit() || !tg.openInvoice){ toast('Оплата звёздами работает только внутри Telegram', 'l'); return }
+  if (starsBusy) return; starsBusy = true; toast('Создаю счёт…');
+  try{
+    const r = await api('/api/stars/invoice', { stars });
+    if (!r.ok) throw new Error(r.error || 'error');
+    tg.openInvoice(r.link, st => {
+      if (st === 'paid'){ toast('Оплачено! Зачисляю…', 'w'); starsClaim(5) }
+      else if (st === 'failed') toast('Оплата не прошла', 'l');
+    });
+  }catch(e){ toast('Не удалось создать счёт, попробуй позже', 'l') }
+  finally{ starsBusy = false }
+}
+// забрать оплаченные звёзды с сервера и зачислить на баланс (повторяем, пока Telegram доставит оплату боту)
+async function starsClaim(tries){
+  if (!tgInit()) return;
+  try{
+    const r = await api('/api/payments/claim');
+    if (r.ok && r.stars > 0){
+      const usdt = r6(r.stars / RATES.stars);
+      S.bal = r6(S.bal + usdt); save(); render(true);
+      closeSheet(); haptic('ok'); confetti(); toast('⭐ Зачислено ' + r.stars + ' ⭐ = ' + M(usdt), 'w');
+      return;
+    }
+  }catch(e){}
+  if (tries > 1) setTimeout(() => starsClaim(tries - 1), 2000);
+}
 
 // уникальный ID профиля: 7 цифр, стабильные для Telegram-аккаунта, случайные для гостя
 function profileId(){
@@ -1454,6 +1494,7 @@ function profileId(){
 }
 $('depList').addEventListener('click', e => {
   const b = e.target.closest('[data-dc]'); if (!b) return; depPick = b.dataset.dc; depList(); haptic('tick');
+  if (depPick === 'stars') return starsPay(payStars());
   $('payV').textContent = payUsdt() + ' USDT'; $('paySum').textContent = payUsdt() + ' USDT'; $('payAddr').textContent = PAY_ADDR; $('payId').textContent = profileId();
   const qr = $('payQrImg'), open = $('payOpen');
   if (qr) qr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=0&data=' + encodeURIComponent(payLink());
@@ -2545,6 +2586,8 @@ const poop = (() => {
 
 /* ---------- boot ---------- */
 if (tg){ try{ tg.ready(); tg.expand(); tg.setHeaderColor('#0b0820'); tg.setBackgroundColor('#0b0820'); if (tg.disableVerticalSwipes) tg.disableVerticalSwipes() }catch(e){} }
+// при запуске забираем звёзды, оплаченные, пока приложение было закрыто
+setTimeout(() => starsClaim(1), 1500);
 // на компьютере открываем на весь экран (16:9), на телефоне остаётся обычный вертикальный вид
 if (tg && ['tdesktop','macos'].includes(tg.platform) && tg.requestFullscreen && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0')){
   try{ tg.requestFullscreen() }catch(e){}

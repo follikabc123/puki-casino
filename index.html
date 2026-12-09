@@ -605,6 +605,26 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 #g-poop .pdover.w b{background:linear-gradient(135deg,#fff1c4,#e9c979 50%,#c69a4a);-webkit-background-clip:text;background-clip:text;color:transparent}
 #g-poop .pdover small{color:#efe2bf}
 #g-poop .gbtn::after{display:none}
+/* мины — новогоднее оформление */
+#g-mines{background:radial-gradient(ellipse 70% 40% at 15% 25%,rgba(255,77,106,.16),transparent 70%),radial-gradient(ellipse 70% 40% at 85% 60%,rgba(61,220,151,.14),transparent 70%),radial-gradient(ellipse at 50% 0%,#14204a 0%,#0a1130 45%,#050816 100%)}
+#g-mines .panel{position:relative;overflow:visible}
+#g-mines .panel::before{content:"";position:absolute;left:10px;right:10px;top:-7px;height:14px;pointer-events:none;z-index:2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M0 14 C6 6 14 4 22 7 C30 1 44 1 52 6 C60 3 70 3 78 8 C88 2 104 1 112 6 C120 3 132 3 140 7 C150 1 166 2 174 7 C182 4 194 5 200 14 Z' fill='%23f4f8ff'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+#g-mines .mboard{padding-top:26px}
+.mgarland{position:absolute;left:14px;right:14px;top:8px;height:14px;pointer-events:none;background:radial-gradient(circle,#ff4d6a 3px,transparent 4px) 0 0/40px 14px repeat-x,radial-gradient(circle,#ffd23f 3px,transparent 4px) 10px 4px/40px 14px repeat-x,radial-gradient(circle,#5dffa2 3px,transparent 4px) 20px 0/40px 14px repeat-x,radial-gradient(circle,#4dc3ff 3px,transparent 4px) 30px 4px/40px 14px repeat-x;animation:mglow 1.2s steps(2) infinite}
+.mgarland::before{content:"";position:absolute;inset:0 0 auto;height:10px;border-bottom:1px solid rgba(255,255,255,.25);border-radius:0 0 50% 50%/0 0 100% 100%}
+@keyframes mglow{50%{filter:brightness(1.6) drop-shadow(0 0 4px rgba(255,255,255,.6))}}
+#g-mines .cell{position:relative;overflow:hidden;background:linear-gradient(160deg,#2f6fd8,#1a3f8f);border:1px solid rgba(190,220,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.25),0 4px 10px rgba(0,0,0,.3)}
+#g-mines .cell:not(.gem):not(.bomb):not(.dim)::before{content:"❄";position:absolute;inset:0;display:grid;place-items:center;font-size:20px;color:rgba(230,242,255,.55)}
+#g-mines .cell::after{content:"";position:absolute;left:-2px;right:-2px;top:-2px;height:28%;background:#f4f8ff;border-radius:0 0 40% 50%/0 0 100% 100%;opacity:.9;pointer-events:none}
+#g-mines .cell:not(:disabled):not(.gem):hover{filter:brightness(1.15)}
+#g-mines .cell.gem{background:linear-gradient(160deg,#2fb36a,#11663a);border-color:#5dffa2;box-shadow:0 0 14px rgba(93,255,162,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+#g-mines .cell.bomb{background:linear-gradient(160deg,#e0283f,#7a0c1e);border-color:#ff8fa3;box-shadow:0 0 16px rgba(255,77,106,.55)}
+#g-mines .cell.gem::after,#g-mines .cell.bomb::after{opacity:.5}
+#g-mines .cell.dim{opacity:.45}
+#g-mines .info b{color:#ffd23f}
+#g-mines #mCount button.on{background:linear-gradient(135deg,#ff4d6a,#d4324f);color:#fff}
+#g-mines #mBtn{background:linear-gradient(135deg,#ff4d6a,#d4324f 55%,#a3122f);color:#fff;border:0;box-shadow:0 10px 24px rgba(212,50,79,.4),inset 0 1px 0 rgba(255,255,255,.45)}
+#g-mines #mBtn.green{background:linear-gradient(135deg,#3ddc97,#1f9a5f);color:#04230f;box-shadow:0 10px 24px rgba(61,220,151,.35),inset 0 1px 0 rgba(255,255,255,.45)}
 .admin{border-color:rgba(200,255,62,.5)!important;box-shadow:0 0 24px rgba(200,255,62,.15)}
 .adgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .adgrid button{padding:10px 4px;font-size:13px}
@@ -1016,8 +1036,8 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 
 <!-- ============ GAME SCREENS ============ -->
 <section class="gscreen" id="g-mines"><div class="inner">
-  <div class="ghead glass"><button class="back">←</button><h2>💎 Мины</h2><div class="balpill"><span class="chip"></span><span class="balv">0</span></div></div>
-  <div class="panel glass"><div class="mgrid" id="mGrid"></div>
+  <div class="ghead glass"><button class="back">←</button><h2>🎄 Мины</h2><div class="balpill"><span class="chip"></span><span class="balv">0</span></div></div>
+  <div class="panel glass mboard"><div class="mgarland" aria-hidden="true"></div><div class="mgrid" id="mGrid"></div>
     <div class="info"><span>Множитель: <b id="mMult">×1.00</b></span><span>Следующая: <b id="mNext">—</b></span></div></div>
   <div class="panel glass">
     <div class="lbl">Ставка</div><div class="bet" data-bet="mines"></div>
@@ -2370,16 +2390,16 @@ const snow = (() => {
   }
   function pick(i){
     if (!active || open.has(i)) return;
-    if (bombs.has(i)){ cells[i].className = 'cell bomb'; cells[i].textContent = '💣'; haptic('heavy'); haptic('err'); end(); pay(bet, 0, 'mines'); toast('Бум! −' + fmt(bet), 'l'); return }
-    open.add(i); cells[i].className = 'cell gem'; cells[i].textContent = '💎'; cells[i].disabled = true; haptic('light'); info();
+    if (bombs.has(i)){ cells[i].className = 'cell bomb'; cells[i].textContent = '🧨'; haptic('heavy'); haptic('err'); end(); pay(bet, 0, 'mines'); toast('Бум! −' + fmt(bet), 'l'); return }
+    open.add(i); cells[i].className = 'cell gem'; cells[i].textContent = '🎁'; cells[i].disabled = true; haptic('light'); info();
     if (open.size === N - m) cashout();
   }
   function cashout(){ const k = open.size, win = bet * mult(k); end(); pay(bet, win, 'mines'); toast('Выигрыш ' + fmt(win) + ' 🎉', 'w'); if (mult(k) >= 3) confetti() }
   function end(){
     active = false; busy.mines = false;
     cells.forEach((c, i) => { c.disabled = true;
-      if (bombs.has(i) && !c.classList.contains('bomb')){ c.className = 'cell bomb dim'; c.textContent = '💣' }
-      else if (!open.has(i) && !bombs.has(i)){ c.className = 'cell dim'; c.textContent = '💎' } });
+      if (bombs.has(i) && !c.classList.contains('bomb')){ c.className = 'cell bomb dim'; c.textContent = '🧨' }
+      else if (!open.has(i) && !bombs.has(i)){ c.className = 'cell dim'; c.textContent = '🎁' } });
     bets.mines.lock(false); [...$('mCount').children].forEach(x => x.disabled = false);
     $('mBtn').classList.remove('green'); $('mBtn').textContent = 'Играть ещё'; $('mBtn').disabled = false;
     open.clear(); $('mMult').textContent = '×1.00';

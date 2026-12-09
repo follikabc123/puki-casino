@@ -468,6 +468,25 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 .depc .chip{width:34px;height:34px;font-size:14px}
 .depc b{font-family:Unbounded;font-size:15px}
 .depc.on{border-color:var(--lime);background:rgba(200,255,62,.12);box-shadow:0 0 14px rgba(200,255,62,.2)}
+/* ---------- кешбек ---------- */
+.cbcard{position:relative;overflow:hidden;border-color:rgba(61,252,159,.35)!important}
+.cbcard::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(61,252,159,.22),transparent 70%);pointer-events:none}
+.cbcard.wk{border-color:rgba(122,92,255,.45)!important}
+.cbcard.wk::after{background:radial-gradient(circle,rgba(122,92,255,.3),transparent 70%)}
+.cbcard .row{gap:12px;align-items:center}
+.cbic{flex:none;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15)}
+.cbt{font-family:Unbounded;font-size:15px}
+.cbpct{flex:none;font-family:Unbounded;font-weight:900;font-size:15px;padding:6px 10px;border-radius:12px;background:rgba(61,252,159,.15);color:var(--win);border:1px solid rgba(61,252,159,.4)}
+.cbcard.wk .cbpct{background:rgba(122,92,255,.2);color:#b9a8ff;border-color:rgba(122,92,255,.5)}
+.cbsum{display:flex;align-items:flex-end;justify-content:space-between;margin:14px 0 2px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.1)}
+.cbsum small{font-size:12px;color:var(--muted);font-weight:600}
+.cbsum>b{font-family:Unbounded;font-weight:900;font-size:22px;color:var(--lime)}
+.cbweek{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}
+.cbweek div{text-align:center;font-size:11px;font-weight:800;padding:7px 0;border-radius:10px;background:rgba(255,255,255,.06);color:var(--muted)}
+.cbweek div.past{color:rgba(255,255,255,.75)}
+.cbweek div.today{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.cbweek div.sun{background:rgba(122,92,255,.25);color:#d6ccff}
+.cbweek div.sun.today{background:linear-gradient(135deg,#7a5cff,#3ee8ff);color:#fff;box-shadow:0 0 14px rgba(122,92,255,.6)}
 /* ---------- канал с баннерами (шторка TikTok) ---------- */
 .bnch{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:14px;border-radius:22px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#1c8fd6,#2aabee 45%,#7a5cff);border:1px solid rgba(255,255,255,.3);box-shadow:0 10px 30px rgba(42,171,238,.35),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .15s}
 .bnch:active{transform:scale(.98)}
@@ -647,6 +666,18 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
     <div class="glass card">
       <div class="row" style="margin-bottom:12px"><div class="grow"><div class="big">Промокод</div><div class="muted">Введи код и получи бонус на баланс</div></div><div style="font-size:40px">🎟️</div></div>
       <div class="promo"><input id="promoIn" placeholder="Введи промокод" maxlength="16" autocomplete="off" enterkeyhint="done"><button class="gbtn sbtn" id="promoBtn">Ввести</button></div>
+    </div>
+    <div class="h" style="font-size:18px;margin-top:18px">Кешбек</div>
+    <div class="glass card cbcard">
+      <div class="row"><div class="cbic">💸</div><div class="grow"><b class="cbt">Кешбек со ставок</b><div class="muted">Возвращаем <b style="color:#fff">0,9%</b> с каждой ставки</div></div><span class="cbpct">0,9%</span></div>
+      <div class="cbsum"><small>Накоплено</small><b id="cbBetV">0</b></div>
+      <button class="gbtn cta" id="cbBetBtn">Вывести на баланс</button>
+    </div>
+    <div class="glass card cbcard wk">
+      <div class="row"><div class="cbic">📅</div><div class="grow"><b class="cbt">Недельный кешбек</b><div class="muted"><b style="color:#fff">0,5%</b> от всех ставок за неделю · забирай каждое <b style="color:#fff">воскресенье</b></div></div><span class="cbpct">0,5%</span></div>
+      <div class="cbweek" id="cbDays"></div>
+      <div class="cbsum"><small>Ставок за неделю: <b id="cbWeekWag" style="color:#fff">0</b></small><b id="cbWeekV">0</b></div>
+      <button class="gbtn cta" id="cbWeekBtn">Вывести на баланс</button>
     </div>
     <div hidden>
     <div class="glass card">
@@ -1077,7 +1108,7 @@ document.getElementById('ggrid').innerHTML = CARDS.map(k => `<button class="icar
 /* ---------- state & storage ---------- */
 // Все суммы внутри хранятся в USDT (базовая единица). На экране они пересчитываются по курсу в выбранную валюту.
 const KEY = 'puki_state_v2';
-const DEF = { unit:'usdt', cur:'usdt', bal:100, played:0, won:0, best:0, bestMult:0, wagered:0, hist:[], tried:{}, streak:0, lastDaily:'', packs:{}, freeCase:0, tasks:{}, promo:{}, haptics:true, snow:true };
+const DEF = { unit:'usdt', cur:'usdt', bal:100, played:0, won:0, best:0, bestMult:0, wagered:0, hist:[], tried:{}, streak:0, lastDaily:'', packs:{}, freeCase:0, tasks:{}, promo:{}, haptics:true, snow:true, cbBet:0, cbWeek:0, cbWeekDay:'' };
 let S = JSON.parse(JSON.stringify(DEF));
 const cloudOK = () => tg && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtLeast('6.9');
 function save(){
@@ -1125,10 +1156,14 @@ function render(flash){
 }
 const MINBET = .01;
 const r6 = v => Math.round(v * 1e6) / 1e6;
+const CB_BET = .009, CB_WEEK = .005; // кешбек со ставок 0.9%, недельный 0.5%
 function take(bet, game){
   if (!(bet >= MINBET - 1e-9)) { toast('Минимальная ставка: ' + M(MINBET), 'l'); haptic('err'); return false }
   if (bet > S.bal + 1e-9) { toast('Не хватает средств на балансе', 'l'); haptic('err'); return false }
-  S.bal = Math.max(0, r6(S.bal - bet)); S.played++; S.wagered = r6(S.wagered + bet); S.tried[game] = 1; save(); render(); return true;
+  S.bal = Math.max(0, r6(S.bal - bet)); S.played++; S.wagered = r6(S.wagered + bet); S.tried[game] = 1;
+  // кешбек: 0.9% с каждой ставки сразу, и ставка идёт в недельный оборот (0.5% по воскресеньям)
+  S.cbBet = r6((S.cbBet || 0) + bet * CB_BET); S.cbWeek = r6((S.cbWeek || 0) + bet);
+  save(); render(); return true;
 }
 function pay(bet, amount, game){
   amount = Math.floor(amount * 1e6) / 1e6;
@@ -1505,7 +1540,36 @@ function dailyState(){
   const idx = claimed ? (S.streak - 1) % 7 : (S.lastDaily === yest ? S.streak % 7 : 0);
   return { claimed, idx, streak: claimed ? S.streak : (S.lastDaily === yest ? S.streak : 0) };
 }
+/* ---------- кешбек ---------- */
+const isSunday = () => new Date().getDay() === 0;
+function nextSunday(){ const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + ((7 - d.getDay()) % 7 || 7)); return d }
+function renderCashback(){
+  const sym = ' ' + cn();
+  const cb = S.cbBet || 0, wk = (S.cbWeek || 0) * CB_WEEK, today = dk(Date.now());
+  $('cbBetV').textContent = fmt(cb) + sym;
+  const bb = $('cbBetBtn'); bb.disabled = cb < .01; bb.textContent = cb < .01 ? 'Делай ставки — кешбек копится' : 'Вывести ' + fmt(cb) + sym + ' на баланс';
+  $('cbWeekWag').textContent = fmt(S.cbWeek || 0) + sym; $('cbWeekV').textContent = fmt(wk) + sym;
+  const dow = (new Date().getDay() + 6) % 7; // 0 = понедельник
+  $('cbDays').innerHTML = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map((n, i) => `<div class="${i < dow ? 'past' : ''} ${i === dow ? 'today' : ''} ${i === 6 ? 'sun' : ''}">${n}</div>`).join('');
+  const wb = $('cbWeekBtn'), claimed = S.cbWeekDay === today;
+  if (!isSunday()){ wb.disabled = true; wb.textContent = '📅 Доступен в воскресенье · через ' + left(nextSunday() - Date.now()) }
+  else if (claimed){ wb.disabled = true; wb.textContent = '✅ Забран. Следующий в воскресенье' }
+  else if (wk < .01){ wb.disabled = true; wb.textContent = 'За неделю нет ставок' }
+  else { wb.disabled = false; wb.textContent = 'Вывести ' + fmt(wk) + sym + ' на баланс' }
+}
+$('cbBetBtn').onclick = () => {
+  const cb = Math.floor((S.cbBet || 0) * 100) / 100; if (cb < .01) return;
+  S.cbBet = r6(S.cbBet - cb); S.bal = r6(S.bal + cb); save(); render(true); renderCashback(); haptic('ok'); confetti(); toast('Кешбек на балансе: +' + M(cb), 'w');
+};
+$('cbWeekBtn').onclick = () => {
+  if (!isSunday() || S.cbWeekDay === dk(Date.now())) return;
+  const wk = Math.floor((S.cbWeek || 0) * CB_WEEK * 100) / 100; if (wk < .01) return;
+  S.cbWeek = 0; S.cbWeekDay = dk(Date.now()); S.bal = r6(S.bal + wk); save(); render(true); renderCashback(); haptic('ok'); confetti(); toast('Недельный кешбек: +' + M(wk), 'w');
+};
+document.addEventListener('curchange', () => { if (current === 'bonus') renderCashback() });
+
 function renderBonus(){
+  renderCashback();
   const d = dailyState();
   $('streakTxt').textContent = 'Серия: ' + d.streak + ' ' + (d.streak % 10 === 1 && d.streak % 100 !== 11 ? 'день' : [2,3,4].includes(d.streak % 10) && ![12,13,14].includes(d.streak % 100) ? 'дня' : 'дней');
   $('week').innerHTML = DAILY.map((v, i) => `<div class="day ${i < d.idx || (d.claimed && i === d.idx) ? 'done' : ''} ${!d.claimed && i === d.idx ? 'now' : ''}">День ${i + 1}<b>${v >= 1000 ? v / 1000 + 'K' : v}</b></div>`).join('');

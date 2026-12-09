@@ -458,7 +458,7 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 .plinkobox canvas{width:100%;display:block}
 
 /* flight */
-.flightbox{height:300px;border-radius:24px;overflow:hidden;padding:0}
+.flightbox{height:340px;border-radius:24px;overflow:hidden;padding:0}
 .flightbox canvas{width:100%;height:100%;display:block}
 .fhud{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0;padding:10px 6px;border-radius:20px;text-align:center}
 .fhud small{display:block;font-size:11px;color:var(--muted);font-weight:600}
@@ -625,6 +625,14 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 #g-mines #mCount button.on{background:linear-gradient(135deg,#ff4d6a,#d4324f);color:#fff}
 #g-mines #mBtn{background:linear-gradient(135deg,#ff4d6a,#d4324f 55%,#a3122f);color:#fff;border:0;box-shadow:0 10px 24px rgba(212,50,79,.4),inset 0 1px 0 rgba(255,255,255,.45)}
 #g-mines #mBtn.green{background:linear-gradient(135deg,#3ddc97,#1f9a5f);color:#04230f;box-shadow:0 10px 24px rgba(61,220,151,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+/* полёт — новогоднее оформление */
+#g-flight{background:radial-gradient(ellipse 70% 40% at 15% 25%,rgba(255,77,106,.14),transparent 70%),radial-gradient(ellipse 70% 40% at 85% 60%,rgba(61,220,151,.12),transparent 70%),radial-gradient(ellipse at 50% 0%,#14204a 0%,#0a1130 45%,#050816 100%)}
+#g-flight .panel,#g-flight .fhud{position:relative;overflow:visible}
+#g-flight .panel::before,#g-flight .fhud::before{content:"";position:absolute;left:10px;right:10px;top:-7px;height:14px;pointer-events:none;z-index:2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M0 14 C6 6 14 4 22 7 C30 1 44 1 52 6 C60 3 70 3 78 8 C88 2 104 1 112 6 C120 3 132 3 140 7 C150 1 166 2 174 7 C182 4 194 5 200 14 Z' fill='%23f4f8ff'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+#g-flight .flightbox{border:1.5px solid rgba(200,225,255,.4)!important;box-shadow:0 0 0 4px rgba(224,40,63,.15),0 14px 34px rgba(0,0,0,.45)}
+#g-flight .fhud b{color:#ffd23f}
+#g-flight #fSpeed button.on{background:linear-gradient(135deg,#3ddc97,#1f9a5f);color:#04230f}
+#g-flight #fBtn{background:linear-gradient(135deg,#ff4d6a,#d4324f 55%,#a3122f);color:#fff;border:0;box-shadow:0 10px 24px rgba(212,50,79,.4),inset 0 1px 0 rgba(255,255,255,.45)}
 .admin{border-color:rgba(200,255,62,.5)!important;box-shadow:0 0 24px rgba(200,255,62,.15)}
 .adgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .adgrid button{padding:10px 4px;font-size:13px}
@@ -870,7 +878,7 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
     <div class="hero" id="hero">
       <div class="slide sl0"><div class="nyflakes"></div><div><h3 id="nyTitle">С Новым 2027 годом!</h3><div class="cd" id="nyCd"></div></div><button class="gbtn" data-tab="bonus" id="nyBtn">🎁 Промокод NY2027 ›</button><div class="art">🎄</div></div>
       <div class="slide sl4"><div><div class="slnew">✦ Новинка</div><h3>Ёлка желаний</h3><p>Тапай по ёлке и лови подарки каждый день</p></div><button class="gbtn" data-tab="tree">🎄 К ёлке ›</button><svg class="art" viewBox="20 0 260 400" aria-hidden="true"><use href="#xtAll"/></svg></div>
-      <div class="slide sl1"><div><h3>Полёт с ракетами</h3><p>Лови иксы, уворачивайся от ракет и садись на авианосец</p></div><button class="gbtn" data-go="flight">Взлететь ›</button><div class="art">🛩️</div></div>
+      <div class="slide sl1"><div><h3>Новогодний полёт</h3><p>Лови игрушки-иксы, избегай мин ÷2 и садись на авианосец</p></div><button class="gbtn" data-go="flight">Взлететь ›</button><div class="art">🛩️</div></div>
       <div class="slide sl2"><div><h3>Бесплатный кейс</h3><p>Открывай раз в 24 часа, внутри до 50 ₴ на баланс</p></div><button class="gbtn" data-tab="cases">Открыть ›</button><div class="art">🧰</div></div>
       <div class="slide sl3"><div><h3>Новинка: Перебежка</h3><p>Какашка прыгает через дорогу. Успей забрать, пока не сбили!</p></div><button class="gbtn" data-go="poop">Играть ›</button><div class="art">💩</div></div>
     </div>
@@ -1108,11 +1116,11 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 </div></section>
 
 <section class="gscreen" id="g-flight"><div class="inner">
-  <div class="ghead glass"><button class="back">←</button><h2>🛩️ Полёт</h2><div class="balpill"><span class="chip"></span><span class="balv">0</span></div></div>
+  <div class="ghead glass"><button class="back">←</button><h2>🎄 Полёт</h2><div class="balpill"><span class="chip"></span><span class="balv">0</span></div></div>
   <div class="flightbox glass"><canvas id="fCanvas"></canvas></div>
   <div class="fhud glass"><div><small>Высота</small><b id="fAlt">0 м</b></div><div><small>Дистанция</small><b id="fDist">0 м</b></div><div><small>Множитель</small><b id="fMult">×1.00</b></div></div>
   <div class="panel glass">
-    <div class="lbl"><span>Ставка</span><span>Ракета = проигрыш, авианосец = выигрыш</span></div>
+    <div class="lbl"><span>Ставка</span><span>Авианосец каждые 50 м · ÷2 делит выигрыш</span></div>
     <div class="bet" data-bet="flight"></div>
     <div class="lbl" style="margin-top:12px">Скорость полёта</div>
     <div class="seg" id="fSpeed"><button data-s="1" class="on">🐢 ×1</button><button data-s="1.6">✈️ ×2</button><button data-s="2.4">⚡ ×3</button></div>
@@ -1399,7 +1407,7 @@ const CARDS = [
   { g:'poop',   c:'c-poop',   e:'💩', n:'Перебежка', d:'Прыгай по люкам через дорогу и не попади под машину', max:'×1000+', wide:1 },
   { g:'up',     c:'c-up',     e:'⚡', n:'Апгрейд',   d:'Сам выбираешь шанс',  max:'до ×94' },
   { g:'mines',  c:'c-mines',  e:'💎', n:'Мины',      d:'Не попади на бомбу',  max:'×24K' },
-  { g:'flight', c:'c-flight', e:'🛩️', n:'Полёт',     d:'Лови иксы, уворачивайся от ракет и сядь на авианосец', max:'NEW', wide:1 },
+  { g:'flight', c:'c-flight', e:'🛩️', n:'Полёт',     d:'Лови иксы, избегай ÷2 и сядь на авианосец', max:'NEW', wide:1 },
   { g:'bj',     c:'c-bj',     e:'🃏', n:'Блэкджек',  d:'Набери 21',           max:'6:5' },
   { g:'crash',  c:'c-crash',  e:'🚀', n:'Ракета',    d:'Забери до взрыва',    max:'×1000' },
   { g:'dice',   c:'c-dice',   e:'🎲', n:'Дайс',      d:'Меньше или больше',   max:'×47' },
@@ -2881,23 +2889,27 @@ const plinko = (() => {
 })();
 
 /* ======================= FLIGHT ======================= */
+// Новогодний полёт: самолёт снижается, игрушки «+/×» поднимают его и растят множитель,
+// мины «÷2» делят выигрыш пополам и роняют самолёт. Авианосцы стоят каждые 50 м (каждые 2 шага):
+// коснулся воды на авианосце — выигрыш, между ними — проигрыш. Параметры подобраны симуляцией → отдача ≈ 94%.
 const flight = (() => {
   const cv = $('fCanvas'), x = cv.getContext('2d');
   const BUB = [[0.1,'+',35],[0.25,'+',30],[0.5,'+',18],[1,'+',10],[1.5,'×',5],[2,'×',2]];
   const BTOT = BUB.reduce((a, b) => a + b[2], 0);
-  const CFG = { pBub: .30, pRocket: .035, land: .71 };   // подобрано симуляцией (300k полётов) → отдача ≈ 94%
-  const DESC = .07, LIFT = .18, TAKEOFF = 1.6;
+  const CFG = { pBub: .33, pDiv: .07 };
+  const DESC = .07, LIFT = .18, DROP = .15, TAKEOFF = 1.6, STEP_M = 25;
   let Wd = 0, Hd = 0, speed = 1, R = null, bg = null, angS = 0;
+  const flakes = Array.from({ length: 60 }, () => ({ x: Math.random(), y: Math.random(), z: Math.random(), w: Math.random() * 6 }));
+  const LIGHTS = ['#ff4d6a', '#ffd23f', '#5dffa2', '#4dc3ff'];
 
   function sim(){
     let alt = .6, m = 1; const st = [{ arr: alt, aft: alt, m, e: null }];
-    for (let n = 0; n < 400; n++){
+    for (let n = 1; n < 400; n++){
       const arr = alt - DESC;
-      if (arr <= 0){ st.push({ arr: 0, aft: 0, m, e: null, end: 'sea' }); break }
-      alt = arr; const r = Math.random();
-      if (r < CFG.pRocket){ st.push({ arr, aft: arr, m, e: { t: 'r' }, end: 'shot' }); break }
-      let e = null;
-      if (r < CFG.pRocket + CFG.pBub){
+      if (arr <= 0){ st.push({ arr: 0, aft: 0, m, e: null, end: n % 2 === 0 ? 'land' : 'sea' }); break }
+      alt = arr; const r = Math.random(); let e = null;
+      if (r < CFG.pDiv){ m = m / 2; e = { t: 'd', l: '÷2' }; alt = Math.max(.04, alt - DROP) }
+      else if (r < CFG.pDiv + CFG.pBub){
         let q = Math.random() * BTOT, b; for (b of BUB){ q -= b[2]; if (q < 0) break }
         m = b[1] === '+' ? m + b[0] : m * b[0]; e = { t: 'b', l: b[1] + b[0] }; alt = Math.min(.92, alt + LIFT);
       }
@@ -2906,147 +2918,228 @@ const flight = (() => {
     return st;
   }
   const clamp01 = k => Math.min(1, Math.max(0, k));
-  const smooth = k => { k = clamp01(k); return k * k * k * (k * (k * 6 - 15) + 10) };   // smootherstep
+  const smooth = k => { k = clamp01(k); return k * k * k * (k * (k * 6 - 15) + 10) };
   function altAt(t){
     if (!R) return 0;
     if (t < 0) return .6 * smooth((t + TAKEOFF) / TAKEOFF);
     const st = R.st, L = st.length - 1;
     if (t >= L) return st[L].arr;
     const i = Math.floor(t), f = t - i, a = st[i], b = st[i + 1];
-    const base = a.aft + (b.arr - a.aft) * f;                    // ровное снижение
-    const j = i > 0 ? a.aft - a.arr : 0;                         // подброс от пузыря
+    const base = a.aft + (b.arr - a.aft) * f;
+    const j = i > 0 ? a.aft - a.arr : 0;                 // подброс (игрушка) или провал (мина)
     return Math.max(0, base - j * (1 - smooth(f / .55)));
   }
   function buildBg(){
     const d = Math.min(2, devicePixelRatio || 1), c = document.createElement('canvas'); c.width = Wd * d; c.height = Hd * d;
     const g = c.getContext('2d'); g.scale(d, d);
-    const sea = Hd * .8, sky = g.createLinearGradient(0, 0, 0, sea); sky.addColorStop(0, '#061a2c'); sky.addColorStop(1, '#0d4566');
+    const sea = Hd * .8, sky = g.createLinearGradient(0, 0, 0, sea); sky.addColorStop(0, '#050b22'); sky.addColorStop(.6, '#10224d'); sky.addColorStop(1, '#2a4a7a');
     g.fillStyle = sky; g.fillRect(0, 0, Wd, sea);
-    for (let k = 0; k < 60; k++){ g.fillStyle = `rgba(255,255,255,${.25 + Math.random() * .5})`; g.beginPath(); g.arc(Math.random() * Wd, Math.random() * sea * .7, Math.random() * 1.3 + .3, 0, 7); g.fill() }
-    const mg = g.createRadialGradient(Wd * .82, Hd * .17, 4, Wd * .82, Hd * .17, 40); mg.addColorStop(0, 'rgba(232,255,244,1)'); mg.addColorStop(.35, 'rgba(232,255,244,1)'); mg.addColorStop(.36, 'rgba(200,255,62,.25)'); mg.addColorStop(1, 'rgba(200,255,62,0)');
-    g.fillStyle = mg; g.beginPath(); g.arc(Wd * .82, Hd * .17, 40, 0, 7); g.fill();
-    const sg = g.createLinearGradient(0, sea, 0, Hd); sg.addColorStop(0, '#0a5a7a'); sg.addColorStop(1, '#031a2a'); g.fillStyle = sg; g.fillRect(0, sea, Wd, Hd - sea);
+    for (let k = 0; k < 90; k++){ g.fillStyle = `rgba(255,255,255,${.2 + Math.random() * .6})`; g.beginPath(); g.arc(Math.random() * Wd, Math.random() * sea * .65, Math.random() * 1.2 + .2, 0, 7); g.fill() }
+    // луна
+    const mx = Wd * .8, my = Hd * .16, mg = g.createRadialGradient(mx, my, 6, mx, my, 70); mg.addColorStop(0, 'rgba(220,235,255,.35)'); mg.addColorStop(1, 'rgba(220,235,255,0)');
+    g.fillStyle = mg; g.beginPath(); g.arc(mx, my, 70, 0, 7); g.fill();
+    const mm = g.createRadialGradient(mx - 5, my - 5, 2, mx, my, 17); mm.addColorStop(0, '#ffffff'); mm.addColorStop(1, '#cfdcf2'); g.fillStyle = mm; g.beginPath(); g.arc(mx, my, 17, 0, 7); g.fill();
+    g.fillStyle = 'rgba(150,170,210,.35)'; [[-5, -3, 4], [5, 4, 3], [-2, 7, 2]].forEach(([a, b, r]) => { g.beginPath(); g.arc(mx + a, my + b, r, 0, 7); g.fill() });
+    // далёкие снежные горы
+    g.fillStyle = '#1a2f57'; g.beginPath(); g.moveTo(0, sea);
+    for (let sx = 0; sx <= Wd; sx += Wd / 7){ g.lineTo(sx + Wd / 14, sea - Hd * (.1 + Math.random() * .1)); g.lineTo(sx + Wd / 7, sea - Hd * .03) } g.lineTo(Wd, sea); g.fill();
+    g.fillStyle = 'rgba(230,240,255,.18)'; g.fillRect(0, sea - 2, Wd, 2);
+    const sg = g.createLinearGradient(0, sea, 0, Hd); sg.addColorStop(0, '#1d4f7a'); sg.addColorStop(1, '#061630'); g.fillStyle = sg; g.fillRect(0, sea, Wd, Hd - sea);
     bg = c;
   }
   function resize(){ const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); Wd = r.width; Hd = r.height; cv.width = Wd * d; cv.height = Hd * d; x.setTransform(d, 0, 0, d, 0, 0); buildBg(); draw(R ? R.t : -TAKEOFF, performance.now()) }
 
-  function drawPlane(px, py, ang, now, s){
+  function star5(cx, cy, r){ x.beginPath(); for (let i = 0; i < 10; i++){ const a = i / 10 * Math.PI * 2 - Math.PI / 2, q = i % 2 ? r * .45 : r; x.lineTo(cx + Math.cos(a) * q, cy + Math.sin(a) * q) } x.closePath() }
+  function drawPlane(px, py, ang, now, s, gear){
     x.save(); x.translate(px, py); x.rotate(ang); x.scale(s, s);
-    x.fillStyle = '#c8ff3e'; x.beginPath(); x.moveTo(-18, -2); x.lineTo(-30, -17); x.lineTo(-24, -17); x.lineTo(-12, -3); x.fill();
-    x.fillStyle = '#9be52a'; x.beginPath(); x.ellipse(0, 0, 27, 9, 0, 0, 7); x.fill();
-    x.fillStyle = '#e9ff9a'; x.beginPath(); x.ellipse(2, -3, 22, 4, 0, 0, 7); x.fill();
-    x.fillStyle = '#5bb514'; x.beginPath(); x.ellipse(-3, 4, 15, 4.5, .12, 0, 7); x.fill();
-    x.fillStyle = '#3ee8ff'; x.beginPath(); x.ellipse(7, -5, 8, 6, 0, Math.PI, 0); x.fill();
-    x.fillStyle = '#1b2a10'; x.beginPath(); x.arc(27, 0, 3.5, 0, 7); x.fill();
-    const p = Math.abs(Math.sin(now / 25)); x.fillStyle = 'rgba(255,255,255,.55)'; x.beginPath(); x.ellipse(29, 0, 1.6, 14 * p + 2, 0, 0, 7); x.fill();
+    // выхлоп
+    for (let k = 0; k < 5; k++){ x.fillStyle = `rgba(230,240,255,${.22 - k * .04})`; x.beginPath(); x.arc(-34 - k * 9, 2 + Math.sin(now / 90 + k) * 1.2, 3 + k * 1.3, 0, 7); x.fill() }
+    // дальнее крыло
+    x.fillStyle = '#9a1a2c'; x.beginPath(); x.moveTo(-2, -3); x.lineTo(-13, -15); x.lineTo(-6, -15); x.lineTo(9, -3); x.fill();
+    // киль
+    const kg = x.createLinearGradient(0, -20, 0, -2); kg.addColorStop(0, '#ff5a6e'); kg.addColorStop(1, '#b3132b');
+    x.fillStyle = kg; x.beginPath(); x.moveTo(-21, -3); x.lineTo(-31, -19); x.lineTo(-24, -19); x.lineTo(-13, -4); x.fill();
+    x.fillStyle = '#fff'; star5(-25.5, -13.5, 3.2); x.fill();
+    x.fillStyle = '#c8962c'; x.fillRect(-31, -20, 7, 1.6);
+    // стабилизатор
+    x.fillStyle = '#e8edf5'; x.beginPath(); x.ellipse(-24, 1.5, 8, 2.2, 0, 0, 7); x.fill();
+    // фюзеляж
+    const fg = x.createLinearGradient(0, -9, 0, 9); fg.addColorStop(0, '#ff6b7d'); fg.addColorStop(.45, '#e0283f'); fg.addColorStop(1, '#6d0716');
+    x.fillStyle = fg; x.beginPath(); x.moveTo(-27, -2); x.quadraticCurveTo(-20, -8.5, 6, -8.5); x.quadraticCurveTo(26, -8, 30, 0); x.quadraticCurveTo(26, 8, 6, 8.5); x.quadraticCurveTo(-20, 7, -27, 2); x.closePath(); x.fill();
+    x.save(); x.clip();
+    x.fillStyle = '#f4f6fb'; x.fillRect(-30, 3.2, 62, 7);
+    x.strokeStyle = '#e9c979'; x.lineWidth = 1.3; x.beginPath(); x.moveTo(-27, 2.6); x.lineTo(31, 2.6); x.stroke();
+    x.fillStyle = 'rgba(255,255,255,.28)'; x.beginPath(); x.ellipse(0, -5.5, 22, 1.8, 0, 0, 7); x.fill();
+    x.restore();
+    // снег на спинке
+    x.fillStyle = '#ffffff'; x.beginPath(); x.ellipse(-10, -8, 9, 1.8, -.05, 0, 7); x.fill();
+    // кабина
+    const cg = x.createLinearGradient(4, -14, 14, -5); cg.addColorStop(0, '#bff3ff'); cg.addColorStop(1, '#1f5f8f');
+    x.fillStyle = cg; x.beginPath(); x.moveTo(2, -8); x.quadraticCurveTo(7, -15, 15, -7.5); x.closePath(); x.fill();
+    x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = .8; x.beginPath(); x.moveTo(5, -9.5); x.quadraticCurveTo(8, -12.5, 11, -11); x.stroke();
+    // ближнее крыло
+    const wg = x.createLinearGradient(0, 2, 0, 17); wg.addColorStop(0, '#ffffff'); wg.addColorStop(1, '#c9d4e6');
+    x.fillStyle = wg; x.beginPath(); x.moveTo(-7, 2); x.lineTo(-17, 17); x.lineTo(-9, 17); x.lineTo(10, 3); x.fill();
+    x.fillStyle = '#e0283f'; x.beginPath(); x.moveTo(-17, 17); x.lineTo(-15.7, 15); x.lineTo(-7.7, 15); x.lineTo(-9, 17); x.fill();
+    x.fillStyle = '#ffd23f'; x.beginPath(); x.arc(-16, 17, 1.4, 0, 7); x.fill();
+    // шасси
+    if (gear){ x.strokeStyle = '#3a4252'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(4, 7); x.lineTo(4, 11); x.moveTo(-14, 6); x.lineTo(-14, 10); x.stroke(); x.fillStyle = '#16181d'; x.beginPath(); x.arc(4, 12, 2.4, 0, 7); x.arc(-14, 11, 2, 0, 7); x.fill() }
+    // кок и винт
+    const sg = x.createLinearGradient(28, -4, 34, 4); sg.addColorStop(0, '#fff1b0'); sg.addColorStop(1, '#b8893a');
+    x.fillStyle = sg; x.beginPath(); x.moveTo(28, -4.5); x.quadraticCurveTo(35, 0, 28, 4.5); x.fill();
+    const p = Math.abs(Math.sin(now / 25)); x.fillStyle = 'rgba(255,255,255,.4)'; x.beginPath(); x.ellipse(32, 0, 1.8, 13 * p + 3, 0, 0, 7); x.fill();
     x.restore();
   }
-  function drawRocket(rx, ry, ang, s){
-    x.save(); x.translate(rx, ry); x.rotate(ang); x.scale(s, s);
-    x.fillStyle = 'rgba(255,160,40,.8)'; x.beginPath(); x.moveTo(-14, -3); x.lineTo(-28 - Math.random() * 8, 0); x.lineTo(-14, 3); x.fill();
-    x.fillStyle = '#d7dde4'; x.fillRect(-14, -3.5, 22, 7);
-    x.fillStyle = '#ff4d6d'; x.beginPath(); x.moveTo(8, -3.5); x.lineTo(15, 0); x.lineTo(8, 3.5); x.fill();
-    x.fillStyle = '#8a95a3'; x.beginPath(); x.moveTo(-14, -3.5); x.lineTo(-18, -8); x.lineTo(-10, -3.5); x.fill(); x.beginPath(); x.moveTo(-14, 3.5); x.lineTo(-18, 8); x.lineTo(-10, 3.5); x.fill();
-    x.restore();
+  function drawCarrier(cx, sea, sp, now, dist){
+    const w = sp * .72, h = 14, x0 = cx - w * .4, x1 = cx + w * .6;
+    const hg = x.createLinearGradient(0, sea, 0, sea + h); hg.addColorStop(0, '#4b5b72'); hg.addColorStop(1, '#1b2533');
+    x.fillStyle = hg; x.beginPath(); x.moveTo(x0, sea); x.lineTo(x1 + 7, sea); x.lineTo(x1 - 4, sea + h); x.lineTo(x0 + 6, sea + h); x.fill();
+    x.fillStyle = '#b3132b'; x.fillRect(x0 + 5, sea + h - 4, x1 - x0 - 8, 3);
+    x.fillStyle = '#2a3441'; x.fillRect(x0 - 2, sea - 3, x1 - x0 + 10, 4);
+    x.fillStyle = 'rgba(244,248,255,.9)'; x.fillRect(x0 - 2, sea - 4, x1 - x0 + 10, 1.6);
+    x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 1; x.setLineDash([6, 5]); x.beginPath(); x.moveTo(x0 + 4, sea - 1); x.lineTo(x1, sea - 1); x.stroke(); x.setLineDash([]);
+    // надстройка
+    const ix = x1 - 16; x.fillStyle = '#3b4b5f'; x.fillRect(ix, sea - 20, 11, 17); x.fillStyle = '#ffe08a'; x.fillRect(ix + 2, sea - 17, 3, 2.5); x.fillRect(ix + 6, sea - 17, 3, 2.5); x.fillRect(ix + 2, sea - 12, 3, 2.5);
+    x.fillStyle = '#f4f8ff'; x.fillRect(ix - 1, sea - 21.5, 13, 2);
+    x.strokeStyle = '#8a95a8'; x.lineWidth = 1; x.beginPath(); x.moveTo(ix + 5.5, sea - 20); x.lineTo(ix + 5.5, sea - 32); x.stroke();
+    // гирлянда с мачты
+    const mx = ix + 5.5, my = sea - 32;
+    [[x0 - 1, sea - 4], [x1 + 7, sea - 4]].forEach(([ex, ey], s) => { x.strokeStyle = 'rgba(255,255,255,.3)'; x.beginPath(); x.moveTo(mx, my); x.quadraticCurveTo((mx + ex) / 2, Math.max(my, ey) - 2, ex, ey); x.stroke();
+      for (let k = 1; k < 7; k++){ const tt = k / 7, bx = mx + (ex - mx) * tt, by = my + (ey - my) * tt + Math.sin(tt * Math.PI) * 3, col = LIGHTS[(k + s) % 4], on = Math.sin(now / 250 + k * 1.7 + s) > -.2;
+        x.fillStyle = on ? col : 'rgba(255,255,255,.2)'; x.beginPath(); x.arc(bx, by, 1.6, 0, 7); x.fill() } });
+    // ёлочка на палубе
+    const tx = x0 + 9; x.fillStyle = '#1f8a4c'; x.beginPath(); x.moveTo(tx, sea - 17); x.lineTo(tx + 6, sea - 4); x.lineTo(tx - 6, sea - 4); x.fill();
+    x.fillStyle = '#ffd23f'; star5(tx, sea - 17, 2.6); x.fill();
+    // дистанция
+    x.font = '800 10px Inter'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = 'rgba(255,255,255,.75)'; x.fillText(dist + ' м', cx + w * .1, sea + h + 9);
   }
-  function drawCarrier(cx, sea, sp){
-    const w = sp * 2.2, h = 16;
-    x.fillStyle = '#26323f'; x.beginPath(); x.moveTo(cx - w * .35, sea); x.lineTo(cx + w * .65, sea); x.lineTo(cx + w * .55, sea + h); x.lineTo(cx - w * .28, sea + h); x.fill();
-    x.fillStyle = '#3b4b5c'; x.fillRect(cx - w * .35, sea - 3, w, 4);
-    x.strokeStyle = '#c8ff3e'; x.lineWidth = 1.5; x.setLineDash([8, 6]); x.beginPath(); x.moveTo(cx - w * .3, sea - 1); x.lineTo(cx + w * .6, sea - 1); x.stroke(); x.setLineDash([]);
-    x.fillStyle = '#3b4b5c'; x.fillRect(cx + w * .4, sea - 20, 12, 17); x.fillStyle = '#3ee8ff'; x.fillRect(cx + w * .4 + 2, sea - 17, 8, 3);
+  function ornament(bx, by, e, now, i){
+    bx += Math.sin(now / 700 + i) * 2;
+    x.strokeStyle = 'rgba(220,230,255,.22)'; x.lineWidth = 1; x.beginPath(); x.moveTo(bx, 0); x.lineTo(bx, by - 19); x.stroke();
+    if (e.t === 'd'){
+      const r = 14, pulse = .5 + .5 * Math.sin(now / 200 + i);
+      const gl = x.createRadialGradient(bx, by, r * .6, bx, by, r * 2.2); gl.addColorStop(0, `rgba(255,60,80,${.25 + pulse * .25})`); gl.addColorStop(1, 'rgba(255,60,80,0)'); x.fillStyle = gl; x.beginPath(); x.arc(bx, by, r * 2.2, 0, 7); x.fill();
+      x.strokeStyle = '#3a0a12'; x.lineWidth = 2.4; x.fillStyle = '#ff5d6f';
+      for (let s = 0; s < 8; s++){ const a = s / 8 * Math.PI * 2 + .2, ex = bx + Math.cos(a) * (r + 6), ey = by + Math.sin(a) * (r + 6); x.beginPath(); x.moveTo(bx + Math.cos(a) * r, by + Math.sin(a) * r); x.lineTo(ex, ey); x.stroke(); x.beginPath(); x.arc(ex, ey, 2, 0, 7); x.fill() }
+      const mg = x.createRadialGradient(bx - 4, by - 5, 1, bx, by, r); mg.addColorStop(0, '#ff7a88'); mg.addColorStop(.5, '#b3132b'); mg.addColorStop(1, '#3a0a12');
+      x.fillStyle = mg; x.beginPath(); x.arc(bx, by, r, 0, 7); x.fill();
+      x.fillStyle = '#fff'; x.font = '900 12px Inter'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('÷2', bx, by + 1);
+      return;
+    }
+    const gold = e.l[0] === '×', r = 16;
+    x.fillStyle = '#d9b25a'; x.fillRect(bx - 4, by - r - 4, 8, 5); x.strokeStyle = '#d9b25a'; x.beginPath(); x.arc(bx, by - r - 5, 2.2, 0, 7); x.stroke();
+    const og = x.createRadialGradient(bx - 5, by - 6, 1, bx, by, r); if (gold){ og.addColorStop(0, '#fff6c8'); og.addColorStop(.45, '#f1c84f'); og.addColorStop(1, '#8a5c10') } else { og.addColorStop(0, '#b9ffd8'); og.addColorStop(.45, '#2fc57a'); og.addColorStop(1, '#0b4d2b') }
+    x.fillStyle = og; x.beginPath(); x.arc(bx, by, r, 0, 7); x.fill();
+    x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 1; x.beginPath(); x.ellipse(bx, by, r, r * .3, 0, 0, 7); x.stroke();
+    x.fillStyle = 'rgba(255,255,255,.55)'; x.beginPath(); x.ellipse(bx - 6, by - 7, 4, 2.4, -.6, 0, 7); x.fill();
+    x.fillStyle = gold ? '#3a2404' : '#fff'; x.font = `900 ${e.l.length > 4 ? 10 : 12}px Inter`; x.textAlign = 'center'; x.textBaseline = 'middle';
+    if (!gold){ x.strokeStyle = 'rgba(0,40,20,.6)'; x.lineWidth = 2.5; x.strokeText(e.l, bx, by + 1) }
+    x.fillText(e.l, bx, by + 1);
   }
   function draw(t, now){
     if (!bg) return;
-    const sea = Hd * .8, top = Hd * .14, sp = Wd * .2, px = Wd * .3, Y = a => sea - a * (sea - top), sc = Wd / 340;
+    const sea = Hd * .8, top = Hd * .2, sp = Wd * .34, px = Wd * .26, Y = a => sea - a * (sea - top), sc = Wd / 340;
+    x.save();
+    if (R && R.hit && now - R.hit < 300){ const k = 1 - (now - R.hit) / 300; x.translate((Math.random() - .5) * 8 * k, (Math.random() - .5) * 8 * k) }
     x.drawImage(bg, 0, 0, Wd, Hd);
-    x.fillStyle = 'rgba(10,60,80,.9)';
-    for (let k = -1; k < 4; k++){ const ix = ((k * Wd * .55 - t * sp * .25) % (Wd * 2.2) + Wd * 2.2) % (Wd * 2.2) - Wd * .4; x.beginPath(); x.ellipse(ix, sea, Wd * .16, Hd * .07, 0, Math.PI, 0); x.fill() }
-    x.fillStyle = 'rgba(160,220,255,.12)';
-    for (let k = 0; k < 4; k++){ const cx = ((k * 190 - t * sp * .45) % (Wd + 200) + Wd + 200) % (Wd + 200) - 100, cy = Hd * (.25 + (k % 3) * .12);
+    // северное сияние
+    [[.2, 'rgba(93,255,162,', 0], [.3, 'rgba(160,120,255,', 2]].forEach(([yy, col, ph]) => {
+      const y0 = Hd * yy, g = x.createLinearGradient(0, y0 - 20, 0, y0 + 50); g.addColorStop(0, col + '0)'); g.addColorStop(.3, col + '.16)'); g.addColorStop(1, col + '0)');
+      x.fillStyle = g; x.beginPath(); x.moveTo(0, y0 + 50);
+      for (let sx = 0; sx <= Wd + 20; sx += 20) x.lineTo(sx, y0 + Math.sin(sx / 90 + now / 2200 + ph) * 14 + Math.sin(sx / 37 - now / 1600) * 5 - t * 0);
+      x.lineTo(Wd, y0 + 50); x.fill() });
+    // облака
+    x.fillStyle = 'rgba(200,220,255,.1)';
+    for (let k = 0; k < 4; k++){ const cx = ((k * 190 - t * sp * .35) % (Wd + 200) + Wd + 200) % (Wd + 200) - 100, cy = Hd * (.3 + (k % 3) * .11);
       x.beginPath(); x.arc(cx, cy, 22, 0, 7); x.arc(cx + 20, cy + 4, 16, 0, 7); x.arc(cx - 20, cy + 5, 15, 0, 7); x.fill() }
-    x.strokeStyle = 'rgba(160,240,255,.22)'; x.lineWidth = 1.5;
+    // айсберги на горизонте
+    for (let k = -1; k < 4; k++){ const ix = ((k * Wd * .6 - t * sp * .2) % (Wd * 2.4) + Wd * 2.4) % (Wd * 2.4) - Wd * .4, hh = Hd * (.06 + (k + 1) % 3 * .02);
+      x.fillStyle = '#c9dcf5'; x.beginPath(); x.moveTo(ix - 30, sea); x.lineTo(ix - 12, sea - hh); x.lineTo(ix + 4, sea - hh * .7); x.lineTo(ix + 16, sea - hh * 1.05); x.lineTo(ix + 34, sea); x.fill();
+      x.fillStyle = 'rgba(80,120,180,.35)'; x.beginPath(); x.moveTo(ix + 4, sea - hh * .7); x.lineTo(ix + 16, sea - hh * 1.05); x.lineTo(ix + 34, sea); x.lineTo(ix + 6, sea); x.fill() }
+    // волны и льдины
+    x.strokeStyle = 'rgba(190,230,255,.22)'; x.lineWidth = 1.5;
     for (let row = 0; row < 2; row++){ x.beginPath(); for (let sx = 0; sx <= Wd; sx += 12){ const yy = sea + 8 + row * 14 + Math.sin(sx / 24 + now / 600 + row + t * 2) * 2; sx ? x.lineTo(sx, yy) : x.moveTo(sx, yy) } x.stroke() }
-    const rx = px + (-TAKEOFF - t) * sp; x.fillStyle = '#2b3a48'; x.fillRect(rx - sp * .6, sea - 4, sp * 1.6, 6); x.fillStyle = '#c8ff3e'; for (let k = 0; k < 5; k++) x.fillRect(rx - sp * .5 + k * sp * .3, sea - 2, sp * .14, 2);
-    if (!R){ drawPlane(px, sea - 9, 0, now, sc); return }
-    const st = R.st, L = st.length - 1, last = st[L];
-    if (R.win) drawCarrier(px + (L - t) * sp, sea, sp);
-    // пузыри
-    x.textAlign = 'center'; x.textBaseline = 'middle';
-    for (let i = 1; i <= L; i++){
-      const e = st[i].e; if (!e || e.t !== 'b') continue;
-      const bx = px + (i - t) * sp; if (bx < -40 || bx > Wd + 40) continue;
-      const by = Y(st[i].arr) - 2;
-      if (t >= i){ const k = Math.min(1, (t - i) / .5); if (k < 1){ x.globalAlpha = 1 - k; x.fillStyle = '#c8ff3e'; x.font = '800 15px Inter'; x.fillText(e.l, bx, by - 22 - k * 30); x.globalAlpha = 1 } continue }
-      const col = e.l[0] === '×' ? '#3ee8ff' : '#c8ff3e', r = 17 + Math.sin(now / 250 + i) * 1.2;
-      x.fillStyle = col + '30'; x.strokeStyle = col; x.lineWidth = 2; x.beginPath(); x.arc(bx, by, r, 0, 7); x.fill(); x.stroke();
-      x.fillStyle = '#fff'; x.font = `800 ${e.l.length > 4 ? 10 : 12}px Inter`; x.fillText(e.l, bx, by + 1);
+    for (let k = 0; k < 6; k++){ const fx = ((k * 137 - t * sp) % (Wd + 120) + Wd + 120) % (Wd + 120) - 60, fy = sea + 12 + (k % 3) * 11;
+      x.fillStyle = 'rgba(235,244,255,.75)'; x.beginPath(); x.ellipse(fx, fy, 9 + (k % 2) * 6, 2.2, 0, 0, 7); x.fill() }
+    // взлётная полоса
+    const rx = px + (-TAKEOFF - t) * sp; x.fillStyle = '#2b3a4e'; x.fillRect(rx - sp * .9, sea - 4, sp * 1.9, 6); x.fillStyle = '#f4f8ff'; x.fillRect(rx - sp * .9, sea - 5, sp * 1.9, 1.6);
+    for (let k = 0; k < 6; k++){ x.fillStyle = LIGHTS[k % 4]; x.beginPath(); x.arc(rx - sp * .8 + k * sp * .33, sea - 6, 1.8, 0, 7); x.fill() }
+    // авианосцы каждые 50 м
+    const i0 = Math.max(2, Math.floor(t) - 2), i1 = Math.floor(t) + Math.ceil(Wd / sp) + 3;
+    for (let i = i0 + (i0 % 2); i <= i1; i += 2) drawCarrier(px + (i - t) * sp, sea, sp, now, (i + 2) * STEP_M);
+    let planeX = px, planeY = sea - 11 * sc, planeAng = 0;
+    if (R){
+      const st = R.st, L = st.length - 1;
+      for (let i = 1; i <= L; i++){
+        const e = st[i].e; if (!e) continue;
+        const bx = px + (i - t) * sp; if (bx < -40 || bx > Wd + 40) continue;
+        const by = Y(st[i].arr) - 2;
+        if (t >= i){ const k = Math.min(1, (t - i) / .5); if (k < 1){ x.globalAlpha = 1 - k; x.fillStyle = e.t === 'd' ? '#ff5d6f' : '#ffd23f'; x.font = '900 16px Inter'; x.textAlign = 'center'; x.fillText(e.l, bx, by - 22 - k * 30); x.globalAlpha = 1 } continue }
+        ornament(bx, by, e, now, i);
+      }
+      const a = altAt(t), a2 = altAt(t + .05);
+      let target = -Math.atan2((a2 - a) * (sea - top), .05 * sp); target = Math.max(-.55, Math.min(.55, target));
+      angS += (target - angS) * .18; planeY = Y(a) - 11 * sc * (1 - Math.min(1, a * 6)); planeAng = angS;
     }
-    // ракета: вылетает снизу справа и догоняет самолёт к шагу L
-    let planeX = px, planeY, planeAng;
-    const a = altAt(t), a2 = altAt(t + .05);
-    let target = -Math.atan2((a2 - a) * (sea - top), .05 * sp); target = Math.max(-.55, Math.min(.55, target));
-    angS += (target - angS) * .18; planeY = Y(a) - 9 * (1 - Math.min(1, a * 6)); planeAng = angS;
-    if (last.end === 'shot'){
-      const hitY = Y(last.arr), k = (t - (L - 1.1)) / 1.1;
-      if (k > 0 && k < 1){ const sx = px + sp * 1.6, sy = sea + 10, e2 = smooth(k), rxp = sx + (px - sx) * e2, ryp = sy + (hitY - sy) * k;
-        drawRocket(rxp, ryp, Math.atan2(hitY - sy, px - sx), sc) }
-      if (t >= L){ const f = (now - R.doneAt) / 1000; planeY = Math.min(sea, hitY + 120 * f * f * 2.2); planeAng = angS + f * 7; planeX = px + f * 20 }
+    const onGround = !R || t < -TAKEOFF + .3 || (R.done && R.win);
+    if (!(R && R.done && R.splash && now - R.splash > 250)){
+      drawPlane(planeX, planeY, R && R.done && R.win ? 0 : planeAng, now, sc * 1.2, onGround);
+      if (R && (!R.done || R.win)){ x.font = '800 14px Unbounded,Inter'; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.lineWidth = 3; x.strokeStyle = 'rgba(5,11,34,.7)'; const tx = fmt(R.bet * R.m);
+        x.strokeText(tx, planeX, planeY - 24 * sc); x.fillStyle = R.hit && now - R.hit < 600 ? '#ff8fa3' : '#fff'; x.fillText(tx, planeX, planeY - 24 * sc) }
     }
-    if (!(R.done && R.splash && now - R.splash > 250)){
-      drawPlane(planeX, planeY, R.done && R.win ? 0 : planeAng, now, sc);
-      if (!R.done || R.win){ x.font = '800 14px Unbounded,Inter'; x.fillStyle = '#fff'; x.textBaseline = 'alphabetic'; x.fillText(fmt(R.bet * R.m), planeX, planeY - 22) }
-    }
-    // взрыв
-    if (R.boom){ const k = (now - R.boom) / 600; if (k < 1){ x.globalAlpha = 1 - k; const g = x.createRadialGradient(px, Y(last.arr), 2, px, Y(last.arr), 10 + k * 50); g.addColorStop(0, '#fff7c2'); g.addColorStop(.4, '#ff9a3d'); g.addColorStop(1, 'rgba(255,77,109,0)'); x.fillStyle = g; x.beginPath(); x.arc(px, Y(last.arr), 10 + k * 50, 0, 7); x.fill(); x.globalAlpha = 1 } }
-    // брызги
-    if (R.splash){ const k = (now - R.splash) / 900; if (k < 1) for (let q = 0; q < 14; q++){ const an = Math.PI * (q / 13), d = k * 50; x.fillStyle = `rgba(200,245,255,${1 - k})`; x.beginPath(); x.arc(planeX + Math.cos(an) * d, sea - Math.sin(an) * d * 1.3 + k * k * 40, 3, 0, 7); x.fill() } }
+    if (R && R.splash){ const k = (now - R.splash) / 900; if (k < 1) for (let q = 0; q < 14; q++){ const an = Math.PI * (q / 13), d = k * 50; x.fillStyle = `rgba(210,240,255,${1 - k})`; x.beginPath(); x.arc(planeX + Math.cos(an) * d, sea - Math.sin(an) * d * 1.3 + k * k * 40, 3, 0, 7); x.fill() } }
+    // снег
+    flakes.forEach(f => { f.y += .0015 + f.z * .0035; f.x -= (R && !R.done ? .002 * speed : .0004) * (.4 + f.z); if (f.y > 1.03){ f.y = -.03; f.x = Math.random() } if (f.x < -.03) f.x += 1.06;
+      x.fillStyle = `rgba(255,255,255,${.35 + f.z * .5})`; x.beginPath(); x.arc(f.x * Wd + Math.sin(now / 1100 + f.w) * 8, f.y * Hd, .6 + f.z * f.z * 2.4, 0, 7); x.fill() });
+    // красная вспышка от мины
+    if (R && R.hit && now - R.hit < 450){ const k = 1 - (now - R.hit) / 450, vg = x.createRadialGradient(Wd / 2, Hd / 2, Hd * .2, Wd / 2, Hd / 2, Hd * .8); vg.addColorStop(0, 'rgba(255,40,60,0)'); vg.addColorStop(1, `rgba(255,40,60,${.45 * k})`); x.fillStyle = vg; x.fillRect(0, 0, Wd, Hd) }
+    x.restore();
   }
   function hud(t){
-    const a = R ? altAt(Math.min(t, R.st.length - 1)) : 0;
-    $('fAlt').textContent = (a * 120).toFixed(1) + ' м'; $('fDist').textContent = Math.max(0, (t + TAKEOFF) * 35).toFixed(0) + ' м';
+    const a = R ? altAt(Math.min(t, R.st.length - 1)) : 0, d = Math.max(0, (t + 2) * STEP_M);
+    $('fAlt').textContent = (a * 120).toFixed(1) + ' м'; $('fDist').textContent = d.toFixed(0) + ' м';
     $('fMult').textContent = '×' + (R ? R.m : 1).toFixed(2);
   }
+  let idleOn = false;
+  function idle(now){ if (R || game !== 'flight'){ idleOn = false; return } draw(-TAKEOFF, now); requestAnimationFrame(idle) }
+  function startIdle(){ if (!idleOn){ idleOn = true; requestAnimationFrame(idle) } }
   function loop(now){
     if (!R) return;
-    const L = R.st.length - 1, stepMs = 420 / speed, shot = R.st[L].end === 'shot';
+    const L = R.st.length - 1, stepMs = 420 / speed;
     let t = -TAKEOFF + (now - R.t0) / stepMs;
     if (t >= L && !R.done){
       R.done = true; R.doneAt = now;
-      if (shot){ R.boom = now; haptic('heavy'); haptic('err') }
-      else if (R.win) haptic('medium');
-      else { R.splash = now; haptic('heavy'); haptic('err') }
+      if (R.win) haptic('medium'); else { R.splash = now; haptic('heavy'); haptic('err') }
     }
     if (R.done){
-      if (shot && !R.splash && now - R.doneAt > 700) R.splash = now;
-      t = L + (R.win ? Math.min(.8, smooth((now - R.doneAt) / 900) * .8) : 0);
-      if (now - R.doneAt > (shot ? 1500 : 1000)) return finish();
+      t = L + (R.win ? Math.min(.3, smooth((now - R.doneAt) / 900) * .3) : 0);
+      if (now - R.doneAt > 1000) return finish();
     }
     R.t = t;
     const i = Math.max(0, Math.min(L, Math.floor(t)));
-    if (i > R.last){ for (let k = R.last + 1; k <= i; k++){ R.m = R.st[k].m; if (R.st[k].e && R.st[k].e.t === 'b') haptic('light') } R.last = i }
+    if (i > R.last){ for (let k = R.last + 1; k <= i; k++){ R.m = R.st[k].m; const e = R.st[k].e; if (e && e.t === 'b') haptic('light'); if (e && e.t === 'd'){ R.hit = now; haptic('heavy') } } R.last = i }
     draw(t, now); hud(t); requestAnimationFrame(loop);
   }
   function finish(){
-    const r = R, shot = r.st[r.st.length - 1].end === 'shot', win = r.win ? r.bet * r.m : 0;
+    const r = R, win = r.win ? r.bet * r.m : 0;
     pay(r.bet, win, 'flight');
-    if (r.win){ toast('Посадка! ×' + r.m.toFixed(2) + ' → ' + M(win), 'w'); if (r.m >= 3) confetti() }
-    else toast((shot ? 'Сбит ракетой 💥 −' : 'Упал в море 🌊 −') + M(r.bet), 'l');
+    if (r.win){ toast('Посадка на авианосец! ×' + r.m.toFixed(2) + ' → ' + M(win), 'w'); if (r.m >= 3) confetti() }
+    else toast('Мимо авианосца, упал в море 🌊 −' + M(r.bet), 'l');
     busy.flight = false; bets.flight.lock(false); [...$('fSpeed').children].forEach(b => b.disabled = false);
     $('fBtn').disabled = false; $('fBtn').textContent = 'Взлететь ещё';
-    setTimeout(() => { if (R === r){ R = null; if (game === 'flight') draw(-TAKEOFF, performance.now()) } }, 1600);
+    setTimeout(() => { if (R === r){ R = null; if (game === 'flight') startIdle() } }, 1600);
   }
   $('fBtn').onclick = () => {
     if (busy.flight) return; const bet = bets.flight.get(); if (!take(bet, 'flight')) return;
     const st = sim();
-    R = { bet, st, win: st[st.length - 1].end === 'sea' && Math.random() < CFG.land, t0: performance.now(), t: -TAKEOFF, m: 1, last: 0, done: false };
+    R = { bet, st, win: st[st.length - 1].end === 'land', t0: performance.now(), t: -TAKEOFF, m: 1, last: 0, done: false };
     angS = 0; busy.flight = true; bets.flight.lock(true); [...$('fSpeed').children].forEach(b => b.disabled = true);
     $('fBtn').disabled = true; $('fBtn').textContent = 'В полёте…'; haptic('medium'); requestAnimationFrame(loop);
   };
   $('fSpeed').onclick = e => { const b = e.target.closest('[data-s]'); if (!b || busy.flight) return; speed = +b.dataset.s; [...$('fSpeed').children].forEach(k => k.classList.toggle('on', k === b)); haptic('tick') };
   addEventListener('resize', () => game === 'flight' && resize());
-  function mc(n){ let w = 0; for (let i = 0; i < n; i++){ const st = sim(), L = st[st.length - 1]; if (L.end === 'sea' && Math.random() < CFG.land) w += L.m } return w / n }
-  return { resize, mc, CFG };
+  function mc(n){ let w = 0; for (let i = 0; i < n; i++){ const st = sim(), L = st[st.length - 1]; if (L.end === 'land') w += L.m } return w / n }
+  return { resize(){ resize(); startIdle() }, mc, CFG };
 })();
 
 /* ======================= UPGRADE ======================= */

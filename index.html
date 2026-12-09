@@ -657,6 +657,75 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 .itemview h3{margin:0}
 .itemview .val{font-family:Unbounded;font-weight:900;font-size:26px;color:var(--lime);margin:6px 0 2px}
 .upgift small{overflow:hidden;text-overflow:ellipsis}
+/* ======================= СЕЙФ ======================= */
+#g-vault{background:radial-gradient(ellipse 90% 45% at 50% 26%,rgba(255,196,64,.16),transparent 70%),linear-gradient(#17130c 0%,#0c0b10 46%,#07070b 100%)}
+.vjp{display:flex;align-items:center;gap:10px;padding:9px 10px 9px 14px;margin-bottom:10px;border-radius:18px;border-color:rgba(255,210,63,.4)!important;background:linear-gradient(100deg,rgba(255,200,60,.2),rgba(255,255,255,.04))!important}
+.vjp div{flex:1;min-width:0}
+.vjp small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.vjp b{font-family:Unbounded;font-size:15px;color:var(--gold)}
+#vSnd{flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:16px}
+.vscene{position:relative;width:100%;max-width:290px;margin:0 auto 10px;aspect-ratio:340/262;perspective:1000px}
+.vscene svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.vdoor{position:absolute;inset:0;transform-origin:8% 50%;transition:transform 1.5s cubic-bezier(.5,.05,.2,1)}
+.vdoor{transform-style:preserve-3d}
+.vdoor svg{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.vdoor::before{content:"";position:absolute;left:7.9%;right:7.9%;top:8%;bottom:11%;border-radius:10px;transform:rotateY(180deg);-webkit-backface-visibility:hidden;backface-visibility:hidden;background:linear-gradient(120deg,#4a525e,#2a2f37 45%,#59626f 70%,#23272e);box-shadow:inset 0 0 0 5px #20242a,inset 0 0 0 6px rgba(255,255,255,.15),inset 0 0 26px rgba(255,196,60,.35)}
+.vscene.open .vdoor{transform:rotateY(-112deg)}
+.vgold{opacity:0;transition:opacity .8s .3s}
+.vscene.open .vgold{opacity:1}
+.vwheel{transform-box:fill-box;transform-origin:center;transition:transform 1.2s cubic-bezier(.4,0,.2,1)}
+.vsafe text{font-family:Unbounded,Inter,sans-serif}
+.vlamp{fill:#3a2d12;transition:fill .2s}
+.vlamp.ok{fill:#3dfc9f;filter:drop-shadow(0 0 5px #3dfc9f)}
+.vlamp.no{fill:#ff4d5e;filter:drop-shadow(0 0 4px #ff4d5e)}
+.vfr{fill:none;stroke:transparent;stroke-width:3;transition:stroke .2s}
+.vfr.ok{stroke:#3dfc9f;filter:drop-shadow(0 0 6px #3dfc9f)}
+.vfr.no{stroke:rgba(255,77,94,.75)}
+/* тишина перед третьей цифрой: всё гаснет, светится только последний барабан */
+#g-vault .panel,#g-vault .vjp{transition:opacity .5s}
+#g-vault.hush .panel,#g-vault.hush .vjp{opacity:.25}
+.hush .vfr.wait{stroke:#ffd23f;animation:vpulse .7s ease-in-out infinite alternate}
+.hush .vdoor{animation:vshake .18s linear infinite}
+@keyframes vpulse{from{filter:drop-shadow(0 0 2px #ffd23f);stroke-opacity:.55}to{filter:drop-shadow(0 0 12px #ffd23f);stroke-opacity:1}}
+@keyframes vshake{0%,100%{transform:translate(0,0)}50%{transform:translate(.6px,-.4px)}}
+.vcode{display:grid;grid-template-columns:repeat(3,1fr) 54px;gap:8px}
+.vcell{position:relative;height:58px;border-radius:16px;font-family:Unbounded;font-weight:900;font-size:26px;color:#2a1c04;background:radial-gradient(circle at 35% 20%,#fff0b8,#f0c453 55%,#b77d16);border:2px solid transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 6px rgba(90,50,0,.35);transition:box-shadow .15s,border-color .15s,opacity .2s}
+.vcell.on{border-color:#fff;box-shadow:0 0 18px rgba(255,210,63,.6),inset 0 1px 0 rgba(255,255,255,.8)}
+.vcell.ok{background:radial-gradient(circle at 35% 20%,#d6ffe9,#3dfc9f 60%,#0f9a58)}
+.vcell.no{opacity:.45}
+#vRnd{border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:22px}
+.vpad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0 12px}
+.vpad button{height:38px;border-radius:12px;font-weight:800;font-size:16px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16)}
+.vpad button:active{background:rgba(255,210,63,.35)}
+#g-vault button:disabled{cursor:default}
+.vside{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:10px 12px;border-radius:16px;text-align:left;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.14)}
+.vside span{flex:1;min-width:0;font-weight:700;font-size:13.5px}
+.vside small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.vside i{flex:none;width:40px;height:24px;border-radius:99px;background:rgba(255,255,255,.16);position:relative;transition:background .2s}
+.vside i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.vside.on{border-color:rgba(255,210,63,.6)}
+.vside.on i{background:#f0b429}
+.vside.on i::after{transform:translateX(16px)}
+#vSideBox{margin-top:8px}
+#vSideBox[hidden]{display:none}
+.vpays{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.vpays div{padding:8px 2px;border-radius:12px;text-align:center;background:rgba(0,0,0,.24);border:1px solid transparent}
+.vpays div.hit{border-color:var(--gold);background:rgba(255,210,63,.18)}
+.vpays b{display:block;font-size:14px;margin:2px 0;color:var(--gold)}
+.vpays small{display:block;font-size:10.5px;color:var(--muted);font-weight:600}
+.vhist{display:flex;gap:6px;overflow:hidden;margin-top:10px;min-height:24px}
+.vhist i{flex:none;font-style:normal;font-weight:800;font-size:12px;letter-spacing:1px;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--muted)}
+.vhist i.w{background:rgba(61,252,159,.16);color:var(--win)}
+.vhist i.r{background:rgba(255,210,63,.14);color:var(--gold)}
+@media(min-width:900px){.vscene{max-width:560px}.icard.vcard{grid-column:span 4}}
+/* карточка на главной */
+.icard.vcard{grid-column:1/-1;position:relative;height:150px;line-height:1.2;text-align:left;border:1px solid rgba(255,206,84,.75);background:radial-gradient(circle at 76% 50%,rgba(255,200,70,.5),transparent 48%),linear-gradient(115deg,#1b1406,#4a3409 60%,#251a05)}
+.vcard .vt{position:absolute;left:16px;top:14px;bottom:14px;width:40%;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.vcard .vt em{font-style:normal;font-size:11px;font-weight:900;color:#1c1300;background:var(--gold);padding:3px 9px;border-radius:99px}
+.vcard .vt b{font-family:Unbounded;font-size:22px;color:#fff}
+.vcard .vt small{font-size:12px;color:rgba(255,255,255,.75);font-weight:600}
+.vcard .vt u{margin-top:auto;text-decoration:none;font-size:12px;font-weight:800;color:#1c1300;background:linear-gradient(#ffe58a,#f0b429);padding:7px 14px;border-radius:99px}
+.vcard svg{position:absolute;right:12px;top:8px;height:134px;width:174px}
 /* ---------- кешбек ---------- */
 .cbcard{position:relative;overflow:hidden;border-color:rgba(61,252,159,.35)!important}
 .cbcard::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(61,252,159,.22),transparent 70%);pointer-events:none}
@@ -859,7 +928,7 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 
     <div class="ticker" id="ticker"></div>
 
-    <div class="h">Игры <small>8 игр</small></div>
+    <div class="h">Игры <small>9 игр</small></div>
     <div class="ggrid" id="ggrid"></div>
   </section>
 
@@ -1068,6 +1137,23 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
     </div>
     <div class="cpre" id="cPre"><button data-ca="1.5">×1.5</button><button data-ca="2">×2</button><button data-ca="5">×5</button><button data-ca="10">×10</button><button data-ca="100">×100</button></div>
     <button class="gbtn cta" id="cBtn">🚀 Запустить</button>
+  </div>
+</div></section>
+
+<section class="gscreen" id="g-vault"><div class="inner">
+  <div class="ghead glass"><button class="back">←</button><h2>🔐 Сейф</h2><div class="balpill"><span class="chip"></span><span class="balv">0</span></div></div>
+  <div class="vjp glass"><div><small>Твой «Золотой сейф» · угадай 7-7-7</small><b id="vJp">0</b></div><button id="vSnd" aria-label="Звук">🔊</button></div>
+  <div class="vscene" id="vScene"></div>
+  <div class="panel glass">
+    <div class="lbl"><span>Твой код</span><span id="vHint">цифра считается только на своём месте</span></div>
+    <div class="vcode" id="vCode"><button class="vcell" data-c="0"></button><button class="vcell" data-c="1"></button><button class="vcell" data-c="2"></button><button id="vRnd" aria-label="Случайный код">🎲</button></div>
+    <div class="vpad" id="vPad"></div>
+    <div class="lbl">Ставка</div><div class="bet" data-bet="vault"></div>
+    <button class="vside" id="vSide"><span>🕵️ Взломщик · ×81<small>выпадут три одинаковые цифры, шанс 1%</small></span><i></i></button>
+    <div id="vSideBox" hidden><div class="lbl">Ставка на взломщика</div><div class="bet" data-bet="vside"></div></div>
+    <button class="gbtn cta" id="vBtn">Открыть сейф</button>
+    <div class="vpays" id="vPays"><div data-h="3"><small>3 из 3</small><b>×400</b><small>0,1%</small></div><div data-h="2"><small>2 из 3</small><b>×12</b><small>2,7%</small></div><div data-h="1"><small>1 из 3</small><b>возврат</b><small>24,3%</small></div><div data-h="0"><small>0 из 3</small><b>—</b><small>72,9%</small></div></div>
+    <div class="vhist" id="vHist"></div>
   </div>
 </div></section>
 
@@ -1375,7 +1461,7 @@ const cn = () => (CUR[(typeof S !== 'undefined' && S.cur)] || CUR.usdt).n;
 const M = n => fmt(n) + ' ' + cn();
 const UAH = v => v / (RATES.uah || 41.5); // гривны → USDT по текущему курсу
 const H = 36e5, DAY = 864e5;
-const GAMES = { mines:['💎','Мины'], bj:['🃏','Блэкджек'], crash:['🚀','Ракета'], dice:['🎲','Дайс'], plinko:['🔮','Плинко'], flight:['🛩️','Полёт'], up:['⚡','Апгрейд'], slot:['🎁','Gift Rush'], poop:['💩','Перебежка'], case:['🧰','Кейс'] };
+const GAMES = { mines:['💎','Мины'], bj:['🃏','Блэкджек'], crash:['🚀','Ракета'], dice:['🎲','Дайс'], plinko:['🔮','Плинко'], flight:['🛩️','Полёт'], up:['⚡','Апгрейд'], slot:['🎁','Gift Rush'], poop:['💩','Перебежка'], case:['🧰','Кейс'], vault:['🔐','Сейф'] };
 const CARDS = [
   { g:'poop',   c:'c-poop',   e:'💩', n:'Перебежка', d:'Прыгай по люкам через дорогу и не попади под машину', max:'×1000+', wide:1 },
   { g:'up',     c:'c-up',     e:'⚡', n:'Апгрейд',   d:'Сам выбираешь шанс',  max:'до ×94' },
@@ -1547,6 +1633,7 @@ function openGame(name){
   if (name === 'flight') flight.resize();
   if (name === 'poop') poop.resize();
   if (name === 'up') upg.upd();
+  if (name === 'vault') vault.ui();
   haptic('light'); backBtn();
 }
 function closeGame(silent){
@@ -2397,7 +2484,7 @@ $('dailyBtn').onclick = () => {
 const TASKS = [
   { id:'p10',  e:'🎮', n:'Сыграй 10 раз',          r:300,  v:() => S.played, goal:10 },
   { id:'w5',   e:'🏆', n:'Выиграй 5 раз',          r:300,  v:() => S.won, goal:5 },
-  { id:'all8', e:'🧭', n:'Попробуй все 8 игр',      r:1500, v:() => ['mines','bj','crash','dice','plinko','flight','up','slot'].filter(g => S.tried[g]).length, goal:8 },
+  { id:'all8', e:'🧭', n:'Попробуй все 9 игр',      r:1500, v:() => ['mines','bj','crash','dice','plinko','flight','up','poop','vault'].filter(g => S.tried[g]).length, goal:9 },
   { id:'wag',  e:'💸', n:'Поставь в сумме 10 000',   r:1000, v:() => S.wagered, goal:10000 },
   { id:'x10',  e:'🚀', n:'Поймай множитель ×10',   r:1500, v:() => Math.floor(S.bestMult), goal:10 },
   { id:'p100', e:'🔥', n:'Сыграй 100 раз',         r:2500, v:() => S.played, goal:100 },
@@ -3714,6 +3801,148 @@ const poop = (() => {
   });
 })();
 
+/* ======================= СЕЙФ ======================= */
+// Рисунок сейфа. p — приставка для id градиентов, чтобы сейф в игре и на карточке не мешали друг другу.
+const VSTEP = 46, VX = [85, 145, 205], VN = 62; // шаг цифр на барабане, координаты окошек, длина ленты
+function vaultArt(p, stat){
+  const g = (id, stops, x2 = 0, y2 = 1) => `<linearGradient id="${p + id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map(s => `<stop offset="${s[0]}" stop-color="${s[1]}"${s[2] != null ? ` stop-opacity="${s[2]}"` : ''}/>`).join('')}</linearGradient>`;
+  const u = id => `url(#${p + id})`;
+  const defs = '<defs>' + g('fr', [[0, '#5c6470'], [.08, '#343a44'], [.9, '#1b1f26'], [1, '#0c0e12']])
+    + g('dr', [[0, '#a9b2bf'], [.22, '#6f7885'], [.45, '#98a2b0'], [.62, '#59616d'], [1, '#383e48']], 1, 1)
+    + g('in', [[0, '#7c8592'], [.5, '#515965'], [1, '#6d7682']], 1, 1)
+    + g('go', [[0, '#fff3c0'], [.3, '#f0c552'], [.65, '#b98017'], [1, '#6b4406']], .4, 1)
+    + g('iv', [[0, '#8d8168'], [.28, '#efe5cb'], [.5, '#fffdf3'], [.72, '#efe5cb'], [1, '#8d8168']])
+    + g('sh', [[0, '#000', .88], [.3, '#000', .12], [.5, '#000', 0], [.7, '#000', .12], [1, '#000', .88]])
+    + g('ho', [[0, '#15181d'], [1, '#31373f']])
+    + `<radialGradient id="${p}gl"><stop offset="0" stop-color="#fff0b0"/><stop offset=".5" stop-color="#ffc233" stop-opacity=".55"/><stop offset="1" stop-color="#ffb000" stop-opacity="0"/></radialGradient>`
+    + `<filter id="${p}br" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".9 .012" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .55 0 0 0 -.2"/></filter>`
+    + VX.map((x, i) => `<clipPath id="${p}c${i}"><rect x="${x}" y="69" width="50" height="70" rx="5"/></clipPath>`).join('') + '</defs>';
+  const rivet = (x, y) => `<circle cx="${x}" cy="${y + .8}" r="4.2" fill="#15181d" opacity=".6"/><circle cx="${x}" cy="${y}" r="3.8" fill="${u('dr')}"/><circle cx="${x - 1}" cy="${y - 1.2}" r="1.2" fill="#fff" opacity=".65"/>`;
+  const bar = (x, y) => `<path d="M${x} ${y} l6 -13 h34 l6 13 z" fill="${u('go')}" stroke="#7a5007" stroke-width=".8"/><path d="M${x + 7} ${y - 11.5} h32" stroke="#fffbe0" stroke-width="1.2" opacity=".8"/>`;
+  // корпус и то, что внутри
+  const body = `<ellipse cx="170" cy="257" rx="150" ry="6" fill="#000" opacity=".6"/><rect x="38" y="246" width="38" height="11" rx="3" fill="#14171c"/><rect x="264" y="246" width="38" height="11" rx="3" fill="#14171c"/>
+    <rect x="10" y="4" width="320" height="246" rx="18" fill="${u('fr')}"/><rect x="11" y="5" width="318" height="244" rx="17" fill="none" stroke="#8d97a5" stroke-opacity=".45"/>
+    <rect x="26" y="20" width="288" height="214" rx="11" fill="#08090b"/><rect x="38" y="32" width="264" height="190" rx="6" fill="#14110b"/>
+    <g class="vgold"><ellipse cx="170" cy="150" rx="150" ry="110" fill="${u('gl')}"/>
+      ${[70, 118, 166, 214].map(x => bar(x, 220)).join('')}${[94, 142, 190].map(x => bar(x, 206)).join('')}${[118, 166].map(x => bar(x, 192)).join('')}${bar(142, 178)}
+      <path d="M170 108 l17 16 -17 24 -17 -24z" fill="#8ff3ff" stroke="#fff" stroke-width="1"/><path d="M153 124h34M170 108l-7 16 7 24 7-24z" fill="none" stroke="#fff" stroke-opacity=".7"/></g>`;
+  const spoke = a => `<g transform="rotate(${a} 170 198)"><rect x="167" y="172" width="6" height="26" rx="2" fill="${u('go')}"/><circle cx="170" cy="170" r="5.5" fill="${u('go')}" stroke="#6b4406" stroke-width=".8"/><circle cx="168.6" cy="168.4" r="1.5" fill="#fff" opacity=".8"/></g>`;
+  const door = `${[58, 176].map(y => `<rect x="17" y="${y}" width="15" height="32" rx="4" fill="${u('dr')}" stroke="#20242b"/><path d="M17 ${y + 11}h15M17 ${y + 21}h15" stroke="#20242b"/>`).join('')}
+    <rect x="27" y="21" width="286" height="212" rx="11" fill="${u('dr')}"/><rect x="27" y="21" width="286" height="212" rx="11" filter="${u('br')}" opacity=".35"/>
+    <rect x="28" y="22" width="284" height="210" rx="10" fill="none" stroke="#e3e9f1" stroke-opacity=".6"/><rect x="43" y="30" width="254" height="194" rx="8" fill="${u('in')}" stroke="#2a2f37" stroke-width="1.6"/><rect x="44.5" y="31.5" width="251" height="191" rx="7" fill="none" stroke="#fff" stroke-opacity=".22"/>
+    ${[[35, 42], [35, 127], [35, 212], [305, 42], [305, 127], [305, 212]].map(r => rivet(...r)).join('')}
+    <rect x="93" y="35" width="154" height="22" rx="5" fill="#0b1710" stroke="#20252b" stroke-width="2"/><text ${stat ? '' : 'id="vLcd"'} x="170" y="50" text-anchor="middle" font-size="10" font-weight="700" letter-spacing=".6" fill="#6dffb0">${stat ? 'PUKI' : 'ВВЕДИ КОД'}</text>
+    <rect x="75" y="62" width="190" height="84" rx="10" fill="${u('go')}"/><rect x="79" y="65.5" width="182" height="77" rx="7" fill="${u('ho')}"/>
+    ${VX.map((x, i) => `<g clip-path="${u('c' + i)}"><rect x="${x}" y="69" width="50" height="70" fill="${u('iv')}"/><g class="vst" data-d="${i}">${(stat ? [6, 7, 8] : Array.from({ length: VN }, (_, k) => k)).map(k => `<text x="${x + 25}" y="${104 + k * VSTEP + 13}" text-anchor="middle" font-size="36" font-weight="900" fill="#1d1710">${k % 10}</text>`).join('')}</g>
+      <rect x="${x}" y="69" width="50" height="70" fill="${u('sh')}"/><path d="M${x} 104h4M${x + 46} 104h4" stroke="#d11f2f" stroke-width="2.5"/></g><rect class="vfr ${i === 2 ? 'wait' : ''}" data-d="${i}" x="${x}" y="69" width="50" height="70" rx="5"/><circle class="vlamp ${stat ? 'ok' : ''}" data-d="${i}" cx="${x + 25}" cy="155" r="4.2" stroke="#1a1d22" stroke-width="1.4"/>`).join('')}
+    <circle cx="90" cy="198" r="11" fill="${u('go')}"/><circle cx="90" cy="195.5" r="3.4" fill="#120d04"/><path d="M88.4 196h3.2l1.5 8h-6.2z" fill="#120d04"/>
+    <rect x="222" y="187" width="60" height="22" rx="4" fill="${u('go')}" stroke="#6b4406" stroke-width=".8"/><text x="252" y="202" text-anchor="middle" font-size="11" font-weight="900" fill="#3a2603">PUKI</text>
+    <circle cx="170" cy="199.5" r="20" fill="#000" opacity=".35"/><g class="vwheel">${[0, 72, 144, 216, 288].map(spoke).join('')}<circle cx="170" cy="198" r="26" fill="none" opacity="0" stroke="#000"/><circle cx="170" cy="198" r="11" fill="${u('go')}" stroke="#6b4406"/><circle cx="170" cy="198" r="5" fill="${u('dr')}" stroke="#4a3005"/></g>`;
+  if (stat) return `<svg class="vsafe" viewBox="0 0 340 262" aria-hidden="true">${defs}${body}${door}</svg>`;
+  return `<svg class="vsafe" viewBox="0 0 340 262" aria-hidden="true">${defs}${body}</svg><div class="vdoor"><svg class="vsafe" viewBox="0 0 340 262" aria-hidden="true">${door}</svg></div>`;
+}
+(() => {
+  const b = document.createElement('button'); b.className = 'icard vcard'; b.dataset.go = 'vault'; b.setAttribute('aria-label', 'Сейф');
+  b.innerHTML = `<span class="vt"><em>NEW · ×400</em><b>Сейф</b><small>Угадай код из трёх цифр</small><u>Играть</u></span>${vaultArt('vc', true)}`;
+  b.querySelectorAll('.vst').forEach(s => s.style.transform = `translateY(${-7 * VSTEP}px)`);
+  // в статичном рисунке только цифры 6, 7, 8 — лента сдвинута на семёрку
+  $('ggrid').prepend(b);
+})();
+const vault = (() => {
+  // выплаты вместе со ставкой: 399 к 1, 11 к 1, возврат → игроку возвращается 96,7%
+  const PAYS = [0, 1, 12, 400], SIDE = 81, JP = .005; // взломщик 80 к 1; в «Золотой сейф» идёт 0,5% ставок
+  const scr = $('g-vault'), scene = $('vScene'); scene.innerHTML = vaultArt('vg');
+  const strips = [...scene.querySelectorAll('.vst')], frames = [...scene.querySelectorAll('.vfr')], lamps = [...scene.querySelectorAll('.vlamp')], wheel = scene.querySelector('.vwheel');
+  const cells = [...scr.querySelectorAll('.vcell')], lcd = $('vLcd'), hist = [];
+  let pick = [7, 2, 9], sel = 0, shown = [0, 0, 0], side = false, running = false, turn = 0;
+  $('vPad').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(n => `<button data-n="${n}">${n}</button>`).join('');
+  const put = (i, n, tr) => { strips[i].style.transition = tr || 'none'; strips[i].style.transform = `translateY(${-n * VSTEP}px)` };
+  shown.forEach((d, i) => put(i, 10 + d));
+  bets.vside.set(1);
+
+  /* звук: всё синтезируется на месте, файлов нет */
+  let ac = null; const sndOn = () => S.vsnd !== false;
+  function audio(){ if (!sndOn()) return; try{ ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume() }catch(e){ ac = null } }
+  function tone(f, dur, vol, type = 'sine', at = 0, to = 0){ if (!ac || !sndOn()) return; const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + .02) }
+  const tick = () => tone(1900, .025, .05, 'square'), clunk = () => { tone(150, .16, .35, 'triangle', 0, 60); tone(900, .05, .08, 'square') };
+  const heart = () => { tone(62, .16, .5, 'sine', 0, 42); tone(58, .18, .4, 'sine', .2, 38) };
+  const fanfare = big => [523, 659, 784, 1047].concat(big ? [1319, 1568] : []).forEach((f, i) => tone(f, .35, .14, 'triangle', i * .11));
+
+  function drawPick(){ cells.forEach((c, i) => { c.textContent = pick[i]; c.className = 'vcell' + (i === sel && !running ? ' on' : '') }) }
+  function ui(){
+    const st = bets.vault.get() + (side ? bets.vside.get() : 0);
+    $('vJp').textContent = M(S.vjp || 0); $('vSnd').textContent = sndOn() ? '🔊' : '🔇';
+    $('vSide').classList.toggle('on', side); $('vSideBox').hidden = !side;
+    $('vBtn').textContent = running ? 'Крутим…' : 'Открыть сейф · ' + M(st);
+  }
+  function lock(on){ bets.vault.lock(on); bets.vside.lock(on); scr.querySelectorAll('.vcell,#vRnd,#vPad button,#vSide,#vBtn').forEach(b => b.disabled = on) }
+  function clearRes(){ frames.forEach((f, i) => f.setAttribute('class', 'vfr' + (i === 2 ? ' wait' : ''))); lamps.forEach(l => l.setAttribute('class', 'vlamp')); scr.querySelectorAll('.vpays .hit').forEach(x => x.classList.remove('hit')) }
+  $('vCode').onclick = e => { const c = e.target.closest('.vcell'); if (!c || running) return; sel = +c.dataset.c; clearRes(); drawPick(); haptic('tick') };
+  $('vPad').onclick = e => { const b = e.target.closest('[data-n]'); if (!b || running) return; pick[sel] = +b.dataset.n; sel = (sel + 1) % 3; clearRes(); drawPick(); audio(); tick(); haptic('tick') };
+  $('vRnd').onclick = () => { if (running) return; pick = pick.map(() => Math.floor(Math.random() * 10)); sel = 0; clearRes(); drawPick(); haptic('light') };
+  $('vSide').onclick = () => { if (running) return; side = !side; ui(); haptic('tick') };
+  $('vSnd').onclick = () => { S.vsnd = !sndOn(); save(); audio(); tick(); ui() };
+  scr.querySelectorAll('[data-bet]').forEach(el => { el.addEventListener('input', () => setTimeout(ui)); el.addEventListener('click', () => setTimeout(ui)) });
+  document.addEventListener('curchange', ui);
+
+  // чистый расчёт раунда, без интерфейса
+  function settle(code, p, bet, sb, jp){
+    const hits = code.filter((d, i) => d === p[i]).length, same = code[0] === code[1] && code[1] === code[2];
+    const jack = hits === 3 && code.every(d => d === 7) ? jp : 0;
+    return { hits, same, jack, side: same ? sb * SIDE : 0, win: r6(bet * PAYS[hits] + (same ? sb * SIDE : 0) + jack) };
+  }
+  // ленту каждый раз возвращаем на начало, крутим вперёд и следим за щелчками
+  function spin(i, d, rounds, ms, ease, loud){
+    return new Promise(res => {
+      put(i, shown[i]); void strips[i].getBoundingClientRect();
+      requestAnimationFrame(() => {
+        put(i, rounds * 10 + d, `transform ${ms}ms ${ease}`); let last = -1; const t0 = performance.now();
+        (function w(){ const t = performance.now() - t0; if (t >= ms) return;
+          const n = Math.round(-new DOMMatrix(getComputedStyle(strips[i]).transform).m42 / VSTEP); if (n !== last){ last = n; if (loud()){ tick(); haptic('tick') } } requestAnimationFrame(w) })();
+        setTimeout(() => { shown[i] = d; put(i, d + 10); res() }, ms + 30);
+      });
+    });
+  }
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function play(){
+    if (running) return;
+    const bet = bets.vault.get(), sb = side ? bets.vside.get() : 0;
+    if (bet < MINBET - 1e-9 || (side && sb < MINBET - 1e-9)){ toast('Минимальная ставка: ' + M(MINBET), 'l'); return }
+    const stake = r6(bet + sb); if (!take(stake, 'vault')) return;
+    audio(); running = true; busy.vault = true; scene.classList.remove('open'); scr.scrollTo({ top: 0, behavior: 'smooth' }); clearRes(); lock(true); drawPick();
+    S.vjp = r6((S.vjp || 0) + stake * JP);
+    const p = pick.slice(), code = [0, 1, 2].map(() => Math.floor(Math.random() * 10)), R = settle(code, p, bet, sb, S.vjp);
+    if (R.jack) S.vjp = 0;
+    S.vp = { b: stake, w: R.win }; save(); ui(); // итог записан сразу: если приложение закроют, выигрыш придёт при следующем запуске
+    lcd.textContent = 'ПОДБОР КОДА…'; turn += 360; wheel.style.transform = `rotate(${turn}deg)`; haptic('medium');
+    // третий барабан ползёт медленно, если первые две угаданы или обещают «взломщика»
+    const hot = (code[0] === p[0] && code[1] === p[1]) || (side && code[0] === code[1]);
+    const at = [1300, 2500, hot ? 7600 : 3700]; let opened = 0;
+    const stop = i => { opened = i + 1; const ok = code[i] === p[i]; clunk(); haptic(ok ? 'ok' : 'light');
+      frames[i].setAttribute('class', 'vfr ' + (ok ? 'ok' : 'no')); lamps[i].setAttribute('class', 'vlamp ' + (ok ? 'ok' : 'no')); cells[i].classList.add(ok ? 'ok' : 'no'); if (ok) tone(880, .18, .12, 'triangle') };
+    const done = [0, 1, 2].map(i => spin(i, code[i], i === 2 && hot ? 5 : 3 + i, at[i], i === 2 && hot ? 'cubic-bezier(.12,.62,.16,1)' : 'cubic-bezier(.2,.65,.3,1)', () => opened === i).then(() => stop(i)));
+    await done[1];
+    let hb = 0; if (hot){ scr.classList.add('hush'); lcd.textContent = 'ТИШИНА…'; heart(); hb = setInterval(heart, 900) }
+    await done[2]; clearInterval(hb); scr.classList.remove('hush');
+    delete S.vp; pay(stake, R.win, 'vault');
+    scr.querySelector(`.vpays [data-h="${R.hits}"]`).classList.add('hit');
+    hist.unshift([code.join('-'), R.win > stake ? 'w' : R.win > 0 ? 'r' : '']); hist.length = Math.min(hist.length, 7);
+    $('vHist').innerHTML = hist.map(h => `<i class="${h[1]}">${h[0]}</i>`).join('');
+    const extra = (R.same && sb ? ' · Взломщик!' : '') + (R.jack ? ' · Золотой сейф!' : '');
+    if (R.win > stake){
+      lcd.textContent = R.hits === 3 ? 'СЕЙФ ОТКРЫТ!' : R.same && sb ? 'ВЗЛОМЩИК!' : 'ПОЧТИ ОТКРЫЛ!';
+      fanfare(R.hits === 3); confetti(); toast('🔓 +' + M(R.win - stake) + extra, 'w');
+    } else if (R.win > 0){ lcd.textContent = R.win === stake ? 'СТАВКА ВОЗВРАЩЕНА' : 'ВОЗВРАТ ЧАСТИ'; toast('Угадана 1 цифра, возврат ' + M(R.win)) }
+    else { lcd.textContent = 'ДОСТУП ЗАКРЫТ'; tone(170, .4, .16, 'sawtooth', 0, 80); toast('Код ' + code.join('-') + ', не угадал', 'l'); haptic('err') }
+    if (R.hits === 3){ turn += 540; wheel.style.transform = `rotate(${turn}deg)`; await wait(900); scene.classList.add('open'); await wait(1600) }
+    running = false; busy.vault = false; lock(false); ui(); cells[sel].classList.add('on');
+  }
+  $('vBtn').onclick = play;
+  function recover(){ if (!S.vp) return; const r = S.vp; delete S.vp; pay(r.b, r.w, 'vault'); if (r.w > 0) toast('Сейф: выигрыш ' + M(r.w) + ' из прошлого раунда', 'w') }
+  drawPick(); ui();
+  return { ui, settle, recover };
+})();
+
 /* ---------- boot ---------- */
 if (tg){ try{ tg.ready(); tg.expand(); tg.setHeaderColor('#0b0820'); tg.setBackgroundColor('#0b0820'); if (tg.disableVerticalSwipes) tg.disableVerticalSwipes() }catch(e){} }
 // при запуске забираем звёзды, оплаченные, пока приложение было закрыто
@@ -3722,7 +3951,7 @@ setTimeout(() => starsClaim(1), 1500);
 if (tg && ['tdesktop','macos'].includes(tg.platform) && tg.requestFullscreen && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0')){
   try{ tg.requestFullscreen() }catch(e){}
 }
-load(() => { migrate(); setCur(S.cur); renderTicker(); caseBadgeUpd(); loadRates(); snow.toggle() });
+load(() => { migrate(); setCur(S.cur); renderTicker(); caseBadgeUpd(); loadRates(); snow.toggle(); vault.recover() });
 setInterval(() => { caseBadgeUpd(); if (sheet === 'wallet') renderPacks(); if (current === 'cases') renderCases(); if (current === 'bonus' && !game) renderBonus(); if (sheet === 'case' && caseCur) caseBtn() }, 30000);
 </script>
 </body>

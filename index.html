@@ -1863,7 +1863,7 @@ if (user){ $('pName').textContent = [user.first_name, user.last_name].filter(Boo
 $('pIdV').textContent = profileId(); $('pId').hidden = false;
 $('pId').onclick = () => copyText(profileId());
 // Telegram ID админов: им видна админка и тестовый экран оплаты
-const ADMIN_IDS = [1756523081];
+const ADMIN_IDS = [8093852227];
 const isAdmin = () => !!(user && ADMIN_IDS.includes(user.id));
 function renderProfile(){
   const L = level();

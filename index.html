@@ -4107,14 +4107,14 @@ const FS_SPEC = ['karas', 'okun', 'plotva', 'sudak', 'shuka', 'som', 'osetr', 'm
 const fish = (() => {
   /* ---------- математика: [улов, множитель, шанс в % ] ---------- */
   const PLACES = [
-    { n:'Мелководье', t:[['boot', 0, 30], ['karas', 1, 35], ['okun', 1.5, 25], ['shuka', 2.4, 10]] },               // 96,5%
-    { n:'Озеро',      t:[['weed', 0, 45], ['plotva', 1, 30], ['sudak', 2, 17], ['shuka', 3.5, 7], ['chest', 7.5, 1]] }, // 96%
-    { n:'Глубина',    t:[['none', 0, 60.9], ['som', 1.2, 25], ['osetr', 3, 10], ['mech', 8, 4], ['gold', 40, .1]] },  // 96%
+    { n:'Мелководье', t:[['boot', 0, 59], ['karas', 1.5, 22], ['okun', 2.5, 14], ['shuka', 4.8, 5]] },               // улов 41%, возврат 92%
+    { n:'Озеро',      t:[['weed', 0, 69], ['plotva', 1.5, 17], ['sudak', 3, 9], ['shuka', 6, 4], ['chest', 15, 1]] }, // улов 31%, возврат 91,5%
+    { n:'Глубина',    t:[['none', 0, 79.9], ['som', 2, 11], ['osetr', 5, 6], ['mech', 12, 3], ['gold', 40, .1]] },  // улов 20,1%, возврат 92%
   ];
-  // бонус: рыба-меч и всё, что дороже, дают ещё один заброс → в среднем 12,5 заброса × 9,55 = 119,4 ставки из 125
-  const NIGHT = [['none', 0, 30], ['som', 2.5, 30], ['osetr', 8, 20], ['mech', 20, 15, 1], ['chest', 60, 4.5, 1], ['gold', 300, .5, 1]];
+  // бонус: рыба-меч и всё, что дороже, дают ещё один заброс → в среднем 12,5 заброса × 9,18 = 114,75 ставки из 125 (91,8%)
+  const NIGHT = [['none', 0, 36], ['som', 2.5, 28], ['osetr', 8, 16], ['mech', 20, 15, 1], ['chest', 60, 4.5, 1], ['gold', 300, .5, 1]];
   const BON = [{ n:'Ночная рыбалка', cost:125, k:1, sc:'moon' }, { n:'Шторм', cost:375, k:3, sc:'storm' }];
-  const BAIT = .48, BAITS = 3;
+  const BAIT = .45, BAITS = 3;
   const roll = t => { let r = Math.random() * 100; for (const x of t){ r -= x[2]; if (r < 0) return x } return t[0] };
   function rollBonus(k){ const list = []; let left = 10, sum = 0; while (left > 0){ left--; const x = roll(NIGHT); list.push(x); sum += x[1] * k; if (x[3]) left++ } return { list, sum } }
 
@@ -4279,7 +4279,7 @@ const fish = (() => {
   function ui(){
     const b = bets.fish.get(); $('fsBtn').textContent = running ? 'Ждём поклёвку…' : 'Закинуть · ' + M(b); $('fsBtn').hidden = !!st; $('fsBtn').style.display = st ? 'none' : ''; $('fsOffer').hidden = !st; $('fsSnd').textContent = sndOn() ? '🔊' : '🔇';
     BON.forEach((q, i) => $('fsP' + i).textContent = M(b * q.cost));
-    if (st){ $('fsTake').innerHTML = `Забрать<small>${M(st.win)}</small>`; const l = BAITS - st.baits; $('fsBait').innerHTML = l ? `Живец ×2<small>шанс 48% · ещё ${l} ${l === 1 ? 'раз' : 'раза'}</small>` : 'Живцов нет<small>забирай улов</small>'; $('fsBait').disabled = running || !l; $('fsTake').disabled = running }
+    if (st){ $('fsTake').innerHTML = `Забрать<small>${M(st.win)}</small>`; const l = BAITS - st.baits; $('fsBait').innerHTML = l ? `Живец ×2<small>шанс 45% · ещё ${l} ${l === 1 ? 'раз' : 'раза'}</small>` : 'Живцов нет<small>забирай улов</small>'; $('fsBait').disabled = running || !l; $('fsTake').disabled = running }
   }
   function lock(v){ running = v; busy.fish = v; bets.fish.lock(v || !!st); document.querySelectorAll('#fsPlace button,.fsbuy button').forEach(b => b.disabled = v || !!st); $('fsBtn').disabled = v; ui() }
   const showTab = k => { $('fsTab').innerHTML = tabHtml(PLACES[place].t); $('fsTab').style.gridTemplateColumns = `repeat(${PLACES[place].t.length},1fr)`; if (k){ const e = $('fsTab').querySelector(`[data-k=${k}]`); if (e) e.classList.add('hit') } };
@@ -4304,7 +4304,7 @@ const fish = (() => {
   /* ---------- покупка бонуса ---------- */
   const modal = $('fsModal');
   function offer(i){ const q = BON[i], b = bets.fish.get(); modal.className = 'fsmodal'; modal.hidden = false;
-    modal.innerHTML = `<div class="fscard"><h3>${i ? '⛈' : '🌕'} ${q.n}</h3><p>10 забросов ${i ? 'в шторм, все уловы ×3' : 'на лунном озере'}. Улов со знаком ➕ даёт ещё один заброс. Множители считаются от ставки ${M(b)}.</p><div class="fstab">${tabHtml(NIGHT, q.k)}</div><p>В среднем бонус возвращает 95,5% цены. Можно поймать и меньше, чем он стоит.</p><button class="gbtn cta" data-x="buy">Купить за ${M(b * q.cost)}</button><button class="ghostbtn" data-x="no" style="width:100%;margin-top:8px">Отмена</button></div>`;
+    modal.innerHTML = `<div class="fscard"><h3>${i ? '⛈' : '🌕'} ${q.n}</h3><p>10 забросов ${i ? 'в шторм, все уловы ×3' : 'на лунном озере'}. Улов со знаком ➕ даёт ещё один заброс. Множители считаются от ставки ${M(b)}.</p><div class="fstab">${tabHtml(NIGHT, q.k)}</div><p>В среднем бонус возвращает 91,8% цены. Можно поймать и меньше, чем он стоит.</p><button class="gbtn cta" data-x="buy">Купить за ${M(b * q.cost)}</button><button class="ghostbtn" data-x="no" style="width:100%;margin-top:8px">Отмена</button></div>`;
     modal.onclick = e => { const x = e.target.closest('[data-x]'); if (e.target === modal || x && x.dataset.x === 'no') modal.hidden = true; else if (x && x.dataset.x === 'buy'){ modal.hidden = true; bonus(i) } } }
   const fade = async v => { $('fsFade').classList.toggle('on', v); await new Promise(r => setTimeout(r, 620)) };
   async function bonus(i){

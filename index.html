@@ -105,9 +105,19 @@ body[data-cur=stars] .chip{background:radial-gradient(circle at 35% 30%,#fff3b0,
 .slide .gbtn{color:#fff;align-self:flex-start;padding:12px 18px;font-size:14px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 20px rgba(0,0,0,.25)}
 .slide::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,rgba(255,255,255,.06) 0 2px,transparent 2px 14px)}
 .slide>*{position:relative;z-index:1}.slide .art{position:absolute;z-index:0}
-.sl1{background:linear-gradient(135deg,#0fd1b1,#0c5c86 58%,#5b3cff)}
-.sl2{background:linear-gradient(135deg,#7a5cff,#b13cff 60%,#ff4fa3)}
-.sl3{background:linear-gradient(135deg,#0a6cff,#00b89c)}
+.nw1{background:radial-gradient(circle at 82% 50%,rgba(150,225,255,.55),transparent 46%),linear-gradient(135deg,#0b6fc2,#229ed9 55%,#1557a8)}
+.nw2{background:radial-gradient(circle at 80% 55%,rgba(255,214,90,.6),transparent 48%),linear-gradient(135deg,#2a1a02,#8a5a08 58%,#3a2503)}
+.nw3{background:radial-gradient(circle at 62% 20%,#fff6d4 0 15px,rgba(255,240,190,.3) 16px,transparent 78px),linear-gradient(#0c1b45 0%,#2a5594 52%,#0f3d66 52.6%,#041527 100%)}
+.nw4{background:radial-gradient(circle at 80% 50%,rgba(255,200,70,.42),transparent 50%),linear-gradient(135deg,#14161c,#3a3f4a 58%,#15171c)}
+.slide h3{font-size:23px}
+.slide a.gbtn{text-decoration:none}
+.nw4 p{max-width:48%}
+.slide .tagn{display:inline-block;margin-bottom:7px;font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.3)}
+.slide img.art,.slide svg.art{font-size:0;height:auto;transform:none}
+.nw1 .art{width:136px;right:8px;bottom:26px}
+.nw2 img.art{width:158px;right:2px;bottom:12px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5)) drop-shadow(0 0 22px rgba(255,214,90,.6))}
+.nw3 img.art{width:200px;right:-8px;bottom:34px;transform:rotate(-22deg);filter:drop-shadow(0 0 16px rgba(255,190,60,.7))}
+.nw4 svg.art{width:172px;right:4px;bottom:26px}
 .dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
 .dots i{width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.3);transition:.3s}
 .dots i.on{width:20px;background:#fff}
@@ -895,19 +905,7 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.25;box-shadow:none}}
 .logo{position:relative}
 .logo .hat{position:absolute;left:3px;top:-13px;width:26px;height:22px;transform:rotate(-18deg);pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
-.sl0{background:linear-gradient(135deg,#0d4d3a,#127a4e 45%,#c8102e)}
-.sl0 .cd{display:flex;gap:6px;margin-top:8px}
-.sl0 .cd div{min-width:44px;padding:5px 6px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2);text-align:center}
-.sl0 .cd b{display:block;font-family:Unbounded;font-size:16px;line-height:1.1}
-.sl0 .cd small{font-size:9px;font-weight:700;opacity:.75;text-transform:uppercase}
-.sl0 .art{font-size:110px}
-.sl4{background:radial-gradient(ellipse at 80% 60%,rgba(241,207,107,.35),transparent 55%),linear-gradient(135deg,#0b2a1e,#0f3d2b 50%,#050b0a);border:1px solid rgba(230,196,99,.55);box-shadow:inset 0 1px 0 rgba(255,240,200,.25)}
-.sl4 h3{background:linear-gradient(135deg,#fff4c2,#f1cf6b 40%,#c8962c);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:26px}
-.sl4 p{color:#f5e6b8}
-.sl4 .slnew{display:inline-block;margin-bottom:6px;font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#1b1203;background:linear-gradient(135deg,#fff4c2,#e6c463);padding:3px 9px;border-radius:99px}
-.sl4 .gbtn{background:linear-gradient(135deg,rgba(241,207,107,.35),rgba(200,150,44,.2));border-color:rgba(241,207,107,.7);color:#fff4d6}
-.sl4 .art{width:118px;height:180px;right:6px;bottom:-14px;transform:rotate(0);filter:drop-shadow(0 8px 18px rgba(0,0,0,.6)) drop-shadow(0 0 16px rgba(241,207,107,.35))}
-.nyflakes{position:absolute;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff,transparent),radial-gradient(2px 2px at 85% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 10% 80%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 45%,#fff,transparent);opacity:.7}
+
 .drift{position:absolute;left:22px;right:22px;top:-15px;height:22px;pointer-events:none;z-index:2;filter:drop-shadow(0 -1px 3px rgba(180,220,255,.35))}
 .drift svg{width:100%;height:100%;display:block}
 .drift.l,.drift.r{left:auto;right:auto;width:46px;top:-7px;height:16px}
@@ -1006,13 +1004,12 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
   <!-- ============ GAMES TAB ============ -->
   <section class="tab on" id="t-games">
     <div class="hero" id="hero">
-      <div class="slide sl0"><div class="nyflakes"></div><div><h3 id="nyTitle">С Новым 2027 годом!</h3><div class="cd" id="nyCd"></div></div><button class="gbtn" data-tab="bonus" id="nyBtn">🎁 Промокод NY2027 ›</button><div class="art">🎄</div></div>
-      <div class="slide sl4"><div><div class="slnew">✦ Новинка</div><h3>Ёлка желаний</h3><p>Тапай по ёлке и лови подарки каждый день</p></div><button class="gbtn" data-tab="tree">🎄 К ёлке ›</button><svg class="art" viewBox="20 0 260 400" aria-hidden="true"><use href="#xtAll"/></svg></div>
-      <div class="slide sl1"><div><h3>Новогодний полёт</h3><p>Лови игрушки-иксы, избегай мин ÷2 и садись на авианосец</p></div><button class="gbtn" data-go="flight">Взлететь ›</button><div class="art">🛩️</div></div>
-      <div class="slide sl2"><div><h3>Бесплатный кейс</h3><p>Открывай раз в 24 часа, внутри до 50 ₴ на баланс</p></div><button class="gbtn" data-tab="cases">Открыть ›</button><div class="art">🧰</div></div>
-      <div class="slide sl3"><div><h3>Новинка: Перебежка</h3><p>Какашка прыгает через дорогу. Успей забрать, пока не сбили!</p></div><button class="gbtn" data-go="poop">Играть ›</button><div class="art">💩</div></div>
+      <div class="slide nw1"><div><div class="tagn">Канал проекта</div><h3>Новости PUKI</h3><p>Обновления и новые игры</p></div><a class="gbtn" id="newsCh" href="https://t.me/PukiUPnews" target="_blank" rel="noopener">Подписаться ›</a><svg class="art" viewBox="0 0 140 140" aria-hidden="true"><defs><linearGradient id="nwP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd0ff"/><stop offset="1" stop-color="#1c8fd6"/></linearGradient></defs><circle cx="70" cy="70" r="66" fill="url(#nwP)" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><ellipse cx="54" cy="30" rx="34" ry="13" fill="#fff" opacity=".22" transform="rotate(-24 54 30)"/><path d="M28 69 L106 38 Q113 36 111 44 L98 102 Q96 109 89 105 L69 90 L59 100 Q56 103 55 98 L52 80 L31 74 Q25 72 28 69Z" fill="#fff"/><path d="M52 80 L98 49 L63 84 L59 100 Q56 103 55 98Z" fill="#b9dcf1"/></svg></div>
+      <div class="slide nw2"><div><div class="tagn">Самый дорогой кейс</div><h3>Plush Pepe</h3><p id="newsCaseP"></p></div><button class="gbtn" id="newsCase"></button><img class="art" id="newsCaseI" alt=""></div>
+      <div class="slide nw3"><div><div class="tagn">Новая игра</div><h3>Рыбак</h3><p>Золотая рыбка даёт ×40, а в бонусе до ×900</p></div><button class="gbtn" data-go="fish">На рыбалку ›</button><img class="art" id="newsFishI" alt=""></div>
+      <div class="slide nw4"><div><div class="tagn">Новая игра</div><h3>Сейф</h3><p>Угадай код из трёх цифр и забери ×400</p></div><button class="gbtn" data-go="vault">Открыть сейф ›</button><span id="newsVault"></span></div>
     </div>
-    <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
 
     <div class="ticker" id="ticker"></div>
 
@@ -2693,20 +2690,6 @@ const snow = (() => {
 // во время игры снег убираем, чтобы не мешал и не грузил телефон
 ['openGame', 'closeGame'].forEach(fn => { const orig = window[fn]; window[fn] = function(){ const r = orig.apply(this, arguments); snow.toggle(); return r } });
 
-// обратный отсчёт до Нового года на баннере
-(function nyTick(){
-  const now = new Date(), ny = new Date(now.getFullYear() + (now.getMonth() === 0 && now.getDate() <= 14 ? 0 : 1), 0, 1), left = ny - now;
-  if (left <= 0){
-    $('nyTitle').textContent = 'С Новым ' + now.getFullYear() + ' годом!';
-    $('nyCd').innerHTML = '<div style="padding:6px 10px"><b style="font-size:13px">Промокод NY2027</b></div>';
-  } else {
-    $('nyTitle').textContent = 'До Нового ' + ny.getFullYear() + ' года';
-    const d = Math.floor(left / DAY), h = Math.floor(left % DAY / H), m = Math.floor(left % H / 6e4);
-    $('nyCd').innerHTML = [[d, 'дн'], [h, 'час'], [m, 'мин']].map(([v, l]) => `<div><b>${String(v).padStart(2, '0')}</b><small>${l}</small></div>`).join('');
-  }
-  setTimeout(nyTick, 30000);
-})();
-
 /* ======================= MINES ======================= */
 (() => {
   const N = 25; let m = 3, active = false, bombs = new Set(), open = new Set(), bet = 0;
@@ -4364,6 +4347,17 @@ const fish = (() => {
   function recover(){ if (!S.fp) return; const r = S.fp; delete S.fp; pay(r.b, r.w, 'fish'); if (r.w > 0) toast('Рыбак: ' + M(r.w) + ' из прошлого раунда', 'w') }
   setScene(byClock()); showTab(); ui();
   return { open(){ resize(); setScene(byClock()); ui(); if (!on){ on = true; requestAnimationFrame(frame) } }, leave(){ claim(true); modal.hidden = true }, recover, aquarium, PLACES, NIGHT, rollBonus, test: { setScene, set: o => Object.assign(A, o) } };
+})();
+
+/* ---------- новости на главной ---------- */
+(() => {
+  const top = CASES.reduce((a, c) => c.price > a.price ? c : a); // самый дорогой кейс
+  $('newsCaseI').src = NFTIMG[top.img]; $('newsFishI').src = FS_IMG.gold; $('newsVault').outerHTML = vaultArt('nv', true).replace('class="vsafe"', 'class="vsafe art"');
+  document.querySelectorAll('.nw4 .vst').forEach(s => s.style.transform = `translateY(${-7 * VSTEP}px)`);
+  const upd = () => { $('newsCaseP').textContent = 'Главный приз ' + M(Math.max(...top.prizes)); $('newsCase').textContent = 'Открыть за ' + M(top.price) + ' ›' };
+  upd(); document.addEventListener('curchange', upd);
+  $('newsCase').onclick = () => { tab('cases'); $('caseGrid').querySelector(`[data-case="${top.id}"]`).click() };
+  $('newsCh').addEventListener('click', e => { if (tg && tg.openTelegramLink){ e.preventDefault(); tg.openTelegramLink('https://t.me/PukiUPnews') } haptic('light') });
 })();
 
 /* ---------- boot ---------- */

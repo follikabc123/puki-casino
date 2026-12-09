@@ -631,6 +631,13 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 .pack{display:flex;align-items:center;gap:12px;padding:14px;margin-top:10px;border-radius:20px}
 .pack .amt{font-family:Unbounded;font-weight:800;font-size:18px}
 
+.subic{width:84px;height:84px;margin:6px auto 14px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 24%,#b4f0ff,#4cc3fb 32%,#157fda 74%,#0a3f9c);box-shadow:0 12px 28px rgba(21,127,218,.5),inset 0 1px 0 rgba(255,255,255,.7)}
+.subic svg{width:46px;height:46px;margin-left:-4px}
+#sh-sub h3,#sh-sub .muted{text-align:center}
+.substep{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.substep i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;background:rgba(76,195,251,.25);color:#bdeaff}
+.suberr{min-height:18px;margin-top:10px;text-align:center;font-size:13px;font-weight:700;color:#ff8fa3}
+
 /* toast & confetti */
 .toast{position:fixed;left:50%;top:12px;transform:translate(-50%,-90px);padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:90;transition:transform .35s cubic-bezier(.2,1.3,.4,1);max-width:90vw;text-align:center;white-space:nowrap}
 .toast{width:max-content;max-width:calc(100vw - 32px);white-space:normal;text-align:center}
@@ -1555,6 +1562,18 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
   <div class="plist" id="plist"></div>
 </div></div>
 
+<div class="sheet" id="sh-sub"><div class="bd"></div><div class="body glass">
+  <div class="grab"></div>
+  <div class="subic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 23.500L41 8.500Q45 7 44 11.500L38 39Q37 43 33 40.500L24 34l-4.500 4.500Q18 40 17.500 37L16 29 6 26Q2 25 5 23.500Z" fill="#fff"/><path d="M16 29L37 13.500 21 31l-1.500 7.500Q18 40 17.500 37Z" fill="#a9d0ee"/></svg></div>
+  <h3>Обязательное условие</h3>
+  <div class="muted">Бесплатный кейс открывается только подписчикам нашего канала новостей</div>
+  <div class="substep"><i>1</i><div class="grow"><b>Подпишись на канал</b><div class="muted" style="text-align:left;font-size:12px">@PukiUPnews</div></div></div>
+  <div class="substep" style="margin-top:8px"><i>2</i><div class="grow"><b>Вернись и нажми «Проверить»</b><div class="muted" style="text-align:left;font-size:12px">Кейс откроется сразу</div></div></div>
+  <div class="suberr" id="subErr" role="status"></div>
+  <a class="gbtn cta" id="subGo" href="https://t.me/PukiUPnews" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:6px">Подписаться</a>
+  <button class="ghostbtn" id="subCheck" style="width:100%;margin-top:10px">Проверить подписку</button>
+</div></div>
+
 <script>
 const tg = window.Telegram && window.Telegram.WebApp;
 const $ = id => document.getElementById(id);
@@ -2095,7 +2114,7 @@ const prizeCell = (c, i, extra = '') => c.items
   ? `<div class="prize nft" style="--rc:${RC[tierOf(c, i)]}"><img src="${NFTIMG[c.items[i].img]}" alt="${c.items[i].n}"><span>${fmt(c.prizes[i])} ${(CUR[S.cur] || CUR.usdt).s}</span>${extra}</div>`
   : `<div class="prize" style="--rc:${RC[i]}">${extra ? '' : '<span class="chip"></span>'}${fmt(c.prizes[i])}${extra}</div>`;
 const FREE_CD = 24 * H;
-let caseCur = null, caseBusy = false;
+let caseCur = null, caseBusy = false, subBusy = false;
 function renderCases(){
   $('caseGrid').innerHTML = CASES.slice().sort((a, b) => a.price - b.price).map(c => {
     const rest = c.price ? 0 : S.freeCase + FREE_CD - Date.now();
@@ -2108,7 +2127,7 @@ $('caseGrid').addEventListener('click', e => {
   const b = e.target.closest('[data-case]'); if (!b) return;
   caseCur = CASES.find(c => c.id === b.dataset.case);
   $('caseTitle').textContent = caseCur.e + ' ' + caseCur.name + ' кейс';
-  $('caseSub').textContent = caseCur.price ? 'Стоимость: ' + fmt(caseCur.price) + ' ' + cn() : 'Открывается бесплатно раз в 24 часа';
+  $('caseSub').textContent = caseCur.price ? 'Стоимость: ' + fmt(caseCur.price) + ' ' + cn() : 'Раз в 24 часа бесплатно для подписчиков канала';
   const tot = caseCur.w.reduce((a, b) => a + b, 0);
   $('plist').innerHTML = caseCur.prizes.map((p, i) => prizeCell(caseCur, i, (caseCur.items ? `<small class="pn">${caseCur.items[i].n}</small>` : '') + `<small>${+(caseCur.w[i] / tot * 100).toFixed(1)}%</small>`)).join('');
   fillStrip(null); caseBtn(); openSheet('case');
@@ -2121,10 +2140,32 @@ function fillStrip(winIdx){
 }
 function caseBtn(){
   const b = $('caseOpen'), rest = caseCur.price ? 0 : S.freeCase + FREE_CD - Date.now();
-  b.disabled = caseBusy || rest > 0;
-  b.textContent = rest > 0 ? 'Доступен через ' + left(rest) : caseCur.price ? 'Открыть за ' + fmt(caseCur.price) + ' ' + (CUR[S.cur] || CUR.usdt).s :'Открыть бесплатно';
+  b.disabled = caseBusy || rest > 0 || subBusy && !caseCur.price;
+  b.textContent = rest > 0 ? 'Доступен через ' + left(rest) : subBusy && !caseCur.price ? 'Проверяем подписку…' : caseCur.price ? 'Открыть за ' + fmt(caseCur.price) + ' ' + (CUR[S.cur] || CUR.usdt).s :'Открыть бесплатно';
 }
-$('caseOpen').onclick = () => {
+// бесплатный кейс — только подписчикам канала новостей; подписку проверяет сервер через Telegram
+async function subState(){
+  if (!tgInit()) return 'notg';
+  try{ const r = await api('/api/sub/check'); return r.ok ? (r.subscribed ? 'yes' : 'no') : r.error === 'bad_init_data' ? 'old' : 'fail' }catch(e){ return 'fail' }
+}
+const SUB_ERR = { no:'Подписка не найдена. Подпишись и попробуй ещё раз', old:'Закрой приложение и открой его заново', fail:'Не получилось проверить, попробуй чуть позже', notg:'Бесплатный кейс работает только внутри Telegram' };
+async function freeCase(){
+  if (subBusy) return; const c = caseCur; subBusy = true; caseBtn();
+  const s = await subState(); subBusy = false; caseBtn();
+  if (sheet !== 'case' || caseCur !== c) return; // пока проверяли, окно закрыли
+  if (s === 'yes') return openCase();
+  $('subErr').textContent = s === 'no' ? '' : SUB_ERR[s]; openSheet('sub');
+}
+$('subGo').addEventListener('click', e => { if (tg && tg.openTelegramLink){ e.preventDefault(); tg.openTelegramLink('https://t.me/PukiUPnews') } $('subErr').textContent = ''; haptic('light') });
+$('subCheck').onclick = async () => {
+  if (subBusy) return; const b = $('subCheck'); subBusy = true; b.disabled = true; b.textContent = 'Проверяем…'; $('subErr').textContent = '';
+  const s = await subState(); subBusy = false; b.disabled = false; b.textContent = 'Проверить подписку';
+  if (sheet !== 'sub') return;
+  if (s !== 'yes'){ $('subErr').textContent = SUB_ERR[s]; haptic('err'); return }
+  haptic('ok'); caseBtn(); openSheet('case'); openCase();
+};
+$('caseOpen').onclick = () => { if (!caseBusy) caseCur.price ? openCase() : freeCase() };
+function openCase(){
   if (caseBusy) return; const c = caseCur;
   if (c.price){ if (!take(c.price, 'case')) return } else { if (S.freeCase + FREE_CD > Date.now()) return; S.freeCase = Date.now(); S.tried.case = 1; save() }
   caseBusy = true; caseBtn(); haptic('medium');
@@ -2145,7 +2186,7 @@ $('caseOpen').onclick = () => {
     const hot = c.gi ? prize > c.price : win >= 4;
     toast((hot ? '🔥 ' : '') + 'Выпало ' + (c.items ? c.items[win].n + ' · ' : '') + fmt(prize) + ' ' + cn() + (c.items ? ' 🎒' : '!'), 'w'); if (hot || prize > (c.price || 30) * 2) confetti();
   }, 5200);
-};
+}
 
 /* ---------- каталог NFT-подарков Telegram: [название, цена в TON, картинка webp] ----------
    Цены: минимальные на Fragment, 09.12.2026. Подарки в инвентаре игроков хранят номер строки,

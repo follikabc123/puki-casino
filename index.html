@@ -1167,6 +1167,17 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 .plwarn{margin-top:8px;padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.4;background:rgba(255,170,60,.14);border:1px solid rgba(255,180,80,.4)}
 #plOneB h4{margin:18px 0 4px;font-size:15px}.plnote{margin:0 0 4px;font-size:12px;line-height:1.4;color:var(--muted)}
 .pll{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:13px;line-height:1.35;border-bottom:1px solid rgba(255,255,255,.07)}.pll span{min-width:0;color:rgba(255,255,255,.78)}.pll>b{flex:none;max-width:50%;text-align:right;overflow-wrap:anywhere}
+/* ---------- подарки за пополнение ---------- */
+.dgs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.dg{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 10px 12px;border-radius:22px;background:radial-gradient(circle at 50% 22%,color-mix(in srgb,var(--dc) 34%,transparent),transparent 62%),rgba(255,255,255,.05);border:1px solid color-mix(in srgb,var(--dc) 50%,transparent)}
+.dg.ready{box-shadow:0 0 22px color-mix(in srgb,var(--dc) 55%,transparent)}
+.dg .ic{height:74px;display:flex;align-items:center;justify-content:center;font-size:58px;line-height:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.dg .ic img{width:74px;height:74px;object-fit:contain;border-radius:18px}
+.dg>b{font-family:Unbounded;font-size:13px;line-height:1.25;margin-top:8px;min-height:33px;display:flex;align-items:center}
+.dg .am{margin-top:6px;font-family:Unbounded;font-weight:900;font-size:15px;color:var(--lime);white-space:nowrap}
+.dg .am i{display:block;font:600 11px/1.3 Inter,sans-serif;color:var(--muted)}
+.dg small{margin:4px 0 10px;font-size:11px;line-height:1.45;color:var(--muted);font-weight:600}
+.dg button{margin-top:auto;width:100%;min-height:40px;border-radius:14px;font-size:13px;font-weight:800;padding:8px 6px}
 </style>
 </head>
 <body>
@@ -1243,6 +1254,10 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
       <div class="row" style="margin-bottom:12px"><div class="grow"><div class="big">Промокод</div><div class="muted">Введи код и получи бонус на баланс</div></div><div style="font-size:40px">🎟️</div></div>
       <div class="promo"><input id="promoIn" placeholder="Введи промокод" maxlength="16" autocomplete="off" enterkeyhint="done"><button class="gbtn sbtn" id="promoBtn">Ввести</button></div>
     </div>
+    <div class="h" style="font-size:18px;margin-top:18px">Подарки за пополнение</div>
+    <div class="muted" style="font-size:13px">Пополни баланс и получи подарок прямо в Telegram</div>
+    <div class="dgs" id="depGifts"></div>
+    <div class="gifthint" style="text-align:left;margin-top:10px">Подарок зависит от суммы одного пополнения. Каждый можно получить один раз, участвуют пополнения с 11.12.2026. Звёзды и CryptoBot засчитываются сами. Если пополнил переводом USDT или подарком, напиши в поддержку. Подарок отправляем вручную после проверки.</div>
     <div class="h" style="font-size:18px;margin-top:18px">Кешбек</div>
     <div class="glass card cbcard">
       <div class="row"><div class="cbic">💸</div><div class="grow"><b class="cbt">Кешбек со ставок</b><div class="muted">Возвращаем <b style="color:#fff">0,9%</b> с каждой ставки</div></div><span class="cbpct">0,9%</span></div>
@@ -1811,13 +1826,14 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
       <li><b>Посещения:</b> когда ты зашёл впервые и в последний раз, сколько раз заходил.</li>
       <li><b>Сводка для проверки выплат:</b> баланс, стоимость подарков, из чего сложился баланс, промокоды и последние 30 ставок.</li>
       <li><b>Заявки на вывод:</b> сумма, способ, адрес кошелька, твой ID и ник, а также баланс, число игр и сумма ставок на момент заявки.</li>
+      <li><b>Заявки на подарок за пополнение:</b> твой ID, ник, пополнение и статус заявки.</li>
     </ul>
     <p>Пароли, номера карт и секретные фразы кошельков мы не запрашиваем. Если их просят от нашего имени, это мошенники.</p>
     <p><b>Лента LIVE:</b> твои выигрыши видны другим игрокам на главном экране. Показываем игру, сумму, множитель, время и первые две буквы имени, например «Ил***».</p>
     <h4>2. Где они хранятся</h4>
     <ul>
       <li>Игровые данные — на твоём устройстве и в облаке Telegram, привязанном к твоему аккаунту.</li>
-      <li>Твои ID, имя и ник, посещения, сводка для проверки выплат, пополнения, заявки на вывод и последние выигрыши для ленты LIVE — в базе данных нашего сервера на Cloudflare. Видит их только администрация PUKI.</li>
+      <li>Твои ID, имя и ник, посещения, сводка для проверки выплат, пополнения, заявки на вывод и подарки и последние выигрыши для ленты LIVE — в базе данных нашего сервера на Cloudflare. Видит их только администрация PUKI.</li>
     </ul>
     <h4>3. Зачем они нужны</h4>
     <ul>
@@ -2516,7 +2532,7 @@ async function starsClaim(tries){
     const usdt = r.ok ? r6((r.stars || 0) / RATES.stars + (r.usdt || 0)) : 0;
     if (usdt > 0){
       S.bal = r6(S.bal + usdt); led('dep', usdt); save(); render(true); cryptoWait = 0;
-      closeSheet(); haptic('ok'); confetti(); toast((r.stars > 0 ? '⭐ Зачислено ' + r.stars + ' ⭐ = ' : '✅ Зачислено ') + M(usdt), 'w');
+      closeSheet(); if (current === 'bonus') depGifts.load(); haptic('ok'); confetti(); toast((r.stars > 0 ? '⭐ Зачислено ' + r.stars + ' ⭐ = ' : '✅ Зачислено ') + M(usdt), 'w');
       return;
     }
   }catch(e){}
@@ -3153,7 +3169,42 @@ $('cbWeekBtn').onclick = () => {
 };
 document.addEventListener('curchange', () => { if (current === 'bonus') renderCashback() });
 
+/* ---------- подарки за пополнение: пополнение проверяет сервер, подарок отправляет админ ---------- */
+// min в рублях, должен совпадать с GIFT_TIERS на сервере
+const DEP_GIFTS = [
+  { id: 1, min: 100, n: 'Подарок «Бриллиант»', e: '💎', c: '#3ee8ff' },
+  { id: 2, min: 300, n: 'NFT-подарок от 300 ₽', g: 'Ice Creams', c: '#3dfc9f' },
+  { id: 3, min: 600, n: 'Любой подарок от 600 ₽', e: '🎁', c: '#ff4fa3' },
+  { id: 4, min: 1000, n: 'NFT-подарок от 1 000 ₽', g: 'Flying Brooms', c: '#ffc400' },
+];
+const depGifts = (() => {
+  let st = {}, busy = false;
+  const need = (t, c) => Math.max(curAmt(RUB(t.min), c, true), depMin(c));
+  function ui(){
+    $('depGifts').innerHTML = DEP_GIFTS.map(t => {
+      const s = st[t.id] || 'none', others = Object.keys(CUR).filter(c => c !== S.cur).map(c => amtStr(need(t, c), c).replace(/ /g, '\u00a0')).join(' · ');
+      const [txt, cls, off] = { none: ['Пополнить', 'ghostbtn'], ready: ['Забрать 🎁', 'gbtn'], pending: ['⏳ На проверке', 'ghostbtn', 1], sent: ['✅ Отправлен', 'ghostbtn', 1], rejected: ['Отклонён · помощь', 'ghostbtn'] }[s];
+      return `<div class="dg ${s}" style="--dc:${t.c}"><div class="ic">${t.g ? `<img src="${NFTIMG[GIFTS.items.find(x => x.n === t.g).img]}" alt="">` : t.e}</div><b>${t.n}</b><div class="am"><i>за пополнение</i>от ${amtStr(need(t, S.cur), S.cur)}</div><small>${others}</small><button class="${cls}" data-dg="${t.id}" ${off || busy ? 'disabled' : ''}>${txt}</button></div>`;
+    }).join('');
+  }
+  const take = r => { if (r && r.ok) st = Object.fromEntries(r.list.map(x => [x.id, x.st])); return !!(r && r.ok) };
+  async function load(){ ui(); if (!tgInit()) return; try{ if (take(await api('/api/gifts'))) ui() }catch(e){} }
+  $('depGifts').addEventListener('click', async e => {
+    const b = e.target.closest('[data-dg]'); if (!b || busy) return;
+    const t = DEP_GIFTS.find(x => x.id === +b.dataset.dg), s = st[t.id] || 'none';
+    if (s === 'rejected') return $('supBtn').click();
+    if (s === 'none'){ openSheet('wallet'); $('depAmt').value = need(t, S.cur); return }
+    busy = true; ui(); let ok = false;
+    try{ ok = take(await api('/api/gifts', { claim: t.id })) }catch(e){}
+    busy = false; ui();
+    if (ok){ haptic('ok'); confetti(); toast('Заявка принята! Подарок придёт после проверки', 'w') } else { haptic('err'); toast('Не удалось отправить заявку, попробуй позже', 'l') }
+  });
+  document.addEventListener('curchange', () => { if (current === 'bonus') ui() });
+  return { load };
+})();
+
 function renderBonus(){
+  depGifts.load();
   renderCashback();
   const d = dailyState();
   $('streakTxt').textContent = 'Серия: ' + d.streak + ' ' + (d.streak % 10 === 1 && d.streak % 100 !== 11 ? 'день' : [2,3,4].includes(d.streak % 10) && ![12,13,14].includes(d.streak % 100) ? 'дня' : 'дней');

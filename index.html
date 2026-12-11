@@ -1111,6 +1111,37 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 @keyframes lwin{from{opacity:0;transform:translateX(-40px) scale(.9)}}
 .lwe{flex:1;padding:12px 4px;font-size:13px;font-weight:600;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){.lived::before,.lw.in{animation:none}}
+/* ======================= НАДУЙ ПУКИ ======================= */
+#g-puki{background:radial-gradient(ellipse 100% 45% at 50% 14%,rgba(150,220,60,.2),transparent 70%),linear-gradient(#101a33 0%,#0a0f20 50%,#060912 100%)}
+#g-puki .ghead h2{font-size:15px}
+.pkbox{position:relative;height:min(380px,48vh);min-height:300px;border-radius:24px;overflow:hidden;border:1px solid rgba(200,255,62,.3);box-shadow:0 14px 34px rgba(0,0,0,.5);background:#151a4a}
+.pkbox canvas{width:100%;height:100%;display:block}
+.pkm{position:absolute;left:12px;top:12px;max-width:62%;pointer-events:none}
+.pkm b{display:block;font-family:Unbounded;font-weight:900;font-size:34px;line-height:1;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.6)}
+.pkm span{display:inline-block;margin-top:7px;padding:4px 10px;border-radius:99px;font-size:12.5px;font-weight:800;background:rgba(6,10,28,.62);color:#fff}
+.pkm.up b{color:var(--lime)}.pkm.l b,.pkm.l span{color:#ff8a9c}.pkm.g b,.pkm.g span{color:var(--gold)}
+#pkSnd{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;background:rgba(4,14,26,.55);border:1px solid rgba(255,255,255,.2);font-size:14px}
+.pkfood{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pkfood button{--c:#8fdc2c;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:8px 4px 10px;border-radius:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 24%,transparent),rgba(0,0,0,.2));border:1px solid color-mix(in srgb,var(--c) 50%,transparent);transition:transform .12s,opacity .2s}
+.pkfood button:nth-child(2){--c:#e0935a}.pkfood button:nth-child(3){--c:#ff4d4d}
+.pkfood button:active{transform:scale(.95)}.pkfood button:disabled{opacity:.45}
+.pkfood img{width:44px;height:44px}
+.pkfood b{font-size:13px;font-weight:800}
+.pkfood em{font-style:normal;font-family:Unbounded;font-weight:900;font-size:16px;color:#fff}
+.pkfood small{font-size:11.5px;font-weight:700;color:var(--muted)}
+#pkGo small{display:block;margin-top:2px;font:700 12px Inter,sans-serif;opacity:.75}
+.pknote{margin-top:10px;font-size:12px;line-height:1.4;color:var(--muted);text-align:center}.pknote b{color:var(--gold)}
+#pkHist:empty{display:none}
+.lw.l-puki{--c:#c8ff3e}
+#gnew .kcard{grid-column:1/-1;position:relative;height:188px;line-height:1.2;text-align:left;border:1px solid rgba(200,255,62,.6);background:radial-gradient(circle at 74% 55%,rgba(200,255,62,.38),transparent 55%),linear-gradient(120deg,#12305a,#2a1f66 60%,#0f4a3c)}
+#gnew .kcard .vt{position:absolute;left:16px;right:auto;top:14px;bottom:14px;width:52%;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+#gnew .kcard em{font-style:normal;font-weight:900;color:#0a1606;background:var(--btn);border-radius:99px}
+#gnew .kcard b{margin-top:8px;font-family:Unbounded;font-size:22px;line-height:1.12;color:#fff}
+#gnew .kcard small{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.85)}
+#gnew .kcard u{margin-top:auto;width:auto;text-decoration:none;font-weight:800;color:#0a1606;background:var(--btn);border-radius:99px;padding:9px 22px}
+#gnew .kcard::after{content:none}
+#gnew .kcard>img{position:absolute;right:-12px;bottom:-4px;width:auto;height:100%}
+@media (min-width:900px){#gnew .kcard{height:230px}#gnew .kcard b{font-size:32px}.pkbox{height:min(560px,calc(100vh - 130px))}}
 </style>
 </head>
 <body>
@@ -1473,6 +1504,19 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
     </div>
     <div id="upGiftUI" hidden><span id="upGiftHint"></span><div id="upGifts"></div></div>
     <button class="gbtn cta" id="upBtn">Апгрейд</button>
+  </div>
+</div></section>
+
+<section class="gscreen" id="g-puki"><div class="inner">
+  <div class="ghead glass"><button class="back">←</button><h2>💨 Надуй Пуки</h2><div class="balpill"><span class="chip"></span><span class="balv">0</span></div></div>
+  <div class="pkbox"><canvas id="pkCv"></canvas><div class="pkm" id="pkM"></div><button id="pkSnd" aria-label="Звук">🔊</button></div>
+  <div class="panel glass" style="margin-top:12px">
+    <div class="lbl">Ставка</div><div class="bet" data-bet="puki"></div>
+    <div class="lbl" style="margin-top:12px"><span id="pkAsk"></span><span id="pkTip"></span></div>
+    <div class="pkfood" id="pkFood"></div>
+    <button class="gbtn cta" id="pkGo"></button>
+    <div class="pknote">✨ <b>Золотой пук:</b> с шансом 1% удваивает выигрыш. Максимум ×100, с золотым ×200</div>
+    <div class="vhist" id="pkHist"></div>
   </div>
 </div></section>
 
@@ -1877,7 +1921,7 @@ const cn = () => (CUR[(typeof S !== 'undefined' && S.cur)] || CUR.usdt).n;
 const M = n => fmt(n) + ' ' + cn();
 const UAH = v => v / (RATES.uah || 41.5); // гривны → USDT по текущему курсу
 const H = 36e5, DAY = 864e5;
-const GAMES = { mines:['💎','Мины'], bj:['🃏','Блэкджек'], crash:['🚀','Ракета'], dice:['🎲','Дайс'], plinko:['🔮','Плинко'], flight:['🛩️','Полёт'], up:['⚡','Апгрейд'], slot:['🎁','Gift Rush'], poop:['💩','Перебежка'], case:['🧰','Кейс'], vault:['🔐','Сейф'], fish:['🎣','Рыбак'] };
+const GAMES = { mines:['💎','Мины'], bj:['🃏','Блэкджек'], crash:['🚀','Ракета'], dice:['🎲','Дайс'], plinko:['🔮','Плинко'], flight:['🛩️','Полёт'], up:['⚡','Апгрейд'], slot:['🎁','Gift Rush'], poop:['💩','Перебежка'], case:['🧰','Кейс'], vault:['🔐','Сейф'], fish:['🎣','Рыбак'], puki:['💨','Надуй Пуки'] };
 const CARDS = [
   { g:'poop',   c:'c-poop',   e:'💩', n:'Перебежка', d:'Прыгай по люкам через дорогу и не попади под машину', s:'Перейди дорогу', max:'×1000+', wide:1 },
   { g:'up',     c:'c-up',     e:'⚡', n:'Апгрейд',   d:'Сам выбираешь шанс',  max:'до ×94' },
@@ -2063,6 +2107,7 @@ function openGame(name){
   if (name === 'up') upg.upd();
   if (name === 'vault') vault.ui();
   if (name === 'fish') fish.open();
+  if (name === 'puki') puki.open();
   haptic('light'); backBtn();
 }
 function closeGame(silent){
@@ -3028,7 +3073,7 @@ $('dailyBtn').onclick = () => {
 const TASKS = [
   { id:'p10',  e:'🎮', n:'Сыграй 10 раз',          r:300,  v:() => S.played, goal:10 },
   { id:'w5',   e:'🏆', n:'Выиграй 5 раз',          r:300,  v:() => S.won, goal:5 },
-  { id:'all8', e:'🧭', n:'Попробуй все 10 игр',      r:1500, v:() => ['mines','bj','crash','dice','plinko','flight','up','poop','vault','fish'].filter(g => S.tried[g]).length, goal:10 },
+  { id:'all8', e:'🧭', n:'Попробуй все 11 игр',      r:1500, v:() => ['mines','bj','crash','dice','plinko','flight','up','poop','vault','fish','puki'].filter(g => S.tried[g]).length, goal:11 },
   { id:'wag',  e:'💸', n:'Поставь в сумме 10 000',   r:1000, v:() => S.wagered, goal:10000 },
   { id:'x10',  e:'🚀', n:'Поймай множитель ×10',   r:1500, v:() => Math.floor(S.bestMult), goal:10 },
   { id:'p100', e:'🔥', n:'Сыграй 100 раз',         r:2500, v:() => S.played, goal:100 },
@@ -3089,7 +3134,7 @@ $('supBtn').addEventListener('click', e => { if (tg && tg.openTelegramLink){ e.p
 function fairList(){
   const ret = c => c.prizes.reduce((s, p, i) => s + p * c.w[i], 0) / c.w.reduce((a, b) => a + b, 0) / c.price;
   const cs = CASES.filter(c => c.price > 0), by = {}; cs.forEach(c => { const r = Math.round(ret(c) * 100); (by[r] = by[r] || []).push(c.name) });
-  const rows = [['Сейф', '97%'], ['Мины, Ракета, Дайс, Плинко, Апгрейд, Перебежка', '94%'], ['Полёт', '≈ 93%'], ['Рыбак', '≈ 92%'], ['Блэкджек, при правильной тактике', '≈ 92%'], ['Сейф: ставка «Взломщик»', '81%'],
+  const rows = [['Сейф', '97%'], ['Мины, Ракета, Дайс, Плинко, Апгрейд, Перебежка, Надуй Пуки', '94%'], ['Полёт', '≈ 93%'], ['Рыбак', '≈ 92%'], ['Блэкджек, при правильной тактике', '≈ 92%'], ['Сейф: ставка «Взломщик»', '81%'],
     ...Object.keys(by).sort((a, b) => b - a).map(r => [(by[r].length > 1 ? 'Кейсы: ' : 'Кейс ') + by[r].join(', '), '≈ ' + r + '%'])];
   const pc = r => +r[1].replace(/\D/g, '');
   $('fairT').innerHTML = rows.sort((x, y) => pc(y) - pc(x)).map(r => `<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
@@ -4791,6 +4836,208 @@ const fish = (() => {
   return { open(){ resize(); setScene(byClock()); ui(); if (!on){ on = true; requestAnimationFrame(frame) } }, leave(){ claim(true); modal.hidden = true }, recover, PLACES, NIGHT, rollBonus, test: { setScene, set: o => Object.assign(A, o) } };
 })();
 
+/* ======================= НАДУЙ ПУКИ ======================= */
+// Рисунок Пуки: f — насколько раздут (0…1), sq — сплющивание, mood — выражение лица. (cx, by) — точка под ногами.
+function pukiDraw(x, o){
+  const { cx, by, R = 64, f = 0, sq = 0, t = 0, gold = false, mood = 'idle', rot = 0, air = false, bite = 0 } = o;
+  const r = R * (.62 + .76 * f), w = r * (1 + .07 * f) * (1 + sq), h = r * .97 * (1 - sq), leg = R * .17, cy = by - leg - h;
+  const el = (a, b, p, q, g = 0) => { x.beginPath(); x.ellipse(a, b, Math.max(.1, p), Math.max(.1, q), g, 0, 7); };
+  const dk = gold ? '#b87a0c' : '#4f9f1e', md = gold ? '#f0b93a' : '#8fdc2c', ln = gold ? '#7a4d00' : '#2c6b18';
+  x.save(); x.translate(cx, cy); x.rotate(rot); x.lineJoin = x.lineCap = 'round';
+  // ноги
+  for (const s of [-1, 1]){ const ly = h + leg * (air ? .8 + Math.sin(t * 9 + s) * .35 : .45); x.fillStyle = dk; el(s * w * .36, ly, R * .19, R * .13, air ? s * .5 : 0); x.fill(); x.fillStyle = md; el(s * w * .36 - R * .03, ly - R * .04, R * .13, R * .06); x.fill() }
+  // руки
+  for (const s of [-1, 1]){ x.save(); x.translate(s * w * .93, h * .1); x.rotate(s * (air ? -1.9 + Math.sin(t * 12) * .25 : .5 - f * 1.5 + Math.sin(t * 2.2) * .06)); x.fillStyle = dk; el(0, R * .14, R * .1, R * .2); x.fill(); x.fillStyle = md; el(-R * .02, R * .1, R * .055, R * .13); x.fill(); x.restore() }
+  // тело
+  const body = () => { x.beginPath(); x.moveTo(0, -h); x.bezierCurveTo(w * .62, -h, w, -h * .52, w, h * .12); x.bezierCurveTo(w, h * .68, w * .64, h, 0, h); x.bezierCurveTo(-w * .64, h, -w, h * .68, -w, h * .12); x.bezierCurveTo(-w, -h * .52, -w * .62, -h, 0, -h); x.closePath() };
+  let g = x.createRadialGradient(-w * .36, -h * .5, r * .05, -w * .05, -h * .05, r * 1.35);
+  (gold ? [[0, '#fffbe0'], [.35, '#ffe27a'], [.7, '#f5b52c'], [1, '#a86a06']] : [[0, '#f8ffc4'], [.35, '#d4ff55'], [.7, '#93e02e'], [1, '#2f8a2c']]).forEach(s => g.addColorStop(...s));
+  body(); x.fillStyle = g; x.fill();
+  x.save(); body(); x.clip();
+  if (f > .25 && !gold){ g = x.createRadialGradient(0, -h * .1, r * .2, 0, 0, r * 1.1); g.addColorStop(0, 'rgba(255,80,60,0)'); g.addColorStop(1, `rgba(255,70,40,${(.5 * (f - .25)).toFixed(3)})`); x.fillStyle = g; x.fillRect(-w, -h, w * 2, h * 2) }
+  g = x.createLinearGradient(0, h * .2, 0, h); g.addColorStop(0, 'rgba(0,40,10,0)'); g.addColorStop(1, 'rgba(0,40,10,.35)'); x.fillStyle = g; x.fillRect(-w, 0, w * 2, h);
+  x.fillStyle = 'rgba(255,255,255,.55)'; el(-w * .42, -h * .62, w * .2, h * .1, -.6); x.fill(); x.fillStyle = 'rgba(255,255,255,.4)'; el(-w * .66, -h * .34, w * .05, h * .08, .5); x.fill();
+  x.restore();
+  body(); x.lineWidth = R * .035; x.strokeStyle = ln; x.stroke();
+  // звезда с логотипа на животе
+  const st = R * .17 * (1 + f * .5), sy = h * .58; x.beginPath();
+  for (let i = 0; i < 4; i++){ const a = i * Math.PI / 2 - Math.PI / 2, b = a + Math.PI / 4; x[i ? 'lineTo' : 'moveTo'](Math.cos(a) * st, sy + Math.sin(a) * st); x.lineTo(Math.cos(b) * st * .32, sy + Math.sin(b) * st * .32) } x.closePath(); x.fillStyle = gold ? '#6b4300' : '#12310c'; x.fill();
+  // лицо
+  const ey = -h * .2, ex = w * .33, er = R * .155 * (1 + f * .35), hard = mood === 'strain';
+  x.fillStyle = `rgba(255,70,90,${(.22 + .5 * f).toFixed(2)})`; for (const s of [-1, 1]){ el(s * w * .6, h * .07, R * .13 * (1 + f * .7), R * .085 * (1 + f * .7)); x.fill() }
+  const blink = !hard && (t % 3.4) < .12;
+  for (const s of [-1, 1]){
+    if (blink || mood === 'happy' || (mood === 'push')){ // зажмурился
+      x.strokeStyle = '#12310c'; x.lineWidth = R * .055; x.beginPath(); if (mood === 'push'){ x.moveTo(s * ex + s * er * .8, ey - er * .6); x.lineTo(s * ex - s * er * .5, ey); x.lineTo(s * ex + s * er * .8, ey + er * .6) } else if (mood === 'happy') x.arc(s * ex, ey + er * .35, er * .85, Math.PI * 1.1, Math.PI * 1.9); else { x.moveTo(s * ex - er, ey); x.lineTo(s * ex + er, ey) } x.stroke(); continue }
+    x.fillStyle = '#fff'; el(s * ex, ey, er, er * 1.15); x.fill(); x.lineWidth = R * .022; x.strokeStyle = ln; x.stroke();
+    const pr = er * (hard ? .34 : .58), py = mood === 'eat' ? er * .25 : mood === 'fly' ? -er * .25 : er * .08;
+    x.fillStyle = '#101c10'; el(s * ex - s * er * .12 + (hard ? Math.sin(t * 40) * er * .07 : 0), ey + py, pr, pr * 1.1); x.fill(); x.fillStyle = '#fff'; el(s * ex - s * er * .12 - pr * .3, ey + py - pr * .4, pr * .32, pr * .32); x.fill();
+    x.strokeStyle = '#1d4a12'; x.lineWidth = R * .05; x.beginPath(); const bt = hard ? .1 : mood === 'idle' ? .35 : mood === 'fly' ? .45 : .2, dn = hard ? -1 : 1; x.moveTo(s * (ex - er * .9), ey - er * (1.5 + bt * dn)); x.lineTo(s * (ex + er * .8), ey - er * (1.5 + (hard ? .35 : mood === 'idle' ? -.2 : bt * .6))); x.stroke();
+  }
+  const my = h * .2; x.strokeStyle = '#12310c'; x.lineWidth = R * .05;
+  if (mood === 'eat' || mood === 'fly'){ const mo = mood === 'fly' ? 1 : bite; x.fillStyle = '#5a0f1c'; el(0, my, R * .2 * (1 + f * .3), R * (.05 + .17 * mo)); x.fill(); x.stroke(); if (mo > .4){ x.fillStyle = '#ff7a8c'; el(0, my + R * .1 * mo, R * .11, R * .06); x.fill() } }
+  else if (mood === 'chew'){ x.beginPath(); x.moveTo(-R * .14, my); x.quadraticCurveTo(Math.sin(t * 22) * R * .1, my + Math.cos(t * 22) * R * .09, R * .14, my); x.stroke(); x.fillStyle = 'rgba(255,255,255,.25)'; el(Math.sin(t * 22) * w * .4, my, R * .1, R * .1); x.fill() }
+  else if (hard || mood === 'push'){ const mw = R * .25 * (1 + f * .3), mh = R * .115; x.lineWidth = R * .035; x.fillStyle = '#fff'; x.beginPath(); x.rect(-mw, my - mh, mw * 2, mh * 2); x.fill(); x.stroke(); x.strokeStyle = 'rgba(18,49,12,.55)'; x.lineWidth = R * .016; x.beginPath(); for (let i = -2; i <= 2; i++){ x.moveTo(i * mw / 2.5, my - mh); x.lineTo(i * mw / 2.5, my + mh) } x.moveTo(-mw, my); x.lineTo(mw, my); x.stroke() }
+  else if (mood === 'idle'){ x.beginPath(); x.arc(0, my + R * .14, R * .13, Math.PI * 1.15, Math.PI * 1.85); x.stroke() }
+  else { x.beginPath(); x.arc(0, my - R * .07, R * .17, Math.PI * .12, Math.PI * .88); x.stroke() }
+  if (f > .42 && !air){ for (const s of [-1, 1]){ const k = (t * .9 + (s > 0 ? .5 : 0)) % 1; x.globalAlpha = 1 - k; x.fillStyle = '#9be4ff'; el(s * w * (.72 + k * .16), -h * .55 + k * h * .5, R * .035, R * .06); x.fill() } x.globalAlpha = 1 }
+  // шапка Санты
+  x.save(); x.translate(w * .06, -h * .9); x.rotate(.14 + Math.sin(t * 2) * .02); const q = R * .46;
+  g = x.createLinearGradient(-q, -q, q, 0); g.addColorStop(0, '#ff5468'); g.addColorStop(1, '#b30f2c'); x.fillStyle = g; x.beginPath(); x.moveTo(-q * .95, 0); x.bezierCurveTo(-q * .7, -q * 1.1, q * .3, -q * 1.75, q * 1.25, -q * .75); x.bezierCurveTo(q * .85, -q * .85, q * .8, -q * .5, q * .95, 0); x.closePath(); x.fill();
+  x.fillStyle = '#fff'; x.beginPath(); x.ellipse(0, 0, q * 1.1, q * .27, 0, 0, 7); x.fill(); x.fillStyle = 'rgba(120,160,200,.35)'; x.beginPath(); x.ellipse(0, q * .1, q, q * .15, 0, 0, 7); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.arc(q * 1.3, -q * .66, q * .26, 0, 7); x.fill(); x.restore();
+  x.restore();
+  return { cy, r, w, h, mouth: cy + my };
+}
+// еда: 0 — горошек, 1 — фасоль, 2 — чили
+function pukiFood(x, k, px, py, s){
+  x.save(); x.translate(px, py); x.scale(s, s); const ball = (a, b, r, c1, c2) => { const g = x.createRadialGradient(a - r * .35, b - r * .4, r * .1, a, b, r); g.addColorStop(0, c1); g.addColorStop(1, c2); x.fillStyle = g; x.beginPath(); x.arc(a, b, r, 0, 7); x.fill() };
+  if (k === 0){ x.rotate(-.35); x.fillStyle = '#2c8a2a'; x.beginPath(); x.moveTo(-17, 0); x.quadraticCurveTo(0, 15, 17, 0); x.quadraticCurveTo(0, -15, -17, 0); x.fill(); ball(-8.5, 0, 5, '#e6ff9a', '#56b51f'); ball(0, 0, 6, '#e6ff9a', '#56b51f'); ball(8.5, 0, 5, '#e6ff9a', '#56b51f') }
+  else if (k === 1){ const bean = (a, b, r) => { x.save(); x.translate(a, b); x.rotate(r); const g = x.createLinearGradient(0, -8, 0, 9); g.addColorStop(0, '#e08a5a'); g.addColorStop(1, '#7a2a18'); x.fillStyle = g; x.beginPath(); x.moveTo(-10, -2); x.bezierCurveTo(-10, -10, 10, -10, 10, -2); x.bezierCurveTo(11, 8, 4, 7, 2, 3); x.bezierCurveTo(1, 1, -1, 1, -2, 3); x.bezierCurveTo(-4, 7, -11, 8, -10, -2); x.fill(); x.fillStyle = 'rgba(255,255,255,.5)'; x.beginPath(); x.ellipse(-4, -5, 3.5, 1.4, -.3, 0, 7); x.fill(); x.restore() }; bean(-5, 5, -.5); bean(6, -5, .4) }
+  else { const g = x.createLinearGradient(-12, -8, 12, 8); g.addColorStop(0, '#ff7a5a'); g.addColorStop(.5, '#ee2d2d'); g.addColorStop(1, '#8e0d16'); x.fillStyle = g; x.beginPath(); x.moveTo(-13, -8); x.bezierCurveTo(-6, -15, 3, -8, 8, 0); x.bezierCurveTo(11, 5, 15, 8, 18, 8); x.bezierCurveTo(8, 15, -4, 10, -13, -8); x.fill(); x.strokeStyle = '#3fa52b'; x.lineWidth = 4; x.lineCap = 'round'; x.beginPath(); x.moveTo(-12, -9); x.quadraticCurveTo(-15, -14, -19, -14); x.stroke(); x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 1.8; x.beginPath(); x.moveTo(-6, -8); x.quadraticCurveTo(2, -5, 6, 2); x.stroke() }
+  x.restore();
+}
+// мягкое облачко газа: рисуем один раз, потом только штампуем
+const pukiPuff = (() => { const mk = (a, b) => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(28, 26, 2, 32, 32, 31); g.addColorStop(0, a); g.addColorStop(.55, b); g.addColorStop(1, b.replace(/[\d.]+\)$/, '0)')); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return c }; return [mk('rgba(240,255,190,.95)', 'rgba(160,225,70,.7)'), mk('rgba(255,252,220,1)', 'rgba(255,200,60,.8)')] })();
+(() => { // картинки для главной, ленты и профиля
+  const art = (w, h, cx, by, R, f, puffs) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); puffs.forEach(p => x.drawImage(pukiPuff[0], p[0] - p[2], p[1] - p[2], p[2] * 2, p[2] * 2)); pukiDraw(x, { cx, by, R, f, mood: 'fly', air: true, t: 1, rot: .16 }); return c.toDataURL() };
+  CARD_ART.puki = CARD_IMG.puki = art(220, 220, 110, 196, 92, .28, [[40, 190, 34], [80, 205, 30]]);
+  const b = document.createElement('button'); b.className = 'icard kcard'; b.dataset.go = 'puki'; b.setAttribute('aria-label', 'Надуй Пуки');
+  b.innerHTML = `<span class="vt"><em>Фирменная · до ×100</em><b>Надуй Пуки</b><small>Корми, надувай и успей пукнуть, пока не лопнул</small><u>Играть</u></span><img src="${art(440, 400, 285, 342, 124, .42, [[90, 372, 40], [140, 352, 52], [196, 346, 56], [246, 362, 46], [60, 338, 26]])}" alt="" draggable="false">`;
+  $('gnew').prepend(b);
+})();
+
+const puki = (() => {
+  // Выигрыш = BASE / шанс дойти. С «золотым пуком» (1%, ×2) это 93% × 1,01 ≈ 94% при любой тактике.
+  const BASE = .93, GOLD = .01, MAX = 100, FOOD = [{ n: 'Горошек', p: .9 }, { n: 'Фасоль', p: .7 }, { n: 'Чили', p: .4 }];
+  // у потолка ×100 множитель больше не растёт, поэтому поднимаем шанс: отдача остаётся той же
+  const next = (raw, k) => { const p = FOOD[k].p, v = raw / p; return v >= MAX ? { p: Math.min(1, raw / MAX), raw: MAX, m: MAX } : { p, raw: v, m: Math.floor(v * 100 + 1e-9) / 100 } };
+  const scr = $('g-puki'), cv = $('pkCv'), x = cv.getContext('2d'), hist = [], wait = ms => new Promise(r => setTimeout(r, ms));
+  let W = 340, H3 = 380, on = false, run = null, anim = false, bg = null, lastT = 0, backT = 0;
+  // картинка на экране живёт отдельно от расчёта раунда
+  const V = { f: 0, ft: 0, vf: 0, sq: 0, vsq: 0, alt: 0, mood: 'idle', food: null, fly: null, boom: 0, shake: 0, gold: false, fade: 0, parts: [] };
+  const size = m => m > 1 ? Math.pow(Math.min(1, Math.log(m) / Math.log(MAX)), .7) : m > 0 ? .06 : 0;
+
+  /* звук */
+  let ac = null, nb = null; const sndOn = () => S.vsnd !== false;
+  function audio(){ if (!sndOn()) return; try{ ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); if (!nb){ nb = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1 } }catch(e){ ac = null } }
+  function tone(f, dur, vol, type = 'sine', at = 0, to = 0){ if (!ac || !sndOn()) return; const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + .02) }
+  function noise(dur, vol, fr, at = 0){ if (!ac || !nb || !sndOn()) return; const t = ac.currentTime + at, s = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = nb; fl.type = 'bandpass'; fl.frequency.value = fr; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(fl).connect(g).connect(ac.destination); s.start(t, Math.random() * .5, dur) }
+  function fart(dur){ if (!ac || !sndOn()) return; const t = ac.currentTime, o = ac.createOscillator(), l = ac.createOscillator(), lg = ac.createGain(), fl = ac.createBiquadFilter(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(150, t);
+    for (let i = 1; i * .09 < dur; i++) o.frequency.linearRampToValueAtTime(70 + Math.random() * 75 * (1 - i * .09 / dur) + 20, t + i * .09);
+    l.type = 'square'; l.frequency.setValueAtTime(34, t); l.frequency.linearRampToValueAtTime(15, t + dur); lg.gain.value = .12; l.connect(lg).connect(g.gain); fl.type = 'lowpass'; fl.frequency.setValueAtTime(900, t); fl.frequency.linearRampToValueAtTime(380, t + dur); fl.Q.value = 5; g.gain.setValueAtTime(.2, t); g.gain.setValueAtTime(.2, t + dur * .7); g.gain.linearRampToValueAtTime(0, t + dur);
+    o.connect(fl).connect(g).connect(ac.destination); o.start(t); l.start(t); o.stop(t + dur); l.stop(t + dur * .97); noise(dur, .05, 500) }
+
+  /* фон */
+  const rnd = n => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v) };
+  function build(){
+    const mk = (h, fn) => { const c = document.createElement('canvas'), d = Math.min(2, devicePixelRatio || 1); c.width = W * d; c.height = h * d; const g = c.getContext('2d'); g.scale(d, d); fn(g); return c };
+    const city = (h, col, win, sd, bw) => mk(h, g => { for (let a = -10, i = 0; a < W; i++){ const w = bw * (.7 + rnd(i + sd) * .7), t = h * (.15 + rnd(i * 3 + sd) * .55); g.fillStyle = col; g.fillRect(a, t, w + 1, h); g.fillStyle = '#dfeaff'; g.globalAlpha = .75; g.beginPath(); g.ellipse(a + w / 2, t, w / 2, 3, 0, 0, 7); g.fill(); g.globalAlpha = 1;
+      for (let yy = t + 10; yy < h - 6; yy += 12) for (let xx = a + 6; xx < a + w - 7; xx += 10) if (rnd(xx * 3.3 + yy * 7.7 + sd) > .55){ g.fillStyle = win[rnd(xx + yy) * win.length | 0]; g.fillRect(xx, yy, 4, 6) } a += w } });
+    bg = { far: city(150, '#2a2460', ['#8a7bd0', '#b79be0'], 5, 44), near: city(130, '#141238', ['#ffd77a', '#ffb85a', '#9fd4ff'], 31, 58),
+      stars: Array.from({ length: 70 }, (_, i) => [rnd(i + 1) * W, rnd(i + 200) * H3, .6 + rnd(i + 400) * 1.3, rnd(i + 600) * 6]),
+      clouds: Array.from({ length: 9 }, (_, i) => [rnd(i + 71) * W, .9 + i * .28, 40 + rnd(i + 90) * 46]) };
+  }
+  const mix = (a, b, k) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join()})`;
+  const SKY = [[0, [14, 18, 66], [126, 66, 150]], [1.6, [10, 24, 84], [50, 104, 176]], [3.4, [4, 8, 34], [20, 44, 110]], [5, [1, 2, 10], [10, 10, 34]], [9, [1, 2, 8], [8, 6, 26]]];
+  function sky(alt, t){
+    let i = 0; while (i < SKY.length - 2 && alt > SKY[i + 1][0]) i++; const A = SKY[i], B = SKY[i + 1], k = Math.min(1, Math.max(0, (alt - A[0]) / (B[0] - A[0])));
+    const g = x.createLinearGradient(0, 0, 0, H3); g.addColorStop(0, mix(A[1], B[1], k)); g.addColorStop(1, mix(A[2], B[2], k)); x.fillStyle = g; x.fillRect(0, 0, W, H3);
+    x.fillStyle = '#fff'; bg.stars.forEach(s => { x.globalAlpha = Math.min(1, .35 + alt * .15) * (.55 + .45 * Math.sin(t * 1.6 + s[3])); x.beginPath(); x.arc(s[0], (s[1] + alt * 26) % H3, s[2], 0, 7); x.fill() }); x.globalAlpha = 1;
+    const my = 74 + alt * 34, mg = x.createRadialGradient(W * .83, my, 4, W * .83, my, 70); mg.addColorStop(0, 'rgba(255,246,214,.5)'); mg.addColorStop(1, 'rgba(255,246,214,0)'); x.fillStyle = mg; x.fillRect(W * .83 - 70, my - 70, 140, 140); x.fillStyle = '#fff6da'; x.beginPath(); x.arc(W * .83, my, 21, 0, 7); x.fill(); x.fillStyle = 'rgba(214,196,150,.5)'; [[-6, -5, 4], [6, 4, 5], [-3, 9, 3]].forEach(c => { x.beginPath(); x.arc(W * .83 + c[0], my + c[1], c[2], 0, 7); x.fill() });
+    // космос: планета с кольцом и спутник
+    const py = H3 * .3 + (alt - 5.1) * 120; if (py > -70 && py < H3 + 70){ const pg = x.createRadialGradient(W * .2 - 10, py - 12, 4, W * .2, py, 36); pg.addColorStop(0, '#ffd9a8'); pg.addColorStop(1, '#a44a7a'); x.fillStyle = pg; x.beginPath(); x.arc(W * .2, py, 32, 0, 7); x.fill(); x.strokeStyle = 'rgba(255,225,190,.8)'; x.lineWidth = 5; x.beginPath(); x.ellipse(W * .2, py, 54, 13, -.35, -.35, Math.PI + .35); x.stroke() }
+    const sy = H3 * .25 + (alt - 3.7) * 170; if (sy > -40 && sy < H3 + 40){ x.save(); x.translate(W * .24, sy); x.rotate(.5 + t * .2); x.fillStyle = '#c9d3e6'; x.fillRect(-8, -7, 16, 14); x.fillStyle = '#3f7fe0'; x.fillRect(-32, -6, 20, 12); x.fillRect(12, -6, 20, 12); x.fillStyle = '#ff5a6a'; x.beginPath(); x.arc(0, -11, 2.5, 0, 7); x.fill(); x.restore() }
+    if (alt < 2) { x.drawImage(bg.far, 0, H3 - 196 + alt * 150, W, 150); x.drawImage(bg.near, 0, H3 - 158 + alt * 230, W, 130) }
+    x.fillStyle = '#fff'; bg.clouds.forEach(c => { const y = H3 * .4 + (alt - c[1] - .5) * 260; if (y < -60 || y > H3 + 60) return; const cx = (c[0] + t * 5) % (W + 160) - 80, s = c[2]; x.globalAlpha = .8 * Math.min(1, alt * 2); [[0, 0, 1, .42], [-.6, .12, .6, .3], [.62, .1, .66, .32], [-.15, -.24, .55, .4], [.3, -.16, .5, .36]].forEach(p => { x.beginPath(); x.ellipse(cx + p[0] * s, y + p[1] * s, p[2] * s, p[3] * s, 0, 0, 7); x.fill() }) }); x.globalAlpha = 1;
+    // крыша, на которой стоит Пуки
+    const gy = H3 - 44 + alt * 420; if (gy < H3 + 40){ x.fillStyle = '#2b1f3f'; x.fillRect(0, gy, W, H3); x.fillStyle = '#3c2c58'; for (let r = 0; r < 4; r++) for (let c = -1; c < W / 26 + 1; c++){ x.beginPath(); x.ellipse(c * 26 + (r % 2) * 13, gy + 14 + r * 12, 12, 8, 0, 0, Math.PI); x.fill() }
+      const sg = x.createLinearGradient(0, gy - 12, 0, gy + 14); sg.addColorStop(0, '#fff'); sg.addColorStop(1, '#b9cdf0'); x.fillStyle = sg; x.beginPath(); x.moveTo(0, gy + 10); for (let a = 0; a <= W; a += 22) x.quadraticCurveTo(a + 11, gy + 18 + rnd(a) * 8, a + 22, gy + 9); x.lineTo(W, gy - 6); x.quadraticCurveTo(W / 2, gy - 13, 0, gy - 6); x.fill();
+      x.fillStyle = '#6a3340'; x.fillRect(26, gy - 52, 34, 50); x.fillStyle = '#4c2230'; for (let r = 0; r < 5; r++) x.fillRect(26, gy - 44 + r * 10, 34, 1.6); x.fillStyle = '#fff'; x.beginPath(); x.ellipse(43, gy - 52, 21, 6, 0, 0, 7); x.fill() }
+  }
+  const add = (px, py, vx, vy, r, life, k, c) => V.parts.push({ x: px, y: py, vx, vy, r, life, max: life, k, c });
+  const floor = () => H3 - 48;
+
+  function frame(now){
+    if (game !== 'puki'){ on = false; return } requestAnimationFrame(frame);
+    const t = now / 1000, dt = Math.min(.04, lastT ? (now - lastT) / 1000 : .016); lastT = now; if (!bg) return;
+    // пружины: размер и «желе»
+    V.vf += ((V.ft - V.f) * 130 - V.vf * 11) * dt; V.f = Math.max(0, V.f + V.vf * dt); V.vsq += (-V.sq * 190 - V.vsq * 9) * dt; V.sq = Math.max(-.3, Math.min(.3, V.sq + V.vsq * dt));
+    let px = W / 2, by = floor(), rot = 0, air = false, mood = V.mood, bite = 0, F = Math.min(1.12, V.f);
+    if (V.fly){
+      const q = Math.min(1, (performance.now() - V.fly.t0) / V.fly.dur), e = 1 - Math.pow(1 - q, 2.4); V.alt = V.fly.A * e; air = true; mood = q < .06 ? 'push' : q < 1 ? 'fly' : 'happy';
+      F = V.f; px = W / 2 + Math.sin(q * 17) * 26 * (1 - q); by = floor() - Math.min(1, q * 5) * (H3 * .2) + Math.sin(t * 3) * 4; rot = Math.sin(q * 17 + 1) * .3 * (1 - q);
+      if (V.fly.gold && q > .4 && !V.gold){ V.gold = true; haptic('ok'); [880, 1175, 1568].forEach((f, i) => tone(f, .3, .12, 'triangle', i * .09)); for (let i = 0; i < 26; i++){ const a = Math.random() * 7; add(px, by - 50, Math.cos(a) * 210, Math.sin(a) * 210, 3 + Math.random() * 3, .9, 'spark', '#ffe27a') } }
+      if (q < .97){ const n = q < .6 ? 2 : 1; for (let i = 0; i < n; i++) add(px - Math.sin(rot) * 10 + (Math.random() - .5) * 18, by - 4, (Math.random() - .5) * 60, 190 + 260 * (1 - q) + Math.random() * 60, 13 + Math.random() * 15, .8, 'puff', V.gold ? 1 : 0) }
+    }
+    const shake = V.shake > 0 ? V.shake * 3.2 : 0; x.save(); if (V.boom > 0){ V.boom -= dt; x.translate((Math.random() - .5) * 14 * V.boom, (Math.random() - .5) * 14 * V.boom) }
+    sky(V.alt, t);
+    if (V.fly){ const sp = Math.max(0, 1 - (performance.now() - V.fly.t0) / V.fly.dur); x.strokeStyle = `rgba(255,255,255,${(.35 * sp).toFixed(2)})`; x.lineWidth = 2; for (let i = 0; i < 9; i++){ const lx = rnd(i + 9) * W, ly = (rnd(i + 40) * H3 + t * 900) % (H3 + 80) - 40; x.beginPath(); x.moveTo(lx, ly); x.lineTo(lx, ly + 46 * sp); x.stroke() } }
+    const drawP = puff => V.parts.forEach(p => { if ((p.k === 'puff') !== puff) return; const a = Math.max(0, p.life / p.max); x.globalAlpha = puff ? a * .85 : Math.min(1, a * 1.6); if (puff){ const r = p.r * (1.7 - a * .8); x.drawImage(pukiPuff[p.c], p.x - r, p.y - r, r * 2, r * 2) } else { x.fillStyle = p.c; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill() } });
+    drawP(true); x.globalAlpha = 1;
+    if (V.mood !== 'gone'){
+      if (!air){ x.fillStyle = 'rgba(40,50,100,.28)'; x.beginPath(); x.ellipse(px, floor() + 2, 44 + F * 50, 7, 0, 0, 7); x.fill() }
+      if (V.food){ const q = (performance.now() - V.food.t0) / 420; bite = Math.min(1, q * 2); mood = 'eat' }
+      if (mood === 'rest') mood = F > .55 ? 'strain' : 'smile';
+      const d = pukiDraw(x, { cx: px + (shake ? Math.sin(t * 55) * shake : 0), by, R: 66, f: F, sq: V.sq + (shake ? Math.sin(t * 34) * .02 * shake : Math.sin(t * 2.2) * .012), t, gold: V.gold, mood, rot, air, bite });
+      if (V.food){ const q = Math.min(1, (performance.now() - V.food.t0) / 420), sx = W * (.2 + V.food.k * .3), fx = sx + (W / 2 - sx) * q, fy = H3 + 20 + (d.mouth - H3 - 20) * q - Math.sin(q * Math.PI) * 60; if (q < 1) pukiFood(x, V.food.k, fx, fy, 1.5 - q * .6) }
+    }
+    drawP(false); x.globalAlpha = 1;
+    V.parts = V.parts.filter(p => { p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.k === 'goo') p.vy += 640 * dt; if (p.k === 'hat') p.vy += 260 * dt; return p.life > 0 });
+    x.restore();
+    if (V.fade > 0){ x.fillStyle = `rgba(6,8,24,${V.fade.toFixed(2)})`; x.fillRect(0, 0, W, H3); V.fade = Math.max(0, V.fade - dt * 2.6) }
+  }
+  function resize(){ const b = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); if (!b.width) return; W = b.width; H3 = b.height; cv.width = W * d; cv.height = H3 * d; x.setTransform(d, 0, 0, d, 0, 0); build() }
+
+  /* интерфейс */
+  const fx = v => v.toFixed(2).replace('.', ',');
+  const icons = [0, 1, 2].map(k => { const c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d'); pukiFood(g, k, 48, 48, 2.2); return c.toDataURL() });
+  $('pkFood').innerHTML = FOOD.map((f, k) => `<button data-k="${k}"><img src="${icons[k]}" alt=""><b>${f.n}</b><em></em><small></small></button>`).join('');
+  function ui(){
+    const raw = run ? run.raw : BASE;
+    [...$('pkFood').children].forEach((b, k) => { const n = next(raw, k); b.querySelector('em').textContent = '×' + fx(n.m); b.querySelector('small').textContent = 'шанс ' + (Math.floor(n.p * 1000 + 1e-6) / 10).toString().replace('.', ',') + '%'; b.disabled = anim });
+    $('pkAsk').textContent = run ? 'Чем ещё накормить?' : 'Чем накормить?'; $('pkTip').textContent = run ? 'или забирай выигрыш' : 'первая еда запускает раунд';
+    const go = $('pkGo'); go.disabled = anim || !run || !run.m; go.innerHTML = run && run.m ? `ПУКНУТЬ!<small>забрать ${M(run.bet * run.m)}</small>` : 'ПУКНУТЬ!<small>сначала накорми Пуки</small>';
+    bets.puki.lock(!!run || anim); $('pkSnd').textContent = sndOn() ? '🔊' : '🔇';
+  }
+  const mult = (a, b, c = '') => { $('pkM').className = 'pkm ' + c; $('pkM').innerHTML = a ? `<b>${a}</b><span>${b}</span>` : '' };
+  const note = h => { $('pkHist').innerHTML = (hist.unshift(h), hist.length = Math.min(hist.length, 8), hist).map(i => `<i class="${i[1]}">${i[0]}</i>`).join('') };
+  function home(){ clearTimeout(backT); if (V.fly || V.mood === 'gone') V.fade = 1; Object.assign(V, { f: 0, ft: 0, vf: 0, sq: 0, vsq: 0, alt: 0, mood: 'idle', food: null, fly: null, gold: false, shake: 0, parts: [] }); mult('×0', 'Пуки голодный') }
+
+  async function feed(k){
+    if (anim) return; audio();
+    if (!run){ const bet = bets.puki.get(); if (!take(bet, 'puki')) return; home(); run = { bet, raw: BASE, m: 0 }; busy.puki = true; scr.scrollTo({ top: 0, behavior: 'smooth' }) }
+    const r = run, n = next(r.raw, k), ok = Math.random() < n.p;
+    S.pk = { b: r.bet, w: ok ? r6(r.bet * n.m) : 0 }; save(); // итог записан сразу: если приложение закроют, накопленное придёт при следующем запуске
+    anim = true; ui(); haptic('light'); V.food = { k, t0: performance.now() }; tone(420, .16, .06, 'sine', 0, 760);
+    await wait(430); V.food = null; V.mood = 'chew'; V.vsq = 1.6; [0, .11, .22, .33].forEach(a => noise(.06, .3, 1500 + Math.random() * 900, a));
+    await wait(430); V.mood = 'strain'; V.shake = [.5, .8, 1.2][k]; tone(70, .5, .28, 'sine', 0, 46); tone(96, .3, .12, 'triangle', .22, 60); haptic('medium'); mult(r.m ? '×' + fx(r.m) : '×0', 'живот урчит…');
+    await wait([380, 620, 950][k]); V.shake = 0;
+    if (!ok){ boom(); run = null; delete S.pk; pay(r.bet, 0, 'puki'); busy.puki = false; mult('×0', 'лопнул на ' + (r.m ? '×' + fx(r.m) : 'первой еде'), 'l'); note(['лопнул', '']); ui();
+      await wait(1100); anim = false; ui(); backT = setTimeout(() => { if (!run && !anim) home() }, 900); return }
+    r.raw = n.raw; r.m = n.m; V.mood = 'rest'; V.ft = size(r.m); V.vsq = -2.4; haptic('ok'); tone(300 + V.ft * 380, .22, .13, 'triangle', 0, 520 + V.ft * 700); mult('×' + fx(r.m), M(r.bet * r.m), 'up');
+    await wait(260); anim = false; if (r.m >= MAX) return cash(); ui();
+  }
+  function boom(){
+    const cy = floor() - 60; V.mood = 'gone'; V.boom = .6; haptic('heavy'); haptic('err'); noise(.35, .7, 700); tone(190, .4, .4, 'square', 0, 40); tone(1200, .07, .2, 'square');
+    for (let i = 0; i < 46; i++){ const a = Math.random() * 7, v = 120 + Math.random() * 330; add(W / 2, cy, Math.cos(a) * v, Math.sin(a) * v - 120, 3 + Math.random() * 8, .9 + Math.random() * .6, 'goo', ['#c8ff3e', '#8fdc2c', '#5fb52a', '#ecff9a'][Math.random() * 4 | 0]) }
+    for (let i = 0; i < 12; i++){ const a = Math.random() * 7; add(W / 2, cy, Math.cos(a) * 90, Math.sin(a) * 70, 34 + Math.random() * 22, 1.3, 'puff', 0) }
+    add(W / 2, cy - 60, 40, -330, 9, 2, 'hat', '#ff3b55'); add(W / 2 - 12, cy - 60, -30, -290, 6, 2, 'hat', '#fff');
+  }
+  async function cash(){
+    if (anim || !run || !run.m) return; const r = run, gold = Math.random() < GOLD, win = r6(r.bet * r.m * (gold ? 2 : 1)), L = Math.log(r.m) / Math.log(MAX), dur = 1700 + 1900 * L;
+    S.pk = { b: r.bet, w: win }; save(); audio(); anim = true; ui(); haptic('heavy'); fart(.6 + dur / 1000 * .5); V.fly = { t0: performance.now(), dur, A: .75 + 5 * L, gold }; V.ft = 0; mult('×' + fx(r.m), 'ПФФФФ!', 'up');
+    await wait(dur); run = null; delete S.pk; pay(r.bet, win, 'puki'); busy.puki = false; const m = r.m * (gold ? 2 : 1); note(['×' + fx(m), gold ? 'r' : m > 1 ? 'w' : '']);
+    mult('×' + fx(m), (gold ? 'Золотой пук! ' : '') + '+' + M(win), gold ? 'g' : 'up'); [523, 659, 784].concat(m >= 5 ? [1047, 1319] : []).forEach((f, i) => tone(f, .3, .12, 'triangle', i * .1)); if (m >= 5 || gold) confetti();
+    await wait(350); anim = false; ui(); backT = setTimeout(() => { if (!run && !anim) home() }, 2400);
+  }
+  $('pkFood').onclick = e => { const b = e.target.closest('[data-k]'); if (b && !b.disabled) feed(+b.dataset.k) };
+  $('pkGo').onclick = cash; $('pkSnd').onclick = () => { S.vsnd = !sndOn(); save(); audio(); tone(880, .1, .1); ui() };
+  addEventListener('resize', () => { if (game === 'puki') resize() }); document.addEventListener('curchange', ui);
+  function recover(){ if (!S.pk) return; const r = S.pk; delete S.pk; pay(r.b, r.w, 'puki'); if (r.w > 0) toast('Надуй Пуки: ' + M(r.w) + ' из прошлого раунда', 'w') }
+  home(); ui();
+  return { open(){ resize(); ui(); lastT = 0; if (!on){ on = true; requestAnimationFrame(frame) } }, recover, next, BASE, GOLD, V };
+})();
+
 /* ---------- новости на главной ---------- */
 (() => {
   const top = CASES.reduce((a, c) => c.price > a.price ? c : a); // самый дорогой кейс
@@ -4808,7 +5055,7 @@ setTimeout(() => starsClaim(1), 1500);
 if (tg && ['tdesktop','macos'].includes(tg.platform) && tg.requestFullscreen && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0')){
   try{ tg.requestFullscreen() }catch(e){}
 }
-load(() => { migrate(); setCur(S.cur); renderTicker(); livePull(); caseBadgeUpd(); loadRates(); snow.toggle(); vault.recover(); fish.recover() });
+load(() => { migrate(); setCur(S.cur); renderTicker(); livePull(); caseBadgeUpd(); loadRates(); snow.toggle(); vault.recover(); fish.recover(); puki.recover() });
 setInterval(() => { caseBadgeUpd(); if (sheet === 'wallet') renderPacks(); if (current === 'cases') renderCases(); if (current === 'bonus' && !game) renderBonus(); if (sheet === 'case' && caseCur) caseBtn() }, 30000);
 </script>
 </body>

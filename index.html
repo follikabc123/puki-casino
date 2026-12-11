@@ -1569,6 +1569,7 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
   <div id="dep1" style="margin-top:16px">
     <div class="lbl"><span>Сумма пополнения</span><span id="depMin"></span></div>
     <div class="depin"><input id="depAmt" type="number" inputmode="decimal" step="any" min="0" placeholder="0" autocomplete="off"><span id="depSym"></span></div>
+    <div class="gifthint" id="depMinAll"></div>
     <div class="seg" id="depQuick" style="margin-top:8px"></div>
     <a class="giftbtn" id="giftBtn" href="https://t.me/qqmadethat" target="_blank" rel="noopener">🎁 Пополнить подарком</a>
     <div class="gifthint">Откроется чат <b>@qqmadethat</b> — отправь подарок и укажи свой ID</div>
@@ -1616,6 +1617,7 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
     <div class="row" style="margin-bottom:12px"><button class="ghostbtn" id="wdBack">← Способ</button><div class="grow" style="text-align:right"><b id="wdTitle"></b></div></div>
     <div class="lbl"><span>Сумма вывода</span><span id="wdMin"></span></div>
     <div class="depin"><input id="wdAmt" type="number" inputmode="decimal" step="any" min="0" placeholder="0" autocomplete="off"><span id="wdSym"></span><button class="wdall" id="wdAll">Всё</button></div>
+    <div class="gifthint" id="wdMinAll"></div>
     <div class="wdconv" id="wdConv"></div>
     <div id="wdAddrBox" hidden style="margin-top:12px">
       <div class="lbl">Твой адрес USDT TRC-20</div>
@@ -1772,9 +1774,9 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
   <div class="grab"></div>
   <h3>Частые вопросы</h3>
   <div class="faq">
-    <details><summary>Как пополнить баланс?</summary><p>Нажми «Пополнить», введи сумму и выбери способ: Telegram Stars, CryptoBot (USDT, TON, BTC, ETH и другие монеты) или USDT в сети TRC-20. Ещё можно пополнить подарком Telegram. Минимум — 50 ₴ в пересчёте на твою валюту.</p></details>
+    <details><summary>Как пополнить баланс?</summary><p>Нажми «Пополнить», введи сумму и выбери способ: Telegram Stars, CryptoBot (USDT, TON, BTC, ETH и другие монеты) или USDT в сети TRC-20. Ещё можно пополнить подарком Telegram. Минимум — 1 USDT или 50 ₴, в рублях и звёздах сумма считается по курсу.</p></details>
     <details><summary>Когда придут деньги?</summary><p>Stars и CryptoBot зачисляются сразу после оплаты, когда ты откроешь приложение. Если оплатил переводом USDT или подарком, напиши в поддержку и укажи свой ID — он есть вверху профиля.</p></details>
-    <details><summary>Как вывести выигрыш?</summary><p>Профиль → «Вывести». Можно получить деньги в CryptoBot, подарком Telegram или на адрес USDT TRC-20. Минимум — 5 USDT. Одновременно может быть не больше трёх заявок.</p></details>
+    <details><summary>Как вывести выигрыш?</summary><p>Профиль → «Вывести». Можно получить деньги в CryptoBot, подарком Telegram или на адрес USDT TRC-20. Минимум — 15 USDT или столько же в твоей валюте по курсу. Одновременно может быть не больше трёх заявок.</p></details>
     <details><summary>Сколько ждать вывод?</summary><p>Заявки обрабатываются вручную, обычно до 24 часов. Предельный срок по правилам — 3 рабочих дня, а при проверке он может быть больше. Статус заявки виден в окне вывода.</p></details>
     <details><summary>Как сменить валюту?</summary><p>Нажми на баланс вверху экрана и выбери USDT, Stars, рубли или гривны. Меняется только отображение, сам баланс остаётся прежним.</p></details>
     <details><summary>Как открыть бесплатный кейс?</summary><p>Подпишись на канал @PukiUPnews и открой бесплатный кейс во вкладке «Кейсы». Он доступен раз в 24 часа.</p></details>
@@ -2363,19 +2365,23 @@ const left = ms => { const h = Math.floor(ms / H), m = Math.ceil(ms % H / 6e4); 
 const PACKS = []; // бесплатные пополнения по таймеру убраны
 
 /* ---------- пополнение: сумма → подтвердить → выбор валюты (оплата пока не подключена) ---------- */
-const DEP_MIN_UAH = 50, DEP_QUICK_UAH = [50, 100, 250, 500];
+// минимум: 1 $ или 50 ₴; в рублях и звёздах это 1 $ по текущему курсу (счёт меньше 1 $ сервер не создаст)
+const depMin = c => c === 'uah' ? Math.max(50, curAmt(1, 'uah', true)) : curAmt(1, c, true);
+const DEP_QUICK = { usdt: [5, 10, 25], uah: [100, 250, 500], rub: [250, 500, 1000], stars: [250, 500, 1000] };
+const amtStr = (v, c) => v.toLocaleString('ru-RU', { minimumFractionDigits: DEC[c], maximumFractionDigits: DEC[c] }) + ' ' + CUR[c].n;
+const minAll = f => 'Минимум: ' + ['usdt', 'uah', 'rub', 'stars'].map(c => amtStr(f(c), c)).join(' · ');
 let depUsdt = 0, depPick = '';
 const curAmt = (usdt, c, up) => { const p = 10 ** DEC[c], v = usdt * RATES[c]; return (up ? Math.ceil(v * p - 1e-7) : Math.round(v * p)) / p };
 const curStr = (usdt, c) => curAmt(usdt, c, true).toLocaleString('ru-RU', { minimumFractionDigits: DEC[c], maximumFractionDigits: DEC[c] }) + ' ' + CUR[c].n;
 function depLabels(){
-  const c = S.cur, min = UAH(DEP_MIN_UAH);
+  const c = S.cur, min = depMin(c);
   $('depSym').textContent = CUR[c].n;
-  $('depMin').textContent = 'минимум ' + curStr(min, c);
-  $('depAmt').placeholder = curAmt(min, c, true);
-  $('depQuick').innerHTML = DEP_QUICK_UAH.map(v => `<button data-dq="${v}">${curAmt(UAH(v), c, true).toLocaleString('ru-RU')}</button>`).join('');
+  $('depMin').textContent = 'минимум ' + amtStr(min, c); $('depMinAll').textContent = minAll(depMin);
+  $('depAmt').placeholder = min;
+  $('depQuick').innerHTML = [min, ...DEP_QUICK[c].filter(v => v > min)].map(v => `<button data-dq="${v}">${v.toLocaleString('ru-RU')}</button>`).join('');
 }
 function depReset(){ depPick = ''; $('dep1').hidden = false; $('dep2').hidden = true; $('dep3').hidden = true; $('depErr').textContent = ''; $('depAmt').value = ''; depLabels() }
-$('depQuick').addEventListener('click', e => { const b = e.target.closest('[data-dq]'); if (!b) return; $('depAmt').value = curAmt(UAH(+b.dataset.dq), S.cur, true); $('depErr').textContent = ''; haptic('tick') });
+$('depQuick').addEventListener('click', e => { const b = e.target.closest('[data-dq]'); if (!b) return; $('depAmt').value = +b.dataset.dq; $('depErr').textContent = ''; haptic('tick') });
 // пополнение подарком: открываем чат @qqmadethat и копируем сумму с ID, чтобы вставить в сообщение
 $('giftBtn').addEventListener('click', () => {
   const v = parseFloat(String($('depAmt').value).replace(',', '.'));
@@ -2387,9 +2393,9 @@ $('depAmt').addEventListener('input', () => $('depErr').textContent = '');
 $('depAmt').addEventListener('keydown', e => { if (e.key === 'Enter') $('depOk').click() });
 $('depOk').onclick = () => {
   const v = parseFloat(String($('depAmt').value).replace(',', '.'));
-  const usdt = v / RATES[S.cur], min = UAH(DEP_MIN_UAH);
+  const usdt = v / RATES[S.cur], min = depMin(S.cur);
   if (!(v > 0)){ $('depErr').textContent = 'Введи сумму пополнения'; haptic('err'); $('depAmt').focus(); return }
-  if (usdt < min * (1 - 1e-6)){ $('depErr').textContent = 'Минимальное пополнение: ' + curStr(min, S.cur); haptic('err'); return }
+  if (v < min - 1e-9){ $('depErr').textContent = 'Минимальное пополнение: ' + amtStr(min, S.cur); haptic('err'); return }
   depUsdt = usdt; depPick = ''; $('depAmt').blur();
   $('dep1').hidden = true; $('dep2').hidden = false; depList(); rateInfo(); haptic('light');
 };
@@ -2425,7 +2431,8 @@ async function starsPay(stars){
   finally{ starsBusy = false }
 }
 /* ---------- вывод: заявка уходит на сервер, админ выплачивает вручную ---------- */
-const WD_MIN = 5; // USDT
+const WD_MIN = 15; // USDT, такой же минимум W_MIN стоит на сервере
+const wdMin = c => curAmt(WD_MIN, c, true);
 const WD_M = {
   cryptobot: { t: 'Вывод в CryptoBot', note: ['Сумма придёт в <b>USDT на твой аккаунт в @CryptoBot</b>.', 'Если ещё не пользовался — открой @CryptoBot и нажми Start.'] },
   gift: { t: 'Вывод подарком', note: ['Мы отправим <b>подарок Telegram</b> на сумму вывода на твой аккаунт.', 'Подарок подбирается по ближайшей стоимости, не дороже суммы вывода.'] },
@@ -2443,7 +2450,7 @@ function wdReset(){
 function wdOpen(m){
   wdM = m; const d = WD_M[m];
   $('wd1').hidden = true; $('wd2').hidden = false; $('wdTitle').textContent = d.t;
-  $('wdSym').textContent = CUR[S.cur].n; $('wdMin').textContent = 'минимум ' + fmtIn(WD_MIN, S.cur);
+  $('wdSym').textContent = CUR[S.cur].n; $('wdMin').textContent = 'минимум ' + amtStr(wdMin(S.cur), S.cur); $('wdMinAll').textContent = minAll(wdMin);
   $('wdAmt').value = ''; $('wdAmt').placeholder = curAmt(WD_MIN, S.cur, true); $('wdConv').innerHTML = convHtml(0);
   $('wdAddrBox').hidden = m !== 'trc20'; $('wdAddr').value = '';
   $('wdNote').innerHTML = d.note.map(x => `<li>${x}</li>`).join('') + '<li>Заявки обрабатываются вручную, обычно до 24 часов.</li>';
@@ -2452,12 +2459,14 @@ function wdOpen(m){
 $('wd1').addEventListener('click', e => { const b = e.target.closest('[data-wm]'); if (b) wdOpen(b.dataset.wm) });
 $('wdBack').onclick = () => { $('wd1').hidden = false; $('wd2').hidden = true };
 $('wdAmt').addEventListener('input', () => { const u = wdUsdt(); $('wdConv').innerHTML = convHtml(u); $('wdErr').textContent = ''; $('wdGo').textContent = u > 0 ? 'Вывести ' + fmtIn(u, S.cur) : 'Вывести' });
-$('wdAll').onclick = () => { const p = 10 ** DEC[S.cur]; $('wdAmt').value = Math.floor(S.bal * RATES[S.cur] * p) / p; $('wdAmt').dispatchEvent(new Event('input')); haptic('tick') };
+$('wdAll').onclick = () => { const p = 10 ** DEC[S.cur]; $('wdAmt').value = Math.max(Math.floor(S.bal * RATES[S.cur] * p + 1e-7) / p, S.bal >= WD_MIN ? wdMin(S.cur) : 0); $('wdAmt').dispatchEvent(new Event('input')); haptic('tick') };
 $('wdPaste').onclick = async () => { try{ $('wdAddr').value = (await navigator.clipboard.readText()).trim(); $('wdErr').textContent = '' }catch(e){ toast('Вставь адрес вручную', 'l') } };
 $('wdGo').onclick = async () => {
-  const u = Math.floor(wdUsdt() * 100) / 100, addr = $('wdAddr').value.trim(), err = t => { $('wdErr').textContent = t; haptic('err') };
+  let u = Math.floor(wdUsdt() * 100 + 1e-6) / 100; const max = Math.floor(S.bal * 100 + 1e-6) / 100;
+  if (u > max && u - max < 1 / RATES[S.cur] / 10 ** DEC[S.cur]) u = max; // лишнее набежало только из-за округления валюты
+  const addr = $('wdAddr').value.trim(), err = t => { $('wdErr').textContent = t; haptic('err') };
   if (!(u > 0)) return err('Введи сумму вывода');
-  if (u < WD_MIN) return err('Минимальный вывод: ' + fmtIn(WD_MIN, S.cur));
+  if (u < WD_MIN) return err('Минимальный вывод: ' + amtStr(wdMin(S.cur), S.cur));
   if (u > S.bal + 1e-9) return err('Недостаточно средств на балансе');
   if (wdM === 'trc20' && !/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(addr)) return err('Это не похоже на адрес TRC-20: он начинается с T и состоит из 34 символов');
   if (!tgInit()) return err('Вывод работает только внутри Telegram');

@@ -1167,6 +1167,11 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 .plwarn{margin-top:8px;padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.4;background:rgba(255,170,60,.14);border:1px solid rgba(255,180,80,.4)}
 #plOneB h4{margin:18px 0 4px;font-size:15px}.plnote{margin:0 0 4px;font-size:12px;line-height:1.4;color:var(--muted)}
 .pll{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:13px;line-height:1.35;border-bottom:1px solid rgba(255,255,255,.07)}.pll span{min-width:0;color:rgba(255,255,255,.78)}.pll>b{flex:none;max-width:50%;text-align:right;overflow-wrap:anywhere}
+.invit.lock img{filter:saturate(.55) brightness(.8)}
+.invit .lk{position:absolute;top:4px;left:4px;font-size:10px;font-weight:900;padding:2px 6px;border-radius:8px;background:rgba(5,8,25,.82);color:#fff}
+.wgb{margin:12px auto 2px;max-width:320px;padding:11px 14px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.13);font-size:13px;line-height:1.4;font-weight:600}
+.wgb b{color:var(--lime)}.wgb u{display:block;height:8px;margin-top:8px;border-radius:8px;background:rgba(255,255,255,.13);overflow:hidden}
+.wgb u i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#c8ff3e,#3ee8ff)}
 /* ---------- подарки за пополнение ---------- */
 .dgs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .dg{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 10px 12px;border-radius:22px;background:radial-gradient(circle at 50% 22%,color-mix(in srgb,var(--dc) 34%,transparent),transparent 62%),rgba(255,255,255,.05);border:1px solid color-mix(in srgb,var(--dc) 50%,transparent)}
@@ -1255,9 +1260,9 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
       <div class="promo"><input id="promoIn" placeholder="Введи промокод" maxlength="16" autocomplete="off" enterkeyhint="done"><button class="gbtn sbtn" id="promoBtn">Ввести</button></div>
     </div>
     <div class="h" style="font-size:18px;margin-top:18px">Подарки за пополнение</div>
-    <div class="muted" style="font-size:13px">Пополни баланс и получи подарок прямо в Telegram</div>
+    <div class="muted" style="font-size:13px">Пополни баланс и получи подарок в инвентарь</div>
     <div class="dgs" id="depGifts"></div>
-    <div class="gifthint" style="text-align:left;margin-top:10px">Подарок зависит от суммы одного пополнения. Каждый можно получить один раз, участвуют пополнения с 11.12.2026. Звёзды и CryptoBot засчитываются сами. Если пополнил переводом USDT или подарком, напиши в поддержку. Подарок отправляем вручную после проверки.</div>
+    <div class="gifthint" style="text-align:left;margin-top:10px">Подарок зависит от суммы одного пополнения. Каждый можно получить один раз, участвуют пополнения с 11.12.2026. Звёзды и CryptoBot засчитываются сами. Если пополнил переводом USDT или подарком, напиши в поддержку. Подарок сразу появится в инвентаре в профиле. Продать его и вывести деньги можно после отыгрыша: сделай ставок на ×10 от стоимости подарка. Одна ставка идёт в зачёт одного подарка. Ставка самим подарком в «Апгрейде» не засчитывается, а остаток отыгрыша переходит на новый подарок.</div>
     <div class="h" style="font-size:18px;margin-top:18px">Кешбек</div>
     <div class="glass card cbcard">
       <div class="row"><div class="cbic">💸</div><div class="grow"><b class="cbt">Кешбек со ставок</b><div class="muted">Возвращаем <b style="color:#fff">0,9%</b> с каждой ставки</div></div><span class="cbpct">0,9%</span></div>
@@ -1796,7 +1801,7 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
     <details><summary>Как сменить валюту?</summary><p>Нажми на баланс вверху экрана и выбери USDT, Stars, рубли или гривны. Меняется только отображение, сам баланс остаётся прежним.</p></details>
     <details><summary>Как открыть бесплатный кейс?</summary><p>Подпишись на канал @PukiUPnews и открой бесплатный кейс во вкладке «Кейсы». Он доступен раз в 24 часа.</p></details>
     <details><summary>Куда вводить промокод?</summary><p>Во вкладке «Бонусы». Каждый промокод можно использовать один раз.</p></details>
-    <details><summary>Что делать с выигранным подарком?</summary><p>Он лежит в инвентаре в профиле. Его можно продать за его стоимость или поставить в игре «Апгрейд».</p></details>
+    <details><summary>Что делать с выигранным подарком?</summary><p>Он лежит в инвентаре в профиле. Его можно продать за его стоимость или поставить в игре «Апгрейд». Подарок за пополнение сначала нужно отыграть: сделать ставок на ×10 от его стоимости.</p></details>
     <details><summary>Игра зависла или выигрыш не пришёл?</summary><p>Закрой приложение полностью и открой снова. Если не помогло, напиши в поддержку: укажи свой ID, игру и примерное время, лучше со скриншотом.</p></details>
   </div>
   <button class="gbtn cta" data-close>Закрыть</button>
@@ -1826,7 +1831,7 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
       <li><b>Посещения:</b> когда ты зашёл впервые и в последний раз, сколько раз заходил.</li>
       <li><b>Сводка для проверки выплат:</b> баланс, стоимость подарков, из чего сложился баланс, промокоды и последние 30 ставок.</li>
       <li><b>Заявки на вывод:</b> сумма, способ, адрес кошелька, твой ID и ник, а также баланс, число игр и сумма ставок на момент заявки.</li>
-      <li><b>Заявки на подарок за пополнение:</b> твой ID, ник, пополнение и статус заявки.</li>
+      <li><b>Подарки за пополнение:</b> твой ID, пополнение и какой подарок ты получил.</li>
     </ul>
     <p>Пароли, номера карт и секретные фразы кошельков мы не запрашиваем. Если их просят от нашего имени, это мошенники.</p>
     <p><b>Лента LIVE:</b> твои выигрыши видны другим игрокам на главном экране. Показываем игру, сумму, множитель, время и первые две буквы имени, например «Ил***».</p>
@@ -2052,9 +2057,9 @@ function haptic(t){
   }catch(e){}
 }
 let toastT;
-function toast(msg, cls){
+function toast(msg, cls, ms){
   const t = $('toast'); t.textContent = msg; t.className = 'toast glass on ' + (cls || '');
-  clearTimeout(toastT); toastT = setTimeout(() => t.className = 'toast glass', 2200);
+  clearTimeout(toastT); toastT = setTimeout(() => t.className = 'toast glass', ms || 2200);
 }
 const level = () => { const l = Math.floor(Math.sqrt(S.wagered / 20)) + 1; const a = (l - 1) ** 2 * 20, b = l ** 2 * 20; return { l, p: (S.wagered - a) / (b - a), left: b - S.wagered } };
 // баланс на экране: пополнения и выигрыши плавно досчитываются, списания видны сразу
@@ -2079,13 +2084,25 @@ function render(flash){
 // учёт: откуда пришли и куда ушли деньги. S.led = { t: начало учёта, s: баланс в тот момент, i: { источник: сумма } }
 function led(k, v){ if (S.led && v) S.led.i[k] = r6((S.led.i[k] || 0) + v) }
 const ledInit = () => { if (!S.led) S.led = { t: Date.now(), s: r6(S.bal), i: {} } };
+// Отыгрыш подарка за пополнение: wt — сколько всего нужно поставить (USDT), wl — сколько осталось. Пока wl > 0, продать нельзя.
+// Одна ставка засчитывается одному подарку, начиная с самого старого
+const GIFT_WAGER = 10;
+function wager(v){
+  const done = [];
+  for (let i = (S.inv || []).length - 1; i >= 0 && v > 0; i--){
+    const it = S.inv[i]; if (!(it.wl > 0)) continue;
+    const x = Math.min(v, it.wl); v = r6(v - x); it.wl = r6(it.wl - x);
+    if (!(it.wl > 0)){ delete it.wl; delete it.wt; done.push(it) }
+  }
+  if (done.length) setTimeout(() => { const c = invCase(done[0]); haptic('ok'); toast('🎉 Подарок «' + (c ? c.items[done[0].i].n : '') + '» отыгран, его можно продать', 'w') }, 2500);
+}
 const MINBET = .01;
 const r6 = v => Math.round(v * 1e6) / 1e6;
 const CB_BET = .009, CB_WEEK = .005; // кешбек со ставок 0.9%, недельный 0.5%
 function take(bet, game){
   if (!(bet >= MINBET - 1e-9)) { toast('Минимальная ставка: ' + M(MINBET), 'l'); haptic('err'); return false }
   if (bet > S.bal + 1e-9) { toast('Не хватает средств на балансе', 'l'); haptic('err'); return false }
-  S.bal = Math.max(0, r6(S.bal - bet)); led('g_' + game, -bet); S.played++; S.wagered = r6(S.wagered + bet); S.tried[game] = 1;
+  S.bal = Math.max(0, r6(S.bal - bet)); led('g_' + game, -bet); S.played++; S.wagered = r6(S.wagered + bet); S.tried[game] = 1; wager(bet);
   // кешбек: 0.9% с каждой ставки сразу, и ставка идёт в недельный оборот (0.5% по воскресеньям)
   S.cbBet = r6((S.cbBet || 0) + bet * CB_BET); S.cbWeek = r6((S.cbWeek || 0) + bet);
   save(); render(); return true;
@@ -2483,7 +2500,8 @@ $('wdGo').onclick = async () => {
   const addr = $('wdAddr').value.trim(), err = t => { $('wdErr').textContent = t; haptic('err') };
   if (!(u > 0)) return err('Введи сумму вывода');
   if (u < WD_MIN) return err('Минимальный вывод: ' + amtStr(wdMin(S.cur), S.cur));
-  if (u > S.bal + 1e-9) return err('Недостаточно средств на балансе');
+  const wl = (S.inv || []).reduce((a, it) => a + (it.wl || 0), 0);
+  if (u > S.bal + 1e-9) return err('Недостаточно средств на балансе' + (wl > 0 ? '. Подарки можно продать и вывести после отыгрыша, осталось ' + curStr(wl, S.cur) : ''));
   if (wdM === 'trc20' && !/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(addr)) return err('Это не похоже на адрес TRC-20: он начинается с T и состоит из 34 символов');
   if (!tgInit()) return err('Вывод работает только внутри Telegram');
   const btn = $('wdGo'); btn.disabled = true; btn.textContent = 'Отправляю заявку…';
@@ -3088,8 +3106,14 @@ addEventListener('resize', () => { if (current === 'tree') xmasTree.show() });
 /* ---------- инвентарь: подарки из кейсов и апгрейда ---------- */
 const RARITY = ['Обычный', 'Обычный', 'Обычный', 'Необычный', 'Редкий', 'Эпический', 'Легендарный'];
 function invAdd(caseId, i){ if (!Array.isArray(S.inv)) S.inv = []; S.inv.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), c: caseId, i, t: Date.now(), n: 1 }) }
-const invCase = it => it.c === GIFTS.id ? (GIFTS.items[it.i] ? GIFTS : undefined) : CASES.find(c => c.id === it.c);
+// обычные подарки Telegram, не NFT: сейчас только «Бриллиант» за 100 ⭐, это 100 ₽ по курсу
+NFTIMG.tgdiamond = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><path d="M30 22h60l22 28-52 54L8 50z" fill="#35c8ff"/><path d="M30 22 8 50h28z" fill="#8fe9ff"/><path d="M90 22l22 28H84z" fill="#1f9be8"/><path d="M30 22h30L36 50z" fill="#c9f6ff"/><path d="M90 22H60l24 28z" fill="#6fdcff"/><path d="M60 22 36 50h48z" fill="#f2fdff"/><path d="M8 50h28l24 54z" fill="#4ccfff"/><path d="M112 50H84l-24 54z" fill="#1280d6"/><path d="M36 50h48l-24 54z" fill="#27b0f7"/></svg>');
+const TG_GIFTS = { id: 'tggifts', name: 'Подарок Telegram', items: [{ n: 'Бриллиант', img: 'tgdiamond' }], get prizes(){ return [r6(RUB(100))] }, tier: [3] };
+const invCase = it => it.c === TG_GIFTS.id ? (TG_GIFTS.items[it.i] ? TG_GIFTS : undefined) : it.c === GIFTS.id ? (GIFTS.items[it.i] ? GIFTS : undefined) : CASES.find(c => c.id === it.c);
 const invVal = it => { const c = invCase(it); return c ? c.prizes[it.i] : 0 };
+const wgLeft = it => curStr(it.wl, S.cur), wgLocked = it => !!(it && it.wl > 0);
+function wgWarn(it){ haptic('err'); toast('🔒 Продать подарок пока нельзя: отыграй ещё ' + wgLeft(it), 'l', 4000) }
+const wgBox = it => wgLocked(it) ? `<div class="wgb">🔒 Осталось отыграть <b>${wgLeft(it)}</b> из ${curStr(it.wt, S.cur)}. После этого подарок можно продать и вывести деньги<u><i style="width:${Math.max(0, Math.min(100, (1 - it.wl / it.wt) * 100)).toFixed(1)}%"></i></u></div>` : '';
 let invPick = null;
 function renderInv(){
   const inv = (S.inv || []).filter(invCase), sym = ' ' + cn(), tot = inv.reduce((a, it) => a + invVal(it), 0);
@@ -3097,12 +3121,12 @@ function renderInv(){
   $('invSub').textContent = n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'предмет' : [2,3,4].includes(n % 10) && ![12,13,14].includes(n % 100) ? 'предмета' : 'предметов');
   $('invTot').textContent = fmt(tot) + sym;
   $('invGrid').innerHTML = n ? inv.map(it => { const c = invCase(it), d = c.items[it.i];
-    return `<button class="invit ${it.n ? 'new' : ''}" data-inv="${it.id}" style="--rc:${RC[tierOf(c, it.i)]}"><img src="${NFTIMG[d.img]}" alt=""><b>${fmt(invVal(it))}${sym}</b><small>${d.n}</small></button>` }).join('')
+    return `<button class="invit ${it.n ? 'new' : ''} ${wgLocked(it) ? 'lock' : ''}" data-inv="${it.id}" style="--rc:${RC[tierOf(c, it.i)]}">${wgLocked(it) ? `<span class="lk">🔒 ${Math.floor((1 - it.wl / it.wt) * 100)}%</span>` : ''}<img src="${NFTIMG[d.img]}" alt=""><b>${fmt(invVal(it))}${sym}</b><small>${d.n}</small></button>` }).join('')
     : '<div class="invempty">Пока пусто 🎁<br>Открой кейс <b style="color:#fff">NFT БУМ</b> или сделай апгрейд в подарок</div>';
-  const sa = $('invSellAll'); sa.hidden = !n; sa.textContent = 'Продать всё за ' + fmt(tot) + sym;
+  const sa = $('invSellAll'); const free = inv.filter(it => !wgLocked(it)); sa.hidden = !n; sa.textContent = !free.length ? '🔒 Сначала отыграй подарки' : 'Продать ' + (free.length < n ? 'доступные' : 'всё') + ' за ' + fmt(free.reduce((a, it) => a + invVal(it), 0)) + sym;
 }
 function invSell(ids){
-  let sum = 0; const set = new Set(ids);
+  let sum = 0; const set = new Set(ids.filter(id => !wgLocked((S.inv || []).find(x => x.id === id))));
   S.inv = (S.inv || []).filter(it => { if (set.has(it.id)){ sum += invVal(it); return false } return true });
   sum = Math.floor(sum * 1e6) / 1e6; if (!(sum > 0)) return;
   S.bal = r6(S.bal + sum); led('inv', sum); save(); render(true); renderInv(); haptic('ok'); toast('Продано: +' + M(sum), 'w');
@@ -3112,31 +3136,32 @@ $('invGrid').addEventListener('click', e => {
   const it = (S.inv || []).find(x => x.id === b.dataset.inv); if (!it) return;
   if (it.n){ delete it.n; save() }
   invPick = it.id; const c = invCase(it), d = c.items[it.i];
-  $('itemView').innerHTML = `<div class="art" style="--rc:${RC[tierOf(c, it.i)]}"><img src="${NFTIMG[d.img]}" alt=""></div><h3>${d.n}</h3><div class="muted">${RARITY[tierOf(c, it.i)] || ''} · ${c === GIFTS ? 'NFT-подарок' : 'из кейса ' + c.name}</div><div class="val">${fmt(invVal(it))} ${cn()}</div><div class="muted" style="font-size:12px">получен ${new Date(it.t).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</div>`;
-  $('itemSell').textContent = 'Продать за ' + fmt(invVal(it)) + ' ' + cn();
+  $('itemView').innerHTML = `<div class="art" style="--rc:${RC[tierOf(c, it.i)]}"><img src="${NFTIMG[d.img]}" alt=""></div><h3>${d.n}</h3><div class="muted">${RARITY[tierOf(c, it.i)] || ''} · ${c === GIFTS ? 'NFT-подарок' : c === TG_GIFTS ? c.name : 'из кейса ' + c.name}</div><div class="val">${fmt(invVal(it))} ${cn()}</div><div class="muted" style="font-size:12px">получен ${new Date(it.t).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</div>${wgBox(it)}`;
+  $('itemSell').textContent = (wgLocked(it) ? '🔒 ' : '') + 'Продать за ' + fmt(invVal(it)) + ' ' + cn();
   openSheet('item'); renderInv();
 });
-$('itemSell').onclick = () => { if (invPick){ invSell([invPick]); invPick = null } closeSheet() };
+$('itemSell').onclick = () => { const it = (S.inv || []).find(x => x.id === invPick); if (wgLocked(it)) return wgWarn(it); if (invPick){ invSell([invPick]); invPick = null } closeSheet() };
 // окно выигранного подарка: кейсы и апгрейд. Подарок уже лежит в инвентаре: если окно просто закрыть, он там и останется
 let winPick = null, winFrom = '';
-function showWin(id, from, tag, sub){ // from: 'case' или 'up'
+function showWin(id, from, tag, sub){ // from: 'case', 'up' или 'dep'
   const it = (S.inv || []).find(x => x.id === id); if (!it) return;
   const c = invCase(it), d = c.items[it.i], t = tierOf(c, it.i); winPick = id; winFrom = from;
-  $('winView').innerHTML = `<div class="wintag">${tag}</div><div class="winart" style="--rc:${RC[t]}"><div class="art"><img src="${NFTIMG[d.img]}" alt=""></div></div><h3>${d.n}</h3><div class="muted">${RARITY[t] || ''} · ${sub}</div><div class="val">${M(invVal(it))}</div>`;
-  $('winSell').innerHTML = `💰 Продать<small>за ${M(invVal(it))}</small>`;
+  $('winView').innerHTML = `<div class="wintag">${tag}</div><div class="winart" style="--rc:${RC[t]}"><div class="art"><img src="${NFTIMG[d.img]}" alt=""></div></div><h3>${d.n}</h3><div class="muted">${RARITY[t] || ''} · ${sub}</div><div class="val">${M(invVal(it))}</div>${wgBox(it)}`;
+  $('winSell').innerHTML = `${wgLocked(it) ? '🔒' : '💰'} Продать<small>за ${M(invVal(it))}</small>`;
   $('winUp').hidden = !GIFTS.prizes.some(p => p > invVal(it)); // самый дорогой подарок улучшать некуда
   openSheet('win'); haptic('ok');
 }
 // после продажи или «В инвентарь» возвращаемся к этому же кейсу, чтобы можно было открыть ещё; из апгрейда остаёмся в игре
-function winBack(){ winPick = null; if (winFrom === 'up'){ closeSheet(); return } fillStrip(null); caseBtn(); openSheet('case') }
-$('winSell').onclick = () => { if (!winPick) return; const id = winPick; winBack(); invSell([id]); if (winFrom === 'up') upg.upd() };
+function winBack(){ winPick = null; if (winFrom !== 'case'){ closeSheet(); return } fillStrip(null); caseBtn(); openSheet('case') }
+$('winSell').onclick = () => { if (!winPick) return; const id = winPick, it = (S.inv || []).find(x => x.id === id); if (wgLocked(it)) return wgWarn(it); winBack(); invSell([id]); if (winFrom === 'up') upg.upd() };
 $('winKeep').onclick = () => { if (!winPick) return; winBack(); toast('Подарок в инвентаре 🎒', 'w') };
 $('winUp').onclick = () => { const id = winPick; if (!id) return; winPick = null; closeSheet(); upg.fromInv(id) };
 $('itemClose').onclick = () => closeSheet();
 $('itemUp').onclick = () => { const id = invPick; closeSheet(); if (id) upg.fromInv(id) };
 $('invSellAll').onclick = () => {
-  const ids = (S.inv || []).map(it => it.id), tot = (S.inv || []).reduce((a, it) => a + invVal(it), 0); if (!ids.length) return;
-  const go = () => invSell(ids), q = 'Продать все подарки за ' + M(tot) + '?';
+  const all = S.inv || [], free = all.filter(it => !wgLocked(it)), ids = free.map(it => it.id), tot = free.reduce((a, it) => a + invVal(it), 0);
+  if (!ids.length){ if (all.length) wgWarn({ wl: all.reduce((a, it) => a + it.wl, 0) }); return }
+  const go = () => invSell(ids), q = (ids.length < all.length ? 'Продать доступные подарки за ' : 'Продать все подарки за ') + M(tot) + '?';
   if (tg && tg.showConfirm && tg.isVersionAtLeast && tg.isVersionAtLeast('6.2')) tg.showConfirm(q, ok => ok && go()); else if (confirm(q)) go();
 };
 document.addEventListener('curchange', () => { if (current === 'profile') renderInv() });
@@ -3169,12 +3194,12 @@ $('cbWeekBtn').onclick = () => {
 };
 document.addEventListener('curchange', () => { if (current === 'bonus') renderCashback() });
 
-/* ---------- подарки за пополнение: пополнение проверяет сервер, подарок отправляет админ ---------- */
+/* ---------- подарки за пополнение: пополнение проверяет сервер, подарок попадает в инвентарь ---------- */
 // min в рублях, должен совпадать с GIFT_TIERS на сервере
 const DEP_GIFTS = [
-  { id: 1, min: 100, n: 'Подарок «Бриллиант»', e: '💎', c: '#3ee8ff' },
+  { id: 1, min: 100, n: 'Подарок «Бриллиант»', c: '#3ee8ff' },
   { id: 2, min: 300, n: 'NFT-подарок от 300 ₽', g: 'Ice Creams', c: '#3dfc9f' },
-  { id: 3, min: 600, n: 'Любой подарок от 600 ₽', e: '🎁', c: '#ff4fa3' },
+  { id: 3, min: 600, n: 'NFT-подарок от 600 ₽', g: 'Lush Bouquets', c: '#ff4fa3' },
   { id: 4, min: 1000, n: 'NFT-подарок от 1 000 ₽', g: 'Flying Brooms', c: '#ffc400' },
 ];
 const depGifts = (() => {
@@ -3183,12 +3208,23 @@ const depGifts = (() => {
   function ui(){
     $('depGifts').innerHTML = DEP_GIFTS.map(t => {
       const s = st[t.id] || 'none', others = Object.keys(CUR).filter(c => c !== S.cur).map(c => amtStr(need(t, c), c).replace(/ /g, '\u00a0')).join(' · ');
-      const [txt, cls, off] = { none: ['Пополнить', 'ghostbtn'], ready: ['Забрать 🎁', 'gbtn'], pending: ['⏳ На проверке', 'ghostbtn', 1], sent: ['✅ Отправлен', 'ghostbtn', 1], rejected: ['Отклонён · помощь', 'ghostbtn'] }[s];
-      return `<div class="dg ${s}" style="--dc:${t.c}"><div class="ic">${t.g ? `<img src="${NFTIMG[GIFTS.items.find(x => x.n === t.g).img]}" alt="">` : t.e}</div><b>${t.n}</b><div class="am"><i>за пополнение</i>от ${amtStr(need(t, S.cur), S.cur)}</div><small>${others}</small><button class="${cls}" data-dg="${t.id}" ${off || busy ? 'disabled' : ''}>${txt}</button></div>`;
+      const [txt, cls, off] = { none: ['Пополнить', 'ghostbtn'], ready: ['Забрать 🎁', 'gbtn'], pending: ['⏳ На проверке', 'ghostbtn', 1], granted: ['Забрать 🎁', 'gbtn'], sent: ['✅ Получен', 'ghostbtn', 1], rejected: ['Отклонён · помощь', 'ghostbtn'] }[s];
+      return `<div class="dg ${s}" style="--dc:${t.c}"><div class="ic"><img src="${NFTIMG[t.g ? GIFTS.items.find(x => x.n === t.g).img : 'tgdiamond']}" alt=""></div><b>${t.n}</b><div class="am"><i>за пополнение</i>от ${amtStr(need(t, S.cur), S.cur)}</div><small>${others}</small><button class="${cls}" data-dg="${t.id}" ${off || busy ? 'disabled' : ''}>${txt}</button></div>`;
     }).join('');
   }
   const take = r => { if (r && r.ok) st = Object.fromEntries(r.list.map(x => [x.id, x.st])); return !!(r && r.ok) };
-  async function load(){ ui(); if (!tgInit()) return; try{ if (take(await api('/api/gifts'))) ui() }catch(e){} }
+  // сервер выдал подарок: кладём в инвентарь один раз, сохраняем и подтверждаем. Если связь пропадёт, подтвердим при следующем открытии
+  async function collect(){
+    let id = null;
+    for (const t of DEP_GIFTS) if (st[t.id] === 'granted'){
+      if (!S.dgGot) S.dgGot = {};
+      if (!S.dgGot[t.id]){ if (t.g) invAdd(GIFTS.id, GIFTS.items.findIndex(x => x.n === t.g)); else invAdd(TG_GIFTS.id, 0); S.inv[0].wl = S.inv[0].wt = r6(invVal(S.inv[0]) * GIFT_WAGER); S.dgGot[t.id] = 1; id = S.inv[0].id; save() }
+      st[t.id] = 'sent';
+      try{ await api('/api/gifts', { got: t.id }) }catch(e){}
+    }
+    ui(); if (id){ confetti(); showWin(id, 'dep', '🎁 Подарок за пополнение', 'уже в инвентаре') }
+  }
+  async function load(){ ui(); if (!tgInit()) return; try{ if (take(await api('/api/gifts'))) await collect() }catch(e){} }
   $('depGifts').addEventListener('click', async e => {
     const b = e.target.closest('[data-dg]'); if (!b || busy) return;
     const t = DEP_GIFTS.find(x => x.id === +b.dataset.dg), s = st[t.id] || 'none';
@@ -3197,7 +3233,7 @@ const depGifts = (() => {
     busy = true; ui(); let ok = false;
     try{ ok = take(await api('/api/gifts', { claim: t.id })) }catch(e){}
     busy = false; ui();
-    if (ok){ haptic('ok'); confetti(); toast('Заявка принята! Подарок придёт после проверки', 'w') } else { haptic('err'); toast('Не удалось отправить заявку, попробуй позже', 'l') }
+    if (ok) await collect(); else { haptic('err'); toast('Не удалось получить подарок, попробуй позже', 'l') }
   });
   document.addEventListener('curchange', () => { if (current === 'bonus') ui() });
   return { load };
@@ -3433,7 +3469,7 @@ const bj = (() => {
       $('bjHit').disabled = $('bjStand').disabled = false;
     }
   }
-  function extra(amount){ S.bal = r6(S.bal - amount); led('g_bj', -amount); S.wagered = r6(S.wagered + amount); total += amount; save(); renderBal() }
+  function extra(amount){ S.bal = r6(S.bal - amount); led('g_bj', -amount); S.wagered = r6(S.wagered + amount); wager(amount); total += amount; save(); renderBal() }
   const renderBal = () => showBal();
   function deal(){
     baseBet = bets.bj.get(); if (!take(baseBet, 'bj')) return;
@@ -4230,7 +4266,7 @@ const upg = (() => {
       wheel.className = 'wheel show ' + (win ? 'won' : 'lost');
       let wonId = null; const res = $('upRes'), name = giftMode ? gcase().items[gi].n : '';
       if (win){
-        const w = bet * mult; if (giftMode) invAdd(GIFTS.id, gi); pay(bet, w, 'up', giftMode);
+        const w = bet * mult; if (giftMode) invAdd(GIFTS.id, gi); if (wgLocked(stakeIt)){ S.inv[0].wl = stakeIt.wl; S.inv[0].wt = stakeIt.wt } pay(bet, w, 'up', giftMode); // неотыгранный остаток переходит на новый подарок
         if (invMode){ invId = S.inv[0].id; invTgt = -1 } // новый подарок сразу выбран — можно апгрейдить дальше
         res.innerHTML = giftMode ? `<b>${name}</b><small>в инвентаре 🎒</small>` : `<b>×${mult.toFixed(2)}</b><small>+${fmt(w - bet)} ${cn()}</small>`;
         res.className = 'upres w on'; haptic('ok');

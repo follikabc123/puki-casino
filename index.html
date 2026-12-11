@@ -1088,6 +1088,29 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
   #gnew .fcard>svg{bottom:0}
   .gtile:hover{transform:translateY(-3px)}
 }
+/* ======================= живая лента LIVE ======================= */
+.livebox{margin-top:14px;padding:12px 0 12px;border-radius:22px;overflow:hidden}
+.liveh{display:flex;align-items:center;gap:9px;padding:0 14px 10px}
+.liveh b{font-family:Unbounded;font-weight:800;font-size:13px}
+.lived{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:99px;font-size:10.5px;font-weight:900;letter-spacing:.8px;color:#fff;background:#e8304f}
+.lived::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:livep 1.4s ease-in-out infinite}
+@keyframes livep{50%{opacity:.25}}
+.livebox .ticker{margin:0;padding:0 14px;gap:8px;scroll-padding-left:14px}
+.lw{--c:#c8ff3e;--cg:rgba(200,255,62,.4);flex:none;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 7px;border-radius:17px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 20%,transparent),transparent 75%),rgba(4,10,18,.55);border:1px solid color-mix(in srgb,var(--c) 38%,transparent)}
+.lw.c-poop{--c:#ffb86b}.lw.c-up{--c:#c8ff3e}.lw.c-mines{--c:#ff5cd6}.lw.c-flight{--c:#3ee8ff}.lw.c-bj,.lw.l-vault{--c:#ffd23f}.lw.c-crash{--c:#ff8a3d}.lw.c-dice,.lw.l-case{--c:#3dfc9f}.lw.c-plinko{--c:#a98bff}.lw.l-fish{--c:#6cc8ff}
+.lwp{position:relative;flex:none;width:56px;height:56px;border-radius:13px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--c) 35%,transparent),transparent 75%),#0b1522}
+.lwp img{width:100%;height:100%;border-radius:13px;object-fit:cover;display:block}
+.lwp img.ct{object-fit:contain;padding:3px}
+.lwp i{display:flex;width:100%;height:100%;align-items:center;justify-content:center;font-style:normal;font-size:28px}
+.lwp em{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);font-style:normal;font-size:10px;font-weight:900;line-height:1;padding:3px 6px;border-radius:99px;white-space:nowrap;color:#07110a;background:var(--c)}
+.lwt{display:block;white-space:nowrap;line-height:1.25}
+.lwt b{display:block;font-size:15px;font-weight:800;color:var(--win)}
+.lwt>span{display:block;font-size:12.5px;font-weight:700;color:#fff}
+.lwt small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+.lw.in{animation:lwin .6s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes lwin{from{opacity:0;transform:translateX(-40px) scale(.9)}}
+.lwe{flex:1;padding:12px 4px;font-size:13px;font-weight:600;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.lived::before,.lw.in{animation:none}}
 </style>
 </head>
 <body>
@@ -1115,7 +1138,10 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
     </div>
     <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
 
-    <div class="ticker" id="ticker"></div>
+    <div class="livebox glass">
+      <div class="liveh"><span class="lived">LIVE</span><b>Выигрыши игроков</b></div>
+      <div class="ticker" id="ticker"></div>
+    </div>
 
     <div class="h">Новинки</div>
     <div class="ggrid" id="gnew"></div>
@@ -1701,10 +1727,11 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
       <li><b>Заявки на вывод:</b> сумма, способ, адрес кошелька, твой ID и ник, а также баланс, число игр и сумма ставок на момент заявки.</li>
     </ul>
     <p>Пароли, номера карт и секретные фразы кошельков мы не запрашиваем. Если их просят от нашего имени, это мошенники.</p>
+    <p><b>Лента LIVE:</b> твои выигрыши видны другим игрокам на главном экране. Показываем игру, сумму, множитель, время и первые две буквы имени, например «Ил***».</p>
     <h4>2. Где они хранятся</h4>
     <ul>
       <li>Игровые данные — на твоём устройстве и в облаке Telegram, привязанном к твоему аккаунту.</li>
-      <li>Пополнения и заявки на вывод — в базе данных нашего сервера на Cloudflare.</li>
+      <li>Пополнения, заявки на вывод и последние выигрыши для ленты LIVE — в базе данных нашего сервера на Cloudflare.</li>
     </ul>
     <h4>3. Зачем они нужны</h4>
     <ul>
@@ -1951,6 +1978,7 @@ function pay(bet, amount, game, toInv){
   if (!toInv) S.bal += amount;
   if (amount > bet){ S.won++; if (amount - bet > S.best){ S.best = amount - bet; S.top = { g: game, v: S.best } } if (bet > 0) S.bestMult = Math.max(S.bestMult, amount / bet); haptic('ok') }
   S.hist.unshift({ g: game, b: bet, w: amount, t: Date.now() }); S.hist = S.hist.slice(0, 30);
+  if (amount > bet) liveWin(game, bet, amount);
   save(); render(amount > 0); renderTicker(); taskBadge();
 }
 
@@ -2134,14 +2162,55 @@ document.querySelectorAll('.sheet .bd').forEach(b => b.onclick = closeSheet);
   setInterval(() => { if (current !== 'games' || game || Date.now() - touched < 6000) return; i = (i + 1) % dots.length; hero.scrollTo({ left: i * hero.clientWidth, behavior: 'smooth' }) }, 4500);
 })();
 
-/* ---------- my wins ticker ---------- */
-function renderTicker(){
-  const wins = S.hist.filter(h => h.w > h.b).slice(0, 10);
-  $('ticker').innerHTML = '<div class="tk-live glass">МОИ</div>' + (wins.length
-    ? wins.map(h => `<div class="tk glass"><span class="e">${GAMES[h.g][0]}</span><div><b>+${fmt(h.w - h.b)}</b><small>${GAMES[h.g][1]} · ${h.b ? '×' + (h.w / h.b).toFixed(2) : 'бесплатно'}</small></div></div>`).join('')
-    : '<div class="tk glass empty">Тут появятся твои выигрыши. Сыграй во что-нибудь 👇</div>');
+/* ---------- живая лента: выигрыши всех игроков с сервера ---------- */
+let liveRows = null, liveSeen = 0, livePend = null, liveSent = 0, liveT = 0; // liveRows === null — сервер ещё не ответил
+const livePics = {};
+function livePic(g){
+  if (livePics[g]) return livePics[g];
+  let h = `<i>${GAMES[g][0]}</i>`;
+  if (CARD_ART[g]) h = `<img src="${CARD_ART[g]}" alt="">`;
+  else if (g === 'case') h = `<img src="${COVERS.gc1}" alt="" class="ct">`;
+  else if (g === 'fish') h = `<img src="${FS_IMG.gold}" alt="" class="ct">`;
+  else if (g === 'vault'){
+    const d = document.createElement('div'); d.innerHTML = vaultArt('lv', true);
+    d.querySelectorAll('.vst').forEach(s => s.style.transform = `translateY(${-7 * VSTEP}px)`);
+    const s = d.firstElementChild; s.setAttribute('width', 340); s.setAttribute('height', 262);
+    h = `<img src="data:image/svg+xml,${encodeURIComponent(new XMLSerializer().serializeToString(s))}" alt="" class="ct">`;
+  }
+  return livePics[g] = h;
 }
-
+const liveAgo = s => s < 60 ? 'сейчас' : s < 3600 ? Math.floor(s / 60) + ' мин' : s < 86400 ? Math.floor(s / 3600) + ' ч' : Math.floor(s / 86400) + ' дн';
+const liveEsc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+function renderTicker(){
+  const el = $('ticker'); if (!el) return;
+  // нет связи с сервером — показываем только собственные выигрыши и так их и подписываем
+  const own = S.hist.filter(h => h.w > h.b).slice(0, 10).map(h => ({ id: 0, n: 'Ты', g: h.g, b: h.b, w: h.w, ago: Math.max(0, (Date.now() - h.t) / 1000) }));
+  const rows = (liveRows && liveRows.length ? liveRows : own).filter(x => GAMES[x.g] && x.w > x.b);
+  el.innerHTML = rows.length ? rows.map(x => {
+    const c = CARDS.find(k => k.g === x.g), m = x.b > 0 ? x.w / x.b : 0;
+    return `<div class="lw ${c ? c.c : 'l-' + x.g}${liveSeen && x.id > liveSeen ? ' in' : ''}"><span class="lwp">${livePic(x.g)}${m ? `<em>×${m >= 100 ? Math.floor(m) : m.toFixed(2)}</em>` : ''}</span><span class="lwt"><b>+${M(x.w - x.b)}</b><span>${liveEsc(x.n)}</span><small>${GAMES[x.g][1]} · ${liveAgo(x.ago)}</small></span></div>`;
+  }).join('') : '<div class="lwe">Пока тихо. Выиграй первым и попади в ленту 🔥</div>';
+  if (liveRows && liveRows.length) liveSeen = Math.max(liveSeen, liveRows[0].id);
+}
+function liveSet(r){ if (r && r.ok && Array.isArray(r.list)){ liveRows = r.list; liveT = Date.now(); renderTicker() } }
+// сервер опрашиваем, только пока открыт главный экран: так не тратим лишние запросы
+async function livePull(){
+  if (document.hidden || current !== 'games' || game || Date.now() - liveT < 19000) return;
+  liveT = Date.now();
+  try{ liveSet(await (await fetch(API + '/api/live')).json()) }catch(e){}
+}
+function liveWin(g, b, w){
+  if (!tgInit() || w - b < .01) return;
+  if (!livePend || w - b > livePend.w - livePend.b) livePend = { g, b, w }; // за 15 секунд отправляем один, самый крупный
+  liveFlush();
+}
+async function liveFlush(){
+  if (!livePend || Date.now() - liveSent < 15000) return;
+  const p = livePend; livePend = null; liveSent = Date.now();
+  try{ liveSet(await api('/api/live/add', p)) }catch(e){}
+}
+setInterval(() => { liveFlush(); livePull() }, 4000);
+document.addEventListener('visibilitychange', livePull);
 /* ---------- confetti ---------- */
 function confetti(){
   const c = $('confetti'), x = c.getContext('2d');
@@ -4739,7 +4808,7 @@ setTimeout(() => starsClaim(1), 1500);
 if (tg && ['tdesktop','macos'].includes(tg.platform) && tg.requestFullscreen && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0')){
   try{ tg.requestFullscreen() }catch(e){}
 }
-load(() => { migrate(); setCur(S.cur); renderTicker(); caseBadgeUpd(); loadRates(); snow.toggle(); vault.recover(); fish.recover() });
+load(() => { migrate(); setCur(S.cur); renderTicker(); livePull(); caseBadgeUpd(); loadRates(); snow.toggle(); vault.recover(); fish.recover() });
 setInterval(() => { caseBadgeUpd(); if (sheet === 'wallet') renderPacks(); if (current === 'cases') renderCases(); if (current === 'bonus' && !game) renderBonus(); if (sheet === 'case' && caseCur) caseBtn() }, 30000);
 </script>
 </body>

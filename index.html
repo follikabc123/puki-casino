@@ -1152,6 +1152,21 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 .balup .balv{color:var(--lime)}
 @media (max-width:480px){.top.blong .logo i{display:none}.top.bxl .balpill{font-size:13px;gap:4px;padding-right:8px}.top.bxl .logo{margin-right:0}}
 @media (max-width:374px){.top .logo i{display:none}}
+/* ======================= СПИСОК ИГРОКОВ (админ) ======================= */
+.plsum{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 12px}.plsum:empty{display:none}
+.plsum div{padding:9px 2px;border-radius:14px;text-align:center;background:rgba(255,255,255,.08)}.plsum b{display:block;font-size:17px;font-weight:800}.plsum small{font-size:11px;color:var(--muted)}
+.plr{display:flex;align-items:center;gap:10px;width:100%;padding:10px 0;text-align:left;border-bottom:1px solid rgba(255,255,255,.09)}
+.plr>i{position:relative;flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;background:linear-gradient(135deg,#7b6bff,#2aa6c9)}
+.plr>i.on::after{content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:var(--lime);border:2px solid #1b1740}
+.plr>span{flex:1;min-width:0}.plr>em{flex:none;max-width:46%;font-style:normal;text-align:right}
+.plr b,.plr small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.plr b{font-size:14px;font-weight:700}.plr small{margin-top:2px;font-size:12px;color:var(--muted)}.plr em b{font-size:13px;color:var(--muted)}
+.plr b.w,.pll b.w{color:var(--lime)}.pll b.l{color:#ff8a9c}
+#plQ{text-transform:none;letter-spacing:0}.plmsg{padding:22px 8px;text-align:center;font-size:13.5px;line-height:1.45;color:var(--muted)}.plmore{width:100%;margin-top:12px}
+.plh{margin:14px 0 10px}.plh b{display:block;font-size:20px;font-weight:800;overflow-wrap:anywhere}.plh small{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
+.plbtn{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.plwarn{margin-top:8px;padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.4;background:rgba(255,170,60,.14);border:1px solid rgba(255,180,80,.4)}
+#plOneB h4{margin:18px 0 4px;font-size:15px}.plnote{margin:0 0 4px;font-size:12px;line-height:1.4;color:var(--muted)}
+.pll{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:13px;line-height:1.35;border-bottom:1px solid rgba(255,255,255,.07)}.pll span{min-width:0;color:rgba(255,255,255,.78)}.pll>b{flex:none;max-width:50%;text-align:right;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -1306,6 +1321,7 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
     </div>
     <div class="glass card admin" id="adminCard" hidden>
       <div class="row"><div class="grow"><b style="font-size:15px">🛠 Админка</b><div class="muted" style="font-size:12px">Видна только тебе</div></div></div>
+      <button class="gbtn cta" data-sheet="players" style="margin-top:12px">👥 Список игроков</button>
       <div class="lbl" style="margin-top:12px"><span>Сумма</span><span id="adCur"></span></div>
       <div class="promo"><input id="adAmt" type="number" inputmode="decimal" step="any" placeholder="1000"></div>
       <div class="adgrid">
@@ -1769,6 +1785,18 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
   <button class="gbtn cta" data-close>Закрыть</button>
 </div></div>
 
+<div class="sheet tsheet" id="sh-players"><div class="bd"></div><div class="body glass">
+  <div class="grab"></div>
+  <div id="plMain">
+    <h3>Игроки</h3>
+    <div class="plsum" id="plSum"></div>
+    <div class="promo"><input id="plQ" placeholder="Юзернейм, имя или ID" maxlength="32" autocomplete="off" autocapitalize="off" enterkeyhint="search" aria-label="Поиск игрока"></div>
+    <div class="seg" id="plSort" style="margin:10px 0"><button class="on" data-s="last">Недавние</button><button data-s="dep">Пополнения</button><button data-s="bal">Баланс</button></div>
+    <div id="plBox"></div>
+  </div>
+  <div id="plOne" hidden><button class="ghostbtn" id="plBack">← К списку</button><div id="plOneB"></div></div>
+</div></div>
+
 <div class="sheet tsheet" id="sh-privacy"><div class="bd"></div><div class="body glass">
   <div class="grab"></div>
   <h3>Конфиденциальность</h3>
@@ -1778,6 +1806,8 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
       <li><b>Данные Telegram:</b> ID, имя, ник и фото. Их передаёт Telegram, когда ты открываешь приложение.</li>
       <li><b>Игровые данные:</b> баланс, инвентарь, история ставок и настройки.</li>
       <li><b>Платежи:</b> сумма, дата и номер пополнения.</li>
+      <li><b>Посещения:</b> когда ты зашёл впервые и в последний раз, сколько раз заходил.</li>
+      <li><b>Сводка для проверки выплат:</b> баланс, стоимость подарков, из чего сложился баланс, промокоды и последние 30 ставок.</li>
       <li><b>Заявки на вывод:</b> сумма, способ, адрес кошелька, твой ID и ник, а также баланс, число игр и сумма ставок на момент заявки.</li>
     </ul>
     <p>Пароли, номера карт и секретные фразы кошельков мы не запрашиваем. Если их просят от нашего имени, это мошенники.</p>
@@ -1785,14 +1815,14 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
     <h4>2. Где они хранятся</h4>
     <ul>
       <li>Игровые данные — на твоём устройстве и в облаке Telegram, привязанном к твоему аккаунту.</li>
-      <li>Пополнения, заявки на вывод и последние выигрыши для ленты LIVE — в базе данных нашего сервера на Cloudflare.</li>
+      <li>Твои ID, имя и ник, посещения, сводка для проверки выплат, пополнения, заявки на вывод и последние выигрыши для ленты LIVE — в базе данных нашего сервера на Cloudflare. Видит их только администрация PUKI.</li>
     </ul>
     <h4>3. Зачем они нужны</h4>
     <ul>
       <li>чтобы работали баланс, игры и инвентарь;</li>
       <li>чтобы зачислять пополнения и выплачивать выигрыши;</li>
       <li>чтобы проверять подписку на канал для бесплатного кейса;</li>
-      <li>чтобы отвечать на обращения и находить нарушения правил.</li>
+      <li>чтобы проверять заявки на вывод, считать игроков, отвечать на обращения и находить нарушения правил.</li>
     </ul>
     <h4>4. Кто ещё участвует</h4>
     <p>Мы не продаём твои данные. Для работы приложения используются Telegram, CryptoBot (счета и выплаты), Cloudflare (сервер), GitHub Pages (само приложение), Google Fonts (шрифты), а также CoinGecko и ExchangeRate-API (курсы валют). Эти сервисы могут видеть твой IP-адрес, как и любой сайт. Переводы в блокчейне публичны.</p>
@@ -2028,13 +2058,16 @@ function render(flash){
   Object.values(bets).forEach(b => b.clamp());
   if (current === 'profile') renderProfile();
 }
+// учёт: откуда пришли и куда ушли деньги. S.led = { t: начало учёта, s: баланс в тот момент, i: { источник: сумма } }
+function led(k, v){ if (S.led && v) S.led.i[k] = r6((S.led.i[k] || 0) + v) }
+const ledInit = () => { if (!S.led) S.led = { t: Date.now(), s: r6(S.bal), i: {} } };
 const MINBET = .01;
 const r6 = v => Math.round(v * 1e6) / 1e6;
 const CB_BET = .009, CB_WEEK = .005; // кешбек со ставок 0.9%, недельный 0.5%
 function take(bet, game){
   if (!(bet >= MINBET - 1e-9)) { toast('Минимальная ставка: ' + M(MINBET), 'l'); haptic('err'); return false }
   if (bet > S.bal + 1e-9) { toast('Не хватает средств на балансе', 'l'); haptic('err'); return false }
-  S.bal = Math.max(0, r6(S.bal - bet)); S.played++; S.wagered = r6(S.wagered + bet); S.tried[game] = 1;
+  S.bal = Math.max(0, r6(S.bal - bet)); led('g_' + game, -bet); S.played++; S.wagered = r6(S.wagered + bet); S.tried[game] = 1;
   // кешбек: 0.9% с каждой ставки сразу, и ставка идёт в недельный оборот (0.5% по воскресеньям)
   S.cbBet = r6((S.cbBet || 0) + bet * CB_BET); S.cbWeek = r6((S.cbWeek || 0) + bet);
   save(); render(); return true;
@@ -2042,7 +2075,7 @@ function take(bet, game){
 // toInv: выигрыш пришёл подарком в инвентарь, а не деньгами на баланс
 function pay(bet, amount, game, toInv){
   amount = Math.floor(amount * 1e6) / 1e6;
-  if (!toInv) S.bal += amount;
+  if (!toInv){ S.bal += amount; led('g_' + game, amount) }
   if (amount > bet){ S.won++; if (amount - bet > S.best){ S.best = amount - bet; S.top = { g: game, v: S.best } } if (bet > 0) S.bestMult = Math.max(S.bestMult, amount / bet); haptic('ok') }
   S.hist.unshift({ g: game, b: bet, w: amount, t: Date.now() }); S.hist = S.hist.slice(0, 30);
   if (amount > bet) liveWin(game, bet, amount);
@@ -2171,7 +2204,7 @@ function closeGame(silent){
   if (game === 'fish') fish.leave(); // несобранный улов забираем сами
   const scr = $('g-' + game); scr.classList.remove('on'); game = null; $('nav').classList.remove('hide'); document.body.style.overflow = ''; document.body.classList.remove('ingame'); silent ? clearMorph(scr) : shrinkBack(scr); backBtn(); return true;
 }
-function openSheet(name){ closeSheet(); sheet = name; $('sh-' + name).classList.add('on'); if (name === 'wallet'){ renderPacks(); depReset() } if (name === 'withdraw') wdReset(); if (name === 'fair') fairList(); if ($('sh-' + name).classList.contains('tsheet')) $('sh-' + name).querySelector('.body').scrollTop = 0; if (name === 'cur'){ curList(); curPlace() } haptic('light'); backBtn() }
+function openSheet(name){ closeSheet(); sheet = name; $('sh-' + name).classList.add('on'); if (name === 'wallet'){ renderPacks(); depReset() } if (name === 'withdraw') wdReset(); if (name === 'fair') fairList(); if (name === 'players') plist.open(); if ($('sh-' + name).classList.contains('tsheet')) $('sh-' + name).querySelector('.body').scrollTop = 0; if (name === 'cur'){ curList(); curPlace() } haptic('light'); backBtn() }
 // выбор валюты отображения: баланс хранится в USDT, показывается в выбранной валюте
 const CUR_IC = (() => {
   const s = (bg, p) => `<svg viewBox="0 0 28 28" aria-hidden="true">${bg}<path d="${p}" transform="translate(2 2)" fill="none" stroke="#fff3e2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -2432,7 +2465,7 @@ $('wdGo').onclick = async () => {
   try{
     const r = await api('/api/withdraw', { method: wdM, usdt: u, address: addr, stats: { bal: fmt(S.bal), played: S.played, wagered: fmt(S.wagered) } });
     if (!r.ok) throw new Error(r.error);
-    S.bal = r6(S.bal - u); save(); render(true);
+    S.bal = r6(S.bal - u); led('wd', -u); save(); render(true);
     haptic('ok'); toast('Заявка #' + r.id + ' отправлена · ' + fmtIn(u, S.cur), 'w'); wdReset();
   }catch(e){ err(WD_ERR[e.message] || 'Не удалось отправить заявку, попробуй позже') }
   finally{ btn.disabled = false; if (!$('wd2').hidden) btn.textContent = 'Вывести' }
@@ -2473,7 +2506,7 @@ async function starsClaim(tries){
     const r = await api('/api/payments/claim');
     const usdt = r.ok ? r6((r.stars || 0) / RATES.stars + (r.usdt || 0)) : 0;
     if (usdt > 0){
-      S.bal = r6(S.bal + usdt); save(); render(true); cryptoWait = 0;
+      S.bal = r6(S.bal + usdt); led('dep', usdt); save(); render(true); cryptoWait = 0;
       closeSheet(); haptic('ok'); confetti(); toast((r.stars > 0 ? '⭐ Зачислено ' + r.stars + ' ⭐ = ' : '✅ Зачислено ') + M(usdt), 'w');
       return;
     }
@@ -2532,7 +2565,7 @@ function renderPacks(){
 $('packs').addEventListener('click', e => {
   const id = e.target.dataset.pack; if (!id) return;
   const p = PACKS.find(x => x.id === id); if ((S.packs[id] || 0) + p.cd > Date.now()) return;
-  S.packs[id] = Date.now(); S.bal += p.amt; save(); render(true); renderPacks(); haptic('ok'); confetti(); toast('+' + fmt(p.amt) + ' ' + cn(), 'w');
+  S.packs[id] = Date.now(); S.bal += p.amt; led('pack', p.amt); save(); render(true); renderPacks(); haptic('ok'); confetti(); toast('+' + fmt(p.amt) + ' ' + cn(), 'w');
 });
 
 /* ======================= CASES ======================= */
@@ -3007,7 +3040,7 @@ const xmasTree = (() => {
   function openGift(b, p){
     const r = b.getBoundingClientRect(), s = stage.getBoundingClientRect(), cx = r.left - s.left + r.width / 2, cy = r.top - s.top + r.height / 2;
     b.classList.remove('idle'); b.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.6) rotate(-12deg)', opacity: 1 }, { transform: 'scale(.2)', opacity: 0 }], { duration: 380, easing: 'ease-out', fill: 'forwards' }).onfinish = () => b.remove();
-    const t = st(); t.sum = r6((t.sum || 0) + p.v); S.bal = r6(S.bal + p.v); save(); render(true); ui();
+    const t = st(); t.sum = r6((t.sum || 0) + p.v); S.bal = r6(S.bal + p.v); led('tree', p.v); save(); render(true); ui();
     float(cx, cy - 10, '+' + fineM(p.v)); snow(cx, cy, 14, 20);
     haptic(p.gold ? 'heavy' : 'ok'); if (p.gold){ confetti(); toast('🌟 Золотой подарок! +' + fineM(p.v), 'w') }
   }
@@ -3047,7 +3080,7 @@ function invSell(ids){
   let sum = 0; const set = new Set(ids);
   S.inv = (S.inv || []).filter(it => { if (set.has(it.id)){ sum += invVal(it); return false } return true });
   sum = Math.floor(sum * 1e6) / 1e6; if (!(sum > 0)) return;
-  S.bal = r6(S.bal + sum); save(); render(true); renderInv(); haptic('ok'); toast('Продано: +' + M(sum), 'w');
+  S.bal = r6(S.bal + sum); led('inv', sum); save(); render(true); renderInv(); haptic('ok'); toast('Продано: +' + M(sum), 'w');
 }
 $('invGrid').addEventListener('click', e => {
   const b = e.target.closest('[data-inv]'); if (!b) return;
@@ -3102,12 +3135,12 @@ function renderCashback(){
 }
 $('cbBetBtn').onclick = () => {
   const cb = Math.floor((S.cbBet || 0) * 100) / 100; if (cb < .01) return;
-  S.cbBet = r6(S.cbBet - cb); S.bal = r6(S.bal + cb); save(); render(true); renderCashback(); haptic('ok'); confetti(); toast('Кешбек на балансе: +' + M(cb), 'w');
+  S.cbBet = r6(S.cbBet - cb); S.bal = r6(S.bal + cb); led('cb', cb); save(); render(true); renderCashback(); haptic('ok'); confetti(); toast('Кешбек на балансе: +' + M(cb), 'w');
 };
 $('cbWeekBtn').onclick = () => {
   if (!isSunday() || S.cbWeekDay === dk(Date.now())) return;
   const wk = Math.floor((S.cbWeek || 0) * CB_WEEK * 100) / 100; if (wk < .01) return;
-  S.cbWeek = 0; S.cbWeekDay = dk(Date.now()); S.bal = r6(S.bal + wk); save(); render(true); renderCashback(); haptic('ok'); confetti(); toast('Недельный кешбек: +' + M(wk), 'w');
+  S.cbWeek = 0; S.cbWeekDay = dk(Date.now()); S.bal = r6(S.bal + wk); led('cb', wk); save(); render(true); renderCashback(); haptic('ok'); confetti(); toast('Недельный кешбек: +' + M(wk), 'w');
 };
 document.addEventListener('curchange', () => { if (current === 'bonus') renderCashback() });
 
@@ -3122,7 +3155,7 @@ function renderBonus(){
 }
 $('dailyBtn').onclick = () => {
   const d = dailyState(); if (d.claimed) return;
-  S.streak = d.streak + 1; S.lastDaily = dk(Date.now()); S.bal += DAILY[d.idx];
+  S.streak = d.streak + 1; S.lastDaily = dk(Date.now()); S.bal += DAILY[d.idx]; led('daily', DAILY[d.idx]);
   save(); render(true); renderBonus(); haptic('ok'); confetti(); toast('+' + fmt(DAILY[d.idx]) + ' ' + cn() + '!', 'w');
 };
 const TASKS = [
@@ -3144,7 +3177,7 @@ function renderTasks(){
 $('tasks').addEventListener('click', e => {
   const id = e.target.dataset.task; if (!id) return; const t = TASKS.find(x => x.id === id);
   if (S.tasks[id] || t.v() < t.goal) return;
-  S.tasks[id] = 1; S.bal += t.r; save(); render(true); renderTasks(); haptic('ok'); confetti(); toast('Задание выполнено: +' + fmt(t.r), 'w'); taskBadge();
+  S.tasks[id] = 1; S.bal += t.r; led('task', t.r); save(); render(true); renderTasks(); haptic('ok'); confetti(); toast('Задание выполнено: +' + fmt(t.r), 'w'); taskBadge();
 });
 function taskBadge(){}
 // промокоды: КОД → сумма в гривнах; каждый код можно активировать один раз
@@ -3155,7 +3188,7 @@ $('promoBtn').onclick = () => {
   if (!PROMOS[c]){ toast('Такого промокода нет', 'l'); haptic('err'); return }
   if (S.promo[c]){ toast('Этот промокод уже использован', 'l'); haptic('err'); return }
   const amt = UAH(PROMOS[c]);
-  S.promo[c] = 1; S.bal = r6(S.bal + amt); save(); render(true); $('promoIn').value = ''; $('promoIn').blur(); haptic('ok'); confetti(); toast('Промокод активирован: +' + M(amt), 'w');
+  S.promo[c] = 1; S.bal = r6(S.bal + amt); led('promo', amt); save(); render(true); $('promoIn').value = ''; $('promoIn').blur(); haptic('ok'); confetti(); toast('Промокод активирован: +' + M(amt), 'w');
 };
 $('promoIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('promoBtn').click() });
 
@@ -3340,7 +3373,7 @@ const bj = (() => {
       $('bjHit').disabled = $('bjStand').disabled = false;
     }
   }
-  function extra(amount){ S.bal = r6(S.bal - amount); S.wagered = r6(S.wagered + amount); total += amount; save(); renderBal() }
+  function extra(amount){ S.bal = r6(S.bal - amount); led('g_bj', -amount); S.wagered = r6(S.wagered + amount); total += amount; save(); renderBal() }
   const renderBal = () => showBal();
   function deal(){
     baseBet = bets.bj.get(); if (!take(baseBet, 'bj')) return;
@@ -4436,6 +4469,70 @@ const poop = (() => {
   return { resize, lanes: () => lanes, DIFF };
 })();
 
+/* ---------- отметка о заходе: сервер знает, кто играл, и получает сводку по балансу для разбора выплат ---------- */
+let visitAt = 0;
+async function visitPing(force){
+  if (!tgInit() || document.hidden && !force || Date.now() - visitAt < (force ? 2e4 : 17e4)) return; visitAt = Date.now();
+  const inv = (S.inv || []).reduce((a, it) => a + invVal(it), 0);
+  try{ await api('/api/visit', { stats: { bal: S.bal, inv, played: S.played, won: S.won, wag: S.wagered, best: S.best, promo: Object.keys(S.promo || {}), led: S.led, hist: S.hist } }) }catch(e){}
+}
+setInterval(visitPing, 3e4);
+document.addEventListener('visibilitychange', () => visitPing(true));
+
+/* ---------- список игроков (админ). Доступ проверяет сервер, здесь только показ ---------- */
+const plist = (() => {
+  const box = $('plBox'), SRC = { dep: 'Пополнения', promo: 'Промокоды', tree: 'Подарки с ёлки', cb: 'Кешбек', inv: 'Продажа подарков', pack: 'Бесплатные пакеты', daily: 'Ежедневный бонус', task: 'Задания', admin: 'Начислено в админке', wd: 'Выводы' };
+  const ST = { pending: 'ждёт', paid: 'выплачен', rejected: 'отклонён' };
+  let sort = 'last', q = '', off = 0, rows = [], sum = null, more = false, seq = 0, qT = 0, now = Date.now();
+  const $$ = v => (v < 0 ? '−' : '') + Math.abs(v).toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: Math.abs(v) < 1 && v ? 4 : 2 }) + ' $', sg = v => (v > 0 ? '+' : '') + $$(v);
+  const when = t => { if (!t) return '—'; const s = (now - t) / 1000; return s < 300 ? 'сейчас' : s < 3600 ? Math.round(s / 60) + ' мин назад' : s < 86400 ? Math.round(s / 3600) + ' ч назад' : new Date(t).toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: '2-digit' }) };
+  const full = t => t ? new Date(t).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—';
+  const who = p => p.username ? '@' + esc(p.username) : esc(p.name || 'ID ' + p.user_id), real = p => [p.usdt > 0 ? $$(p.usdt) : '', p.stars > 0 ? num(p.stars) + ' ⭐' : ''].filter(Boolean).join(' + ');
+  const err = e => `<div class="plmsg">${e === 'forbidden' ? 'Сервер не признал тебя админом' : 'Список не загрузился. Проверь, что новый worker.js вставлен в Cloudflare'}</div>`;
+  function draw(){
+    $('plSum').innerHTML = sum ? [[sum.total, 'всего'], [sum.online, 'онлайн'], [sum.today, 'сегодня'], [sum.fresh, 'новых'], [sum.payers, 'пополняли']].map(x => `<div><b>${num(x[0])}</b><small>${x[1]}</small></div>`).join('') : '';
+    box.innerHTML = rows.map(p => `<button class="plr" data-id="${p.user_id}"><i class="${now - p.last_seen < 3e5 && p.visits ? 'on' : ''}">${esc([...(p.name || p.username || '?')][0].toUpperCase())}</i><span><b>${who(p)}</b><small>${p.username ? esc(p.name) + ' · ' : ''}${when(p.last_seen)}</small></span><em><b class="${real(p) ? 'w' : ''}">${real(p) || 'не пополнял'}</b><small>баланс ${p.bal == null ? '—' : $$(p.bal)}</small></em></button>`).join('') + (more ? '<button class="ghostbtn plmore" id="plMore">Показать ещё</button>' : '') || '<div class="plmsg">Никого не нашлось</div>';
+  }
+  async function load(add){
+    const my = ++seq; if (!add){ off = 0; rows = []; box.innerHTML = '<div class="plmsg">Загружаю…</div>' }
+    try{ const r = await api('/api/admin/players', { q, sort, off, day: new Date().setHours(0, 0, 0, 0) }); if (my !== seq) return; if (!r.ok) throw r.error; now = r.now; rows = rows.concat(r.list); off = rows.length; sum = r.sum; more = r.more; draw() }
+    catch(e){ if (my === seq) box.innerHTML = err(e) }
+  }
+  const line = (a, b, c = '') => `<div class="pll"><span>${a}</span><b class="${c}">${b}</b></div>`, sec = (t, h) => h ? `<h4>${t}</h4>${h}` : '';
+  async function one(id){
+    const my = ++seq; $('plMain').hidden = true; $('plOne').hidden = false; $('plOneB').innerHTML = '<div class="plmsg">Загружаю…</div>'; $('sh-players').querySelector('.body').scrollTop = 0;
+    let r; try{ r = await api('/api/admin/player', { id }); if (!r.ok) throw r.error }catch(e){ if (my === seq) $('plOneB').innerHTML = err(e); return } if (my !== seq) return;
+    now = r.now; const p = r.p, s = p.stats, L = s && s.led && s.led.t ? s.led : null, dep = real(r.sum), warn = []; let src = '';
+    if (s){
+      const inn = L ? Object.entries(L.i) : [], tot = inn.reduce((a, x) => a + x[1], 0), gap = L ? s.bal - L.s - tot : 0;
+      if (L){
+        src = (L.s > 0 ? line('Уже было, когда начался учёт ' + full(L.t), $$(L.s)) : '') + inn.sort((a, b) => b[1] - a[1]).map(([k, v]) => line(k.startsWith('g_') ? 'Игра: ' + ((GAMES[k.slice(2)] || [])[1] || esc(k.slice(2))) : SRC[k] || esc(k), sg(v), v > 0 ? 'w' : 'l')).join('') + (Math.abs(gap) > .02 ? line('Без объяснения', sg(gap), 'l') : '') + line('<b>Баланс сейчас</b>', $$(s.bal));
+        if (gap > .02) warn.push('На балансе есть ' + $$(gap) + ', у которых нет источника. Похоже, баланс меняли вручную.');
+        if ((L.i.dep || 0) > .02 && !r.payments.length) warn.push('Телефон сообщает о пополнении, а на сервере платежей нет.');
+        if ((L.i.admin || 0) > 0 && !ADMIN_IDS.includes(p.user_id)) warn.push('Есть начисление из админки, хотя это не админ.');
+        if (L.s > 1) warn.push('До начала учёта на балансе уже было ' + $$(L.s) + '. Откуда они, смотри по ставкам ниже.');
+      }
+      if (!dep && s.bal + s.inv > 5 && !ADMIN_IDS.includes(p.user_id)) warn.push('Не пополнял через сервер, но на балансе и в подарках ' + $$(s.bal + s.inv) + '.');
+    }
+    $('plOneB').innerHTML = `<div class="plh"><b>${who(p)}</b>${p.username && p.name ? `<small>${esc(p.name)}</small>` : ''}${p.user_id === (user && user.id) ? '<small>Это ты</small>' : ''}<small>ID ${p.user_id}</small></div>
+      <div class="plbtn">${p.username ? `<button class="ghostbtn" data-tgu="${esc(p.username)}">Открыть в Telegram</button>` : ''}<button class="ghostbtn" data-cp="${p.user_id}">Скопировать ID</button></div>
+      ${warn.map(w => `<div class="plwarn">⚠️ ${w}</div>`).join('')}
+      <h4>Точно, по данным сервера</h4>${line('Пополнил', dep || 'ничего', dep ? 'w' : '')}${line('Первый раз замечен', full(p.first_seen))}${line('Последний раз', when(p.last_seen))}${p.visits ? line('Заходов', num(p.visits)) : ''}
+      ${s ? `<h4>Со слов телефона игрока</h4><p class="plnote">Эти данные можно подделать. Для выплат верь платежам сервера.</p>${line('Баланс', $$(s.bal))}${s.inv ? line('Подарки в инвентаре', $$(s.inv)) : ''}${line('Сыграно раундов', num(s.played))}${line('Поставлено всего', $$(s.wag))}${line('Самый крупный выигрыш', $$(s.best))}${s.promo.length ? line('Промокоды', esc(s.promo.join(', '))) : ''}` : '<div class="plmsg">Сводки пока нет: она придёт, когда игрок откроет новую версию приложения</div>'}
+      ${sec('Откуда деньги', src)}
+      ${sec('Пополнения', r.payments.map(x => line((x.kind === 'refund' ? 'Возврат вывода' : x.kind === 'crypto' ? 'CryptoBot' : 'Звёзды') + ' · ' + full(x.created), (x.stars ? num(x.stars) + ' ⭐' : $$(x.usdt)) + (x.credited ? '' : ' (не забрал)'), 'w')).join(''))}
+      ${sec('Выводы', r.withdrawals.map(x => line('#' + x.id + ' · ' + full(x.created) + ' · ' + (ST[x.status] || esc(x.status)), $$(x.usdt))).join(''))}
+      ${s && s.hist.length ? sec('Последние ставки', s.hist.map(h => line(((GAMES[h.g] || [])[1] || esc(h.g)) + ' · ' + full(h.t) + ' · ставка ' + $$(h.b), sg(h.w - h.b), h.w > h.b ? 'w' : 'l')).join('')) : sec('Выигрыши из ленты LIVE', r.wins.map(h => line(((GAMES[h.game] || [])[1] || esc(h.game)) + ' · ' + full(h.created) + ' · ставка ' + $$(h.bet), sg(h.win - h.bet), 'w')).join(''))}`;
+  }
+  const back = () => { seq++; $('plOne').hidden = true; $('plMain').hidden = false };
+  box.onclick = e => { const b = e.target.closest('[data-id]'); if (b){ haptic('light'); one(+b.dataset.id) } else if (e.target.id === 'plMore'){ e.target.disabled = true; load(true) } };
+  $('plBack').onclick = () => { back(); if (!rows.length) load() };
+  $('plOneB').onclick = e => { const a = e.target.closest('[data-tgu]'), c = e.target.closest('[data-cp]'); if (c) copyText(c.dataset.cp); if (a){ const u = 'https://t.me/' + a.dataset.tgu; tg && tg.openTelegramLink ? tg.openTelegramLink(u) : window.open(u, '_blank', 'noopener') } };
+  $('plSort').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; sort = b.dataset.s; [...$('plSort').children].forEach(k => k.classList.toggle('on', k === b)); haptic('tick'); load() };
+  $('plQ').oninput = () => { clearTimeout(qT); qT = setTimeout(() => { q = $('plQ').value.trim(); load() }, 350) };
+  return { open(){ back(); load() } };
+})();
+
 /* ---------- admin (only for the owner's Telegram account) ---------- */
 (() => {
   if (!isAdmin()) return;
@@ -4444,11 +4541,11 @@ const poop = (() => {
   upd(); document.addEventListener('curchange', upd);
   $('adminCard').addEventListener('click', e => {
     const b = e.target.closest('[data-ad]'); if (!b) return;
-    const a = b.dataset.ad, v = parseFloat(String($('adAmt').value).replace(',', '.')), base = v > 0 ? v / rate() : 0;
+    const a = b.dataset.ad, v = parseFloat(String($('adAmt').value).replace(',', '.')), base = v > 0 ? v / rate() : 0, was = S.bal;
     if (a === 'q') S.bal = r6(S.bal + +b.dataset.v);
     else if (a === 'timers'){ S.packs = {}; S.freeCase = 0; caseBadgeUpd(); toast('Таймеры сброшены', 'w'); save(); return }
     else { if (!(v >= 0) || isNaN(v)){ toast('Введи сумму', 'l'); return } if (a === 'add') S.bal = r6(S.bal + base); if (a === 'sub') S.bal = Math.max(0, r6(S.bal - base)); if (a === 'set') S.bal = r6(base) }
-    save(); render(true); haptic('ok'); toast('Баланс: ' + M(S.bal), 'w');
+    led('admin', r6(S.bal - was)); save(); render(true); haptic('ok'); toast('Баланс: ' + M(S.bal), 'w');
   });
 })();
 
@@ -5110,7 +5207,7 @@ setTimeout(() => starsClaim(1), 1500);
 if (tg && ['tdesktop','macos'].includes(tg.platform) && tg.requestFullscreen && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0')){
   try{ tg.requestFullscreen() }catch(e){}
 }
-load(() => { migrate(); setCur(S.cur); renderTicker(); livePull(); caseBadgeUpd(); loadRates(); snow.toggle(); vault.recover(); fish.recover(); puki.recover() });
+load(() => { migrate(); ledInit(); setCur(S.cur); renderTicker(); livePull(); caseBadgeUpd(); loadRates(); snow.toggle(); vault.recover(); fish.recover(); puki.recover(); visitPing(true) });
 setInterval(() => { caseBadgeUpd(); if (sheet === 'wallet') renderPacks(); if (current === 'cases') renderCases(); if (current === 'bonus' && !game) renderBonus(); if (sheet === 'case' && caseCur) caseBtn() }, 30000);
 </script>
 </body>

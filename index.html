@@ -1337,7 +1337,7 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
       <button class="ghostbtn" data-ad="timers" style="width:100%;margin-top:8px">Сбросить таймеры пакетов и кейса</button>
     </div>
     <div class="glass card pmenu">
-      <a class="mi or" id="supBtn" href="https://t.me/qqmadethat" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 14h2.500v6H6a2 2 0 0 1-2-2zM20 14h-2.500v6H18a2 2 0 0 0 2-2zM18 20c0 1.200-1.500 2-4 2h-1"/></svg></i><span>Поддержка</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a class="mi or" id="supBtn" href="https://t.me/PukiUpSupportBOT" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 14h2.500v6H6a2 2 0 0 1-2-2zM20 14h-2.500v6H18a2 2 0 0 0 2-2zM18 20c0 1.200-1.500 2-4 2h-1"/></svg></i><span>Поддержка</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
       <button class="mi bl" data-sheet="faq"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.600 2.200c-.8.4-1.100.9-1.100 1.800M12 16.800v.1"/></svg></i><span>Частые вопросы</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <button class="mi" data-sheet="terms"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></svg></i><span>Правила</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <button class="mi gr" data-sheet="fair"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6zM8.800 12l2.300 2.300 4.200-4.300"/></svg></i><span>Честная игра</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -3217,7 +3217,7 @@ function renderTopWin(){
 function histShow(on){ $('histList').hidden = !on; $('histBtn').setAttribute('aria-expanded', on) }
 $('histBtn').onclick = () => { histShow($('histList').hidden); haptic('light') };
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => closeSheet());
-$('supBtn').addEventListener('click', e => { if (tg && tg.openTelegramLink){ e.preventDefault(); tg.openTelegramLink('https://t.me/qqmadethat') } haptic('light') });
+$('supBtn').addEventListener('click', e => { if (tg && tg.openTelegramLink){ e.preventDefault(); tg.openTelegramLink('https://t.me/PukiUpSupportBOT') } haptic('light') });
 // «Честная игра»: средняя отдача. У кейсов считается из их цен и шансов, у остальных игр — из математики самой игры
 function fairList(){
   const ret = c => c.prizes.reduce((s, p, i) => s + p * c.w[i], 0) / c.w.reduce((a, b) => a + b, 0) / c.price;

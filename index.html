@@ -3758,7 +3758,7 @@ if (user){ $('pName').textContent = [user.first_name, user.last_name].filter(Boo
 $('pIdV').textContent = profileId(); $('pId').hidden = false;
 $('pId').onclick = () => copyText(profileId());
 // Telegram ID админов: им видна админка и тестовый экран оплаты
-const ADMIN_IDS = [8093852227];
+const ADMIN_IDS = [8093852227, 1756523081]; // 1756523081 — @qqwentyone, второй создатель
 const isAdmin = () => !!(user && ADMIN_IDS.includes(user.id));
 // самый крупный выигрыш (чистыми, без ставки) и игра, где он был. Рекорды до этой версии хранились без игры — ищем её в истории
 function renderTopWin(){

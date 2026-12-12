@@ -1571,6 +1571,40 @@ html,body{background:#000;font-family:var(--ui)}
 .upshopx[hidden],.upshopclr[hidden]{display:none}
 .upshop-hint{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .upshopclr{background:none;border:0;color:var(--lime,#7DFF2E);font-weight:800;font-size:12px;padding:0;flex:none}
+
+/* ===== Апгрейд: два окна ===== */
+#g-up #upBtn{margin:0 0 12px}
+#upInvUI .uphint{display:none}
+.uppanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.uppane{min-width:0;background:#0b0b0b;border:1.5px solid rgba(255,255,255,.08);border-radius:18px;padding:8px 7px;display:flex;flex-direction:column}
+.upph{display:flex;align-items:center;gap:5px;margin-bottom:7px;min-height:34px}
+.upph b{font-size:12.5px;letter-spacing:-.01em;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.uptab{position:relative;flex:none;width:31px;height:31px;border-radius:10px;background:#1A1A1A;border:1.5px solid rgba(255,255,255,.1);font-size:16px;display:grid;place-items:center;padding:0}
+.uptab .upimg{width:24px!important;height:24px!important;filter:none!important}
+.uptab.on{background:var(--lime,#7DFF2E);border-color:var(--lime,#7DFF2E)}
+.uptab i{position:absolute;top:-6px;right:-6px;font-style:normal;font-size:10px;line-height:15px;min-width:15px;background:#fff;color:#000;border-radius:999px;padding:0 4px;font-weight:900}
+.uptab i:empty{display:none}
+.upsort{margin-left:auto;flex:none;width:32px;height:32px;border-radius:10px;background:#1A1A1A;border:1.5px solid rgba(255,255,255,.1);color:var(--lime,#7DFF2E);font-weight:900;font-size:16px}
+.upfr{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:5px}
+.upfr1{margin-bottom:6px}
+.upfr input,.upfr1 input{width:100%;min-width:0;background:#1A1A1A;border:1.5px solid rgba(255,255,255,.1);border-radius:10px;color:#fff;font:700 13px var(--ui,Inter);padding:8px 9px;outline:0}
+.upfr input:focus,.upfr1 input:focus{border-color:var(--lime,#7DFF2E)}
+#g-up .upmx{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 0 6px}
+#g-up .upmx button{padding:6px 0;font-size:12px;border-radius:9px}
+.uptinfo{font-size:10.5px;color:var(--muted);font-weight:700;margin:0 2px 4px;min-height:13px}
+#g-up .upshop-hint{font-size:10.5px;margin:0 2px 4px;min-height:13px}
+#g-up #upInvItems,#g-up #upInvTargets,#g-up #upShopList{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:min(470px,60vh);padding:2px 1px 4px;flex:1}
+@media(min-width:560px){#g-up #upInvItems,#g-up #upInvTargets,#g-up #upShopList{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#g-up .uppane .upgift{padding:6px 4px 6px;border-radius:14px}
+#g-up .uppane .upgift b{font-size:11px}
+#g-up .uppane .upgift small{font-size:9.5px}
+#g-up .uppane .upq{font-size:10.5px;padding:0 5px}
+#g-up .uppane .upminus{width:21px;height:21px;font-size:14px}
+#g-up .uppane .upinvempty{padding:16px 6px}
+#g-up .uppane .upshopbtn{margin-top:8px;padding:9px 6px;font-size:12.5px}
+#g-up #upShopBuy{margin-top:6px;padding:11px 6px;font-size:12.5px}
+#g-up #upInvItems[hidden],#g-up .upshopbox[hidden]{display:none}
+.upshopbox{display:flex;flex-direction:column;min-height:0}
 </style>
 </head>
 <body>
@@ -1915,25 +1949,33 @@ html,body{background:#000;font-family:var(--ui)}
     <div class="wheel-c" id="upCenter"><b id="upChance">50.00%</b><small>шанс на апгрейд</small></div>
     <div class="upres" id="upRes"></div>
   </div>
+  <button class="gbtn cta" id="upBtn">Апгрейд</button>
   <div class="uphist" id="upHist"><span class="muted" style="font-size:12px">Тут появятся твои апгрейды</span></div>
   <div class="panel glass">
     <div class="uptabs" id="upMode"><button data-mode="mult" class="on"><i>💰</i><span>Деньги</span><small>ставка ×N</small></button><button data-mode="inv"><i>🎒</i><span>Инвентарь</span><small>подарок ↑</small></button></div>
     <div id="upBetBox"><div class="lbl"><span>Сумма ставки</span></div><div class="bet" data-bet="up"></div></div>
     <div id="upInvUI" hidden>
-      <div class="lbl"><span>1. Что ставишь <i class="upcnt" id="upInvCnt"></i></span><span id="upInvHint"></span></div>
-      <div class="upinv" id="upInvItems"></div>
-      <button class="upshopbtn" id="upShopT" hidden>🛒 Купить ещё подарок</button>
-      <div class="upshop" id="upShop" hidden>
-        <div class="upshop-h"><b>🛒 Магазин подарков</b><small id="upShopBal"></small><button class="upshopx" id="upShopX" hidden aria-label="Закрыть">✕</button></div>
-        <label class="upshop-s"><i>🔍</i><input id="upShopQ" type="text" autocomplete="off" placeholder="Сумма (например 100) или название"><span id="upShopCur"></span></label>
-        <div class="upshop-hint"><span id="upShopHint"></span><button class="upshopclr" id="upShopClr" hidden>Очистить</button></div>
-        <div class="upgifts" id="upShopList"></div>
-        <button class="gbtn" id="upShopBuy" disabled>Выбери подарки</button>
+      <div class="uphint" id="upInvHint"></div>
+      <div class="uppanes">
+        <section class="uppane" id="upLeft">
+          <div class="upph"><button class="uptab" data-lt="inv" aria-label="Инвентарь"><span id="upTabInv">🎒</span><i id="upInvCnt"></i></button><button class="uptab" data-lt="shop" aria-label="Магазин">🛒</button><b id="upLTitle">Подарки</b></div>
+          <div class="upgifts" id="upInvItems"></div>
+          <div class="upshopbox" id="upShop" hidden>
+            <div class="upfr1"><input id="upShopQ" type="text" autocomplete="off" placeholder="Сумма или название"></div>
+            <div class="upshop-hint"><span id="upShopHint"></span><button class="upshopclr" id="upShopClr" hidden>Очистить</button></div>
+            <div class="upgifts" id="upShopList"></div>
+            <button class="gbtn" id="upShopBuy" disabled>Выбери подарки</button>
+          </div>
+        </section>
+        <section class="uppane" id="upRight">
+          <div class="upph"><b>Улучшить до</b><button class="upsort" id="upSort" aria-label="Сортировка по цене">↑</button></div>
+          <div class="upfr"><input id="upFrom" type="text" inputmode="decimal" autocomplete="off" placeholder="от"><input id="upTo" type="text" inputmode="decimal" autocomplete="off" placeholder="до"></div>
+          <div class="upfr1"><input id="upTgtQ" type="text" autocomplete="off" placeholder="Название"></div>
+          <div class="upmx" id="upMx"><button data-x="1.5">×1.5</button><button data-x="2">×2</button><button data-x="3">×3</button><button data-x="5">×5</button><button data-x="10">×10</button><button data-x="25">×25</button></div>
+          <div class="uptinfo" id="upTgtInfo"></div>
+          <div class="upgifts" id="upInvTargets"></div>
+        </section>
       </div>
-      <div class="lbl" style="margin-top:14px"><span>2. Что хочешь получить</span><span id="upTgtInfo"></span></div>
-      <div class="upmx" id="upMx"><button data-x="1.5">×1.5</button><button data-x="2">×2</button><button data-x="3">×3</button><button data-x="5">×5</button><button data-x="10">×10</button><button data-x="25">×25</button></div>
-      <label class="upshop-s upsrch"><i>🔍</i><input id="upTgtQ" type="text" autocomplete="off" placeholder="Найти цель по названию"></label>
-      <div class="upgifts" id="upInvTargets"></div>
     </div>
     <div id="upMultUI">
       <div class="lbl" style="margin-top:14px"><span>Шанс на победу</span><b id="upChanceL">50%</b></div>
@@ -1942,7 +1984,6 @@ html,body{background:#000;font-family:var(--ui)}
       <div class="upquick" id="upQuick"><button data-m="1.5"><b>×1.5</b><small>63%</small></button><button data-m="2"><b>×2</b><small>47%</small></button><button data-m="5"><b>×5</b><small>19%</small></button><button data-m="10"><b>×10</b><small>9%</small></button><button data-c="75"><b>×1.25</b><small>75%</small></button></div>
     </div>
     <div id="upGiftUI" hidden><span id="upGiftHint"></span><div id="upGifts"></div></div>
-    <button class="gbtn cta" id="upBtn">Апгрейд</button>
   </div>
 </div></section>
 
@@ -4631,28 +4672,35 @@ const upg = (() => {
   $('upDial').setAttribute('href', UP_IMG.dial); $('upPtrI').setAttribute('href', UP_IMG.pointer);
   $('upMode').querySelector('[data-mode=mult] i').innerHTML = UPI('bag'); $('upMode').querySelector('[data-mode=inv] i').innerHTML = UPI('gift');
   // магазин: если подарков нет — можно купить любой из каталога за баланс; поиск по сумме или названию
-  let shopOpen = false, cart = {}; // корзина магазина: номер подарка -> сколько штук
+  let leftTab = '', cart = {}; // leftTab: '' — само решает (пусто в инвентаре → магазин)
+  const hasInv = () => (S.inv || []).some(invCase), curLeft = () => leftTab || (hasInv() ? 'inv' : 'shop');
   const cartN = () => Object.values(cart).reduce((s, n) => s + n, 0), cartSum = () => r6(Object.entries(cart).reduce((s, [i, n]) => s + GIFTS.prizes[i] * n, 0));
+  $('upTabInv').innerHTML = UPI('gift');
+  function renderLeft(){
+    const lt = curLeft(); $('upInvItems').hidden = lt !== 'inv'; $('upShop').hidden = lt !== 'shop';
+    $('upLTitle').textContent = lt === 'inv' ? 'Подарки' : 'Магазин';
+    document.querySelectorAll('#upLeft [data-lt]').forEach(b => b.classList.toggle('on', b.dataset.lt === lt));
+    if (lt === 'shop') renderShop();
+  }
   function renderShop(){
-    const has = (S.inv || []).some(invCase), box = $('upShop'), c = GIFTS, sym = (CUR[S.cur] || CUR.usdt).s;
-    $('upShopT').hidden = !has || shopOpen; box.hidden = has && !shopOpen; $('upShopX').hidden = !has; if (box.hidden) return;
-    $('upShopBal').textContent = 'Баланс: ' + fmt(S.bal) + ' ' + sym; $('upShopCur').textContent = sym;
+    if (curLeft() !== 'shop') return;
+    const c = GIFTS, sym = (CUR[S.cur] || CUR.usdt).s;
     const q = $('upShopQ').value.trim(), num = parseFloat(q.replace(/\s/g, '').replace(',', '.'));
     let list = c.items.map((d, i) => i), hint;
     if (q && /^[\d\s.,]+$/.test(q) && num > 0){ const u = num / (RATES[S.cur] || 1);
-      list.sort((a, b) => Math.abs(c.prizes[a] - u) - Math.abs(c.prizes[b] - u)); list = list.slice(0, 30); hint = 'Ближе всего к ' + q + ' ' + sym }
-    else if (q){ const s = q.toLowerCase(); list = list.filter(i => c.items[i].n.toLowerCase().includes(s)).sort((a, b) => c.prizes[a] - c.prizes[b]); hint = list.length ? 'Найдено: ' + list.length : 'Ничего не нашлось' }
-    else { list.sort((a, b) => c.prizes[a] - c.prizes[b]); hint = 'Нажми на подарок — он в корзине, ещё раз — +1 шт.' }
+      list.sort((a, b) => Math.abs(c.prizes[a] - u) - Math.abs(c.prizes[b] - u)); list = list.slice(0, 30); hint = 'около ' + q + ' ' + sym }
+    else if (q){ const s = q.toLowerCase(); list = list.filter(i => c.items[i].n.toLowerCase().includes(s)).sort((a, b) => c.prizes[a] - c.prizes[b]); hint = list.length ? 'найдено ' + list.length : 'ничего нет' }
+    else { list.sort((a, b) => c.prizes[a] - c.prizes[b]); hint = 'баланс ' + fmt(S.bal) + ' ' + sym }
     const n = cartN(), sum = cartSum();
-    $('upShopHint').textContent = n ? 'В корзине ' + n + ' шт. · ' + fmt(sum) + ' ' + sym : hint; $('upShopClr').hidden = !n;
-    $('upShopList').innerHTML = list.map(i => { const d = c.items[i], k = cart[i] || 0;
-      return `<button class="upgift ${k ? 'on' : ''} ${c.prizes[i] > S.bal + 1e-9 ? 'off' : ''}" data-si="${i}" style="--rc:${RC[tierOf(c, i)]}">${k ? `<em class="upq">×${k}</em><u class="upminus" data-sm="${i}">−</u>` : ''}<img src="${NFTIMG[d.img]}" alt="" loading="lazy"><b>${fmt(c.prizes[i])} ${sym}</b><small>${d.n}</small></button>` }).join('');
+    $('upShopHint').textContent = n ? n + ' шт. · ' + fmt(sum) + ' ' + sym : hint; $('upShopClr').hidden = !n;
+    $('upShopList').innerHTML = list.length ? list.map(i => { const d = c.items[i], k = cart[i] || 0;
+      return `<button class="upgift ${k ? 'on' : ''} ${c.prizes[i] > S.bal + 1e-9 ? 'off' : ''}" data-si="${i}" style="--rc:${RC[tierOf(c, i)]}">${k ? `<em class="upq">×${k}</em><u class="upminus" data-sm="${i}">−</u>` : ''}<img src="${NFTIMG[d.img]}" alt="" loading="lazy"><b>${fmt(c.prizes[i])} ${sym}</b><small>${d.n}</small></button>` }).join('')
+      : '<div class="upinvempty">Ничего не нашлось</div>';
     const btn = $('upShopBuy'); btn.disabled = spinning || !n || sum > S.bal + 1e-9;
-    btn.textContent = !n ? 'Выбери подарки' : sum > S.bal + 1e-9 ? 'Не хватает ' + fmt(sum - S.bal) + ' ' + sym : 'Купить ' + n + ' шт. за ' + fmt(sum) + ' ' + sym;
+    btn.textContent = !n ? 'Выбери подарки' : sum > S.bal + 1e-9 ? 'Не хватает ' + fmt(sum - S.bal) + ' ' + sym : 'Купить ' + n + ' шт. · ' + fmt(sum) + ' ' + sym;
   }
+  document.querySelectorAll('#upLeft [data-lt]').forEach(b => b.onclick = () => { if (spinning) return; leftTab = b.dataset.lt; renderLeft(); haptic('tick') });
   $('upShopQ').addEventListener('input', renderShop);
-  $('upShopT').onclick = () => { if (spinning) return; shopOpen = true; renderShop(); haptic('tick') };
-  $('upShopX').onclick = () => { shopOpen = false; renderShop(); haptic('tick') };
   $('upShopClr').onclick = () => { cart = {}; renderShop(); haptic('tick') };
   $('upShopList').onclick = e => { if (spinning) return; const m = e.target.closest('[data-sm]');
     if (m){ const i = +m.dataset.sm; if (--cart[i] <= 0) delete cart[i] }
@@ -4663,8 +4711,8 @@ const upg = (() => {
     if (sum > S.bal + 1e-9){ toast('Не хватает средств на балансе', 'l'); haptic('err'); return }
     S.bal = Math.max(0, r6(S.bal - sum)); led('shop', -sum);
     const names = []; Object.entries(cart).forEach(([i, k]) => { for (let j = 0; j < k; j++) invAdd(GIFTS.id, +i); names.push(GIFTS.items[i].n) });
-    invId = S.inv[0].id; invTgt = -1; cart = {}; shopOpen = false; $('upShopQ').value = '';
-    save(); render(); haptic('ok'); toast(n > 1 ? '🎁 Куплено подарков: ' + n + '. Выбери, что ставишь, и цель' : '🎁 Куплен «' + names[0] + '». Теперь выбери цель', 'w');
+    invId = S.inv[0].id; cart = {}; leftTab = 'inv'; $('upShopQ').value = '';
+    save(); render(); haptic('ok'); toast(n > 1 ? '🎁 Куплено подарков: ' + n : '🎁 Куплен «' + names[0] + '»', 'w');
     clearRes(); wheel.className = 'wheel'; upd() };
   $('ticks').innerHTML = Array.from({ length: 72 }, (_, i) => { const a = i / 72 * Math.PI * 2, r1 = 116, r2 = i % 6 ? 121 : 126;
     return `<line x1="${130 + Math.sin(a) * r1}" y1="${130 - Math.cos(a) * r1}" x2="${130 + Math.sin(a) * r2}" y2="${130 - Math.cos(a) * r2}" stroke="rgba(255,255,255,${i % 6 ? .18 : .4})" stroke-width="${i % 6 ? 1 : 2}"/>` }).join('');
@@ -4699,32 +4747,37 @@ const upg = (() => {
   // апгрейд подарка из инвентаря: ставка — сам подарок, цель — более дорогой подарок
   let invId = null, invTgt = -1;
   const invItem = () => (S.inv || []).find(x => x.id === invId && invCase(x));
-  let tgtQ = '', mxOn = 0;
+  let tgtQ = '', mxOn = 0, sortUp = true;
   const reach = (stake, i) => { const ch = RTP * stake / gcase().prizes[i]; return ch >= MINC && ch <= MAXC };
+  const numIn = id => { const v = parseFloat($(id).value.replace(/\s/g, '').replace(',', '.')); return v > 0 ? v / (RATES[S.cur] || 1) : 0 };
   function renderInvUp(){
     const items = (S.inv || []).filter(invCase).sort((a, b) => invVal(b) - invVal(a)), sym = (CUR[S.cur] || CUR.usdt).s, it = invItem(), stake = it ? invVal(it) : 0, c = gcase();
-    $('upInvCnt').textContent = items.length ? items.length + ' шт.' : '';
+    $('upInvCnt').textContent = items.length || '';
     $('upInvItems').innerHTML = items.length ? items.map(x => { const d = invCase(x).items[x.i];
       return `<button class="upgift ${x.id === invId ? 'on' : ''}" data-ii="${x.id}" style="--rc:${RC[tierOf(invCase(x), x.i)]}"><img src="${NFTIMG[d.img]}" alt="" loading="lazy"><b>${fmt(invVal(x))} ${sym}</b><small>${d.n}</small></button>` }).join('')
-      : '<div class="upinvempty">В инвентаре пусто 🎁<br>Купи подарки в магазине ниже или выиграй в кейсе <b>NFT БУМ</b></div>';
-    renderShop();
-    // цели: только те, до которых можно дотянуться, от дешёвых к дорогим; выбранная стоит первой
-    const q = tgtQ.toLowerCase();
-    const list = c.items.map((d, i) => i).filter(i => (!it || reach(stake, i) || i === invTgt) && (!q || c.items[i].n.toLowerCase().includes(q)))
-      .sort((a, b) => (b === invTgt) - (a === invTgt) || c.prizes[a] - c.prizes[b]);
-    $('upTgtInfo').textContent = !it ? 'сначала выбери ставку' : list.length ? 'доступно ' + list.length : '';
+      : '<div class="upinvempty">Пусто 🎁<br><button class="upshopbtn" data-goshop>🛒 В магазин</button></div>';
+    renderLeft();
+    const q = tgtQ.toLowerCase(), lo = numIn('upFrom'), hi = numIn('upTo');
+    const list = c.items.map((d, i) => i).filter(i => (!it || reach(stake, i) || i === invTgt) && (!q || c.items[i].n.toLowerCase().includes(q))
+        && (!lo || c.prizes[i] >= lo - 1e-9 || i === invTgt) && (!hi || c.prizes[i] <= hi + 1e-9 || i === invTgt))
+      .sort((a, b) => (b === invTgt) - (a === invTgt) || (sortUp ? 1 : -1) * (c.prizes[a] - c.prizes[b]));
+    $('upTgtInfo').textContent = !it ? 'выбери подарок слева' : list.length ? 'доступно ' + list.length : '';
+    $('upSort').textContent = sortUp ? '↑' : '↓';
     [...$('upMx').children].forEach(b => { b.disabled = !it || spinning; b.classList.toggle('on', !!it && invTgt >= 0 && +b.dataset.x === mxOn) });
     $('upInvTargets').innerHTML = list.length ? list.map(i => { const d = c.items[i], ch = RTP * stake / c.prizes[i], ok = it && reach(stake, i);
-      return `<button class="upgift ${i === invTgt ? 'on' : ''} ${it && !ok ? 'off' : ''}" data-it="${i}" style="--rc:${RC[tierOf(c, i)]}"><img src="${NFTIMG[d.img]}" alt="" loading="lazy"><b>${fmt(c.prizes[i])} ${sym}</b><small>${d.n}</small>${!it ? '' : `<small class="upch">${ok ? '×' + (c.prizes[i] / stake).toFixed(2) + ' · ' + (ch * 100).toFixed(ch < .1 ? 1 : 0) + '%' : ch > MAXC ? 'дешевле твоего' : 'слишком дорого'}</small>`}</button>` }).join('')
+      return `<button class="upgift ${i === invTgt ? 'on' : ''} ${it && !ok ? 'off' : ''}" data-it="${i}" style="--rc:${RC[tierOf(c, i)]}"><img src="${NFTIMG[d.img]}" alt="" loading="lazy"><b>${fmt(c.prizes[i])} ${sym}</b><small>${d.n}</small>${!it ? '' : `<small class="upch">${ok ? '×' + (c.prizes[i] / stake).toFixed(2) + ' · ' + (ch * 100).toFixed(ch < .1 ? 1 : 0) + '%' : ch > MAXC ? 'дешевле' : 'дорого'}</small>`}</button>` }).join('')
       : '<div class="upinvempty">Ничего не нашлось</div>';
   }
   $('upTgtQ').addEventListener('input', e => { tgtQ = e.target.value.trim(); renderInvUp() });
+  $('upFrom').addEventListener('input', () => renderInvUp()); $('upTo').addEventListener('input', () => renderInvUp());
+  $('upSort').onclick = () => { sortUp = !sortUp; renderInvUp(); $('upInvTargets').scrollTop = 0; haptic('tick') };
+  $('upInvItems').addEventListener('click', e => { if (e.target.closest('[data-goshop]')){ leftTab = 'shop'; renderLeft(); haptic('tick') } });
   // быстрый выбор цели: подарок, цена которого ближе всего к «ставка × N»
   $('upMx').onclick = e => { const b = e.target.closest('[data-x]'), it = invItem(); if (!b || !it || spinning) return;
     const x = +b.dataset.x, stake = invVal(it), want = stake * x, c = gcase();
     let best = -1, bd = Infinity; c.prizes.forEach((p, i) => { if (!reach(stake, i)) return; const dd = Math.abs(Math.log(p / want)); if (dd < bd){ bd = dd; best = i } });
     if (best < 0){ toast('Нет подарка для такого множителя', 'l'); haptic('err'); return }
-    invTgt = best; mxOn = x; tgtQ = ''; $('upTgtQ').value = ''; clearRes(); wheel.className = 'wheel'; upd(); haptic('tick');
+    invTgt = best; mxOn = x; clearRes(); wheel.className = 'wheel'; upd(); haptic('tick');
     $('upInvTargets').scrollTop = 0 };
   function upd(){
     let bet = bets.up.get();
@@ -4776,7 +4829,6 @@ const upg = (() => {
   $('upInvItems').onclick = e => { const b = e.target.closest('[data-ii]'); if (!b || spinning) return; invId = b.dataset.ii; clearRes(); wheel.className = 'wheel'; upd(); haptic('tick') };
   $('upInvTargets').onclick = e => { const b = e.target.closest('[data-it]'); if (!b || spinning) return; invTgt = +b.dataset.it; mxOn = 0; clearRes(); wheel.className = 'wheel'; upd(); haptic('tick') };
   document.addEventListener('curchange', () => { if (mode === 'gift') renderGifts(); if (mode === 'inv') upd() });
-  $('upShopQ').addEventListener('focus', () => { if (mode === 'inv') renderShop() });
   const betEl = document.querySelector('[data-bet="up"]');
   betEl.addEventListener('input', () => setTimeout(upd)); betEl.addEventListener('click', () => setTimeout(upd));
   function lockUI(on){ bets.up.lock(on); range.disabled = on; [...$('upQuick').children, ...$('upMode').children].forEach(b => b.disabled = on); $('upBtn').disabled = on }
@@ -4786,6 +4838,7 @@ const upg = (() => {
   }
   $('upBtn').onclick = () => {
     if (spinning || !valid) return;
+    if (wheel.getBoundingClientRect().top < 0) wheel.scrollIntoView({ behavior: 'smooth', block: 'center' });
     const invMode = mode === 'inv', stakeIt = invMode ? invItem() : null;
     if (invMode && (!stakeIt || invTgt < 0)) return;
     const bet = invMode ? invVal(stakeIt) : bets.up.get();

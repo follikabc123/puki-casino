@@ -1101,6 +1101,7 @@ input[type=range]{width:100%;accent-color:#9a8cff;height:28px}
 .lwp{position:relative;flex:none;width:56px;height:56px;border-radius:13px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--c) 35%,transparent),transparent 75%),#0b1522}
 .lwp img{width:100%;height:100%;border-radius:13px;object-fit:cover;display:block}
 .lwp img.ct{object-fit:contain;padding:3px}
+.lwp img.tl{object-position:50% 22%}
 .lwp i{display:flex;width:100%;height:100%;align-items:center;justify-content:center;font-style:normal;font-size:28px}
 .lwp em{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);font-style:normal;font-size:10px;font-weight:900;line-height:1;padding:3px 6px;border-radius:99px;white-space:nowrap;color:#07110a;background:var(--c)}
 .lwt{display:block;white-space:nowrap;line-height:1.25}
@@ -2380,9 +2381,17 @@ document.querySelectorAll('.sheet .bd').forEach(b => b.onclick = closeSheet);
 /* ---------- живая лента: выигрыши всех игроков с сервера ---------- */
 let liveRows = null, liveSeen = 0, livePend = null, liveSent = 0, liveT = 0; // liveRows === null — сервер ещё не ответил
 const livePics = {};
-function livePic(g){
+// какой кейс открыли: сервер хранит только ставку, а цены у кейсов разные (бесплатный — 0)
+function liveCase(b){
+  const paid = CASES.filter(k => k.price);
+  return b > 0 && paid.length ? paid.reduce((a, k) => Math.abs(k.price - b) < Math.abs(a.price - b) ? k : a) : CASES.find(k => !k.price);
+}
+function livePic(g, b){
+  if (g === 'case'){ const c = liveCase(b), key = 'case_' + (c ? c.id : ''), src = c && (COVERS[c.id] || NFTIMG[c.img]);
+    return livePics[key] || (livePics[key] = src ? `<img src="${src}" alt="" class="ct">` : `<i>${GAMES.case[0]}</i>`) }
   if (livePics[g]) return livePics[g];
   let h = `<i>${GAMES[g][0]}</i>`;
+  if (CARD_TALL[g]) return livePics[g] = `<img src="${CARD_TALL[g]}" alt="" class="tl">`;
   if (CARD_ART[g]) h = `<img src="${CARD_ART[g]}" alt="">`;
   else if (g === 'case') h = `<img src="${COVERS.gc1}" alt="" class="ct">`;
   else if (g === 'fish') h = `<img src="${FS_IMG.gold}" alt="" class="ct">`;
@@ -2403,7 +2412,7 @@ function renderTicker(){
   const rows = (liveRows && liveRows.length ? liveRows : own).filter(x => GAMES[x.g] && x.w > x.b);
   el.innerHTML = rows.length ? rows.map(x => {
     const c = CARDS.find(k => k.g === x.g), m = x.b > 0 ? x.w / x.b : 0;
-    return `<div class="lw ${c ? c.c : 'l-' + x.g}${liveSeen && x.id > liveSeen ? ' in' : ''}"><span class="lwp">${livePic(x.g)}${m ? `<em>×${m >= 100 ? Math.floor(m) : m.toFixed(2)}</em>` : ''}</span><span class="lwt"><b>+${M(x.w - x.b)}</b><span>${liveEsc(x.n)}</span><small>${GAMES[x.g][1]} · ${liveAgo(x.ago)}</small></span></div>`;
+    return `<div class="lw ${c ? c.c : 'l-' + x.g}${liveSeen && x.id > liveSeen ? ' in' : ''}"><span class="lwp">${livePic(x.g, x.b)}${m ? `<em>×${m >= 100 ? Math.floor(m) : m.toFixed(2)}</em>` : ''}</span><span class="lwt"><b>+${M(x.w - x.b)}</b><span>${liveEsc(x.n)}</span><small>${x.g === 'case' && liveCase(x.b) ? 'Кейс «' + liveCase(x.b).name + '»' : GAMES[x.g][1]} · ${liveAgo(x.ago)}</small></span></div>`;
   }).join('') : '<div class="lwe">Пока тихо. Выиграй первым и попади в ленту 🔥</div>';
   if (liveRows && liveRows.length) liveSeen = Math.max(liveSeen, liveRows[0].id);
 }

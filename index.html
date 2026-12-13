@@ -1620,6 +1620,24 @@ html,body{background:#000;font-family:var(--ui)}
 .ghead .ghart{flex:none;width:48px;height:48px;margin:-6px 0;object-fit:contain;display:block;filter:drop-shadow(0 3px 6px rgba(0,0,0,.7))}
 .ghead.hasart h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .ghead .ghlogo{flex:0 1 auto;min-width:0;margin:0 auto;height:30px;width:auto;object-fit:contain;pointer-events:none;-webkit-user-select:none;user-select:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+
+/* CASE-CLASSES: разделы кейсов */
+#t-cases .csec{scroll-margin-top:130px}
+#t-cases .csec .h{margin:18px 4px 10px}
+#t-cases .csec:first-child .h{margin-top:6px}
+#cchips{top:calc(70px + env(safe-area-inset-top,0px))}
+
+/* DESKTOP-WIDE: большой экран (Telegram на компе) — главная и кейсы на всю ширину, игры и окна остаются по центру */
+@media (min-width:1100px){
+  .app{max-width:1240px;padding-left:28px;padding-right:28px}
+  #t-games .slide{flex:0 0 calc(50% - 5px)}
+  .prow{flex-wrap:wrap;overflow:visible;gap:16px;margin:0;padding:2px 0 8px}
+  .prow .pav,.prow.more .pav{flex:0 0 calc((100% - 80px) / 6)}
+  .pchips{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .cgrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+  .case:hover{transform:translateY(-3px)}
+  #t-bonus>.glass,#t-profile,#t-earn{max-width:760px;margin-left:auto;margin-right:auto}
+}
 </style>
 </head>
 <body>
@@ -1659,7 +1677,8 @@ html,body{background:#000;font-family:var(--ui)}
   <!-- ============ CASES TAB ============ -->
   <section class="tab" id="t-cases">
     <div class="h">Кейсы <small>призы на баланс</small></div>
-    <div class="cgrid" id="caseGrid"></div>
+    <div class="pchips" id="cchips"></div>
+    <div id="caseGrid"></div>
   </section>
 
   <!-- ============ BONUS TAB ============ -->
@@ -3213,14 +3232,33 @@ const prizeCell = (c, i, extra = '') => c.items
   : `<div class="prize" style="--rc:${RC[i]}">${extra ? '' : '<span class="chip"></span>'}${fmt(c.prizes[i])}${extra}</div>`;
 const FREE_CD = 24 * H;
 let caseCur = null, caseBusy = false, subBusy = false;
+/* классы кейсов (цена в USDT): эконом ≤ 20, комфорт ≤ 100, бизнес ≤ 1000, VIP — дороже */
+const CASE_CLASSES = [['eco', 'Эконом класс', 20], ['comf', 'Комфорт класс', 100], ['biz', 'Бизнес класс', 1000], ['vip', 'VIP класс', Infinity]];
+const caseClass = c => CASE_CLASSES.find(k => c.price <= k[2])[0];
 function renderCases(){
-  $('caseGrid').innerHTML = CASES.slice().sort((a, b) => a.price - b.price).map(c => {
+  const card = c => {
     const rest = c.price ? 0 : S.freeCase + FREE_CD - Date.now();
     const cv = COVERS[c.id];
     return `<div class="case glass ${cv ? 'cv' : ''} ${cv && !COVER_TXT.has(c.id) ? 'cvn' : ''}" style="--glow:${c.glow}"><div class="cimg">${cv ? `<img src="${cv}" alt="${c.name}">` : c.img ? `<img src="${NFTIMG[c.img]}" alt="">` : c.e}</div>${cv && COVER_TXT.has(c.id) ? '' : `<b>${c.name}</b>`}
       <button class="gbtn" data-case="${c.id}">${c.price ? `<span class="chip"></span>${fmt(c.price)}` : rest > 0 ? '⏳ ' + left(rest) : 'Бесплатно'}</button></div>`;
-  }).join('');
+  };
+  const all = CASES.slice().sort((a, b) => a.price - b.price);
+  const secs = CASE_CLASSES.map(([k, n]) => [k, n, all.filter(c => caseClass(c) === k)]).filter(s => s[2].length);
+  const word = n => n % 10 === 1 && n % 100 !== 11 ? 'кейс' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'кейса' : 'кейсов';
+  $('caseGrid').innerHTML = secs.map(([k, n, cs]) => `<section class="csec" id="cs-${k}"><div class="h">${n} <small>${cs.length} ${word(cs.length)}</small></div><div class="cgrid">${cs.map(card).join('')}</div></section>`).join('');
+  const ch = $('cchips');
+  if (ch.dataset.n !== String(secs.length)){
+    ch.dataset.n = secs.length;
+    ch.innerHTML = secs.map(([k, n], i) => `<button data-csec="${k}"${i ? '' : ' class="on"'}>${n.replace(' класс', '')}</button>`).join('');
+  }
 }
+$('cchips').addEventListener('click', e => {
+  const b = e.target.closest('[data-csec]'); if (!b) return;
+  $('cchips').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  const s = $('cs-' + b.dataset.csec), tp = document.querySelector('.top');
+  if (s) scrollTo({ top: s.getBoundingClientRect().top + scrollY - (tp ? tp.getBoundingClientRect().height : 0) - 70, behavior: 'smooth' });
+  haptic?.('tick');
+});
 function caseBadgeUpd(){ $('caseBadge').style.display = S.freeCase + FREE_CD <= Date.now() ? '' : 'none' }
 $('caseGrid').addEventListener('click', e => {
   const b = e.target.closest('[data-case]'); if (!b) return;
@@ -3581,6 +3619,10 @@ const GIFT_CASES = [
   ['gc10', 'Кирпичный', 200, '#ff6a3d', 'Artisan Brick #333', ['Artisan Brick #4002', 'Artisan Brick #1039', 'Artisan Brick #5621', 'Artisan Brick #734', 'Artisan Brick #701', 'Artisan Brick #5026', 'Artisan Brick #324', 'Artisan Brick #2106', 'Artisan Brick #666', 'Artisan Brick #2434', 'Artisan Brick #333']],
   ['gc11', 'Пепе-пати', 3650, '#5fe36a', 'Plush Pepe #2624', ['Plush Pepe #1887', 'Plush Pepe #1798', 'Plush Pepe #1714', 'Plush Pepe #1890', 'Plush Pepe #1960', 'Plush Pepe #129', 'Plush Pepe #1891', 'Plush Pepe #985', 'Plush Pepe #1597', 'Plush Pepe #211', 'Plush Pepe #203', 'Plush Pepe #2624']],
   ['gc12', 'Кубок разума', 2000, '#7DFF2E', 'Intelligence Cup #7', ['Intelligence Cup #218', 'Intelligence Cup #161', 'Intelligence Cup #43', 'Intelligence Cup #74', 'Intelligence Cup #105', 'Intelligence Cup #77', 'Intelligence Cup #18', 'Intelligence Cup #19', 'Intelligence Cup #7']],
+  // эконом-класс: дешёвые кейсы
+  ['gc13', 'Копейка', 1.5, '#9dff4a', 'Lol Pops', ['Toy Bear #36205', 'Toy Bear #16711', 'Toy Bear #16724', 'Toy Bear #16763', 'Voodoo Doll #5264', 'Voodoo Doll #18637', 'Toy Bear #21870', 'Voodoo Doll #3476', 'Big Years', 'Lol Pops', 'Candy Canes', 'Santa Hats']],
+  ['gc14', 'Мелочь', 3, '#7fd8ff', 'Snow Globes', ['Toy Bear #16711', 'Voodoo Doll #19416', 'Voodoo Doll #3476', 'Ice Creams', 'Easter Eggs', 'Ginger Cookies', 'Bow Ties', 'Witch Hats', 'Snow Globes', 'Jingle Bells', 'Record Players', 'Love Potions']],
+  ['gc15', 'Сладкий', 7, '#ff8fc8', 'Mousse Cakes', ['Hypno Lollipops', 'Whip Cupcakes', 'Cookie Hearts', 'Mousse Cakes', 'Homemade Cakes', 'Happy Brownies', 'Bunny Muffins', 'Berry Boxes', 'Jelly Bunnies', 'Valentine Boxes', 'Cupid Charms', 'Eternal Roses']],
 ];
 GIFT_CASES.forEach(([id, name, price, glow, cover, names]) => {
   const gid = n => { const i = GIFTS.items.findIndex(d => d.n === n); if (i < 0) throw new Error('нет подарка: ' + n); return i };

@@ -1697,6 +1697,10 @@ html,body{background:#000;font-family:var(--ui)}
   #sh-case .strip .prize.nft img{width:136px;height:136px;border-radius:20px}
   #sh-case .plist{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 }
+/* ADMIN-GRANT */
+#plOneB .plgrant{display:flex;gap:8px;margin:10px 0 4px}
+#plOneB .plgrant input{flex:1;min-width:0;height:44px;border-radius:14px;border:1px solid #2c2c2c;background:#111;color:var(--cream,#F1E9D6);padding:0 14px;font:inherit;font-size:16px}
+#plOneB .plgrant .gbtn{flex:none;width:auto;padding:0 20px;height:44px}
 </style>
 </head>
 <body>
@@ -3168,8 +3172,9 @@ async function starsClaim(tries){
     const r = await api('/api/payments/claim');
     const usdt = r.ok ? r6((r.stars || 0) / RATES.stars + (r.usdt || 0)) : 0;
     if (usdt > 0){
-      S.bal = r6(S.bal + usdt); led('dep', usdt); save(); render(true); cryptoWait = 0;
-      closeSheet(); if (current === 'bonus') depGifts.load(); haptic('ok'); confetti(); toast((r.stars > 0 ? '⭐ Зачислено ' + r.stars + ' ⭐ = ' : '✅ Зачислено ') + M(usdt), 'w');
+      const gr = Math.min(usdt, r6(r.grant || 0)), dp = r6(usdt - gr);
+      S.bal = r6(S.bal + usdt); if (dp > 0) led('dep', dp); if (gr > 0) led('admin', gr); save(); render(true); cryptoWait = 0;
+      closeSheet(); if (current === 'bonus' && dp > 0) depGifts.load(); haptic('ok'); confetti(); toast((r.stars > 0 ? '⭐ Зачислено ' + r.stars + ' ⭐ = ' : gr > 0 && !dp ? '🎁 Начислено ' : '✅ Зачислено ') + M(usdt), 'w');
       return;
     }
   }catch(e){}
@@ -5441,18 +5446,28 @@ const plist = (() => {
     }
     $('plOneB').innerHTML = `<div class="plh"><b>${who(p)}</b>${p.username && p.name ? `<small>${esc(p.name)}</small>` : ''}${p.user_id === (user && user.id) ? '<small>Это ты</small>' : ''}<small>ID ${p.user_id}</small></div>
       <div class="plbtn">${p.username ? `<button class="ghostbtn" data-tgu="${esc(p.username)}">Открыть в Telegram</button>` : ''}<button class="ghostbtn" data-cp="${p.user_id}">Скопировать ID</button></div>
+      <div class="plgrant"><input id="plGrantV" type="number" inputmode="decimal" min="0" step="any" placeholder="Сумма, ${(CUR[S.cur] || CUR.usdt).t}"><button class="gbtn" data-grant="${p.user_id}">Выдать</button></div>
       ${warn.map(w => `<div class="plwarn">⚠️ ${w}</div>`).join('')}
       <h4>Точно, по данным сервера</h4>${line('Пополнил', dep || 'ничего', dep ? 'w' : '')}${line('Первый раз замечен', full(p.first_seen))}${line('Последний раз', when(p.last_seen))}${p.visits ? line('Заходов', num(p.visits)) : ''}
       ${s ? `<h4>Со слов телефона игрока</h4><p class="plnote">Эти данные можно подделать. Для выплат верь платежам сервера.</p>${line('Баланс', $$(s.bal))}${s.inv ? line('Подарки в инвентаре', $$(s.inv)) : ''}${line('Сыграно раундов', num(s.played))}${line('Поставлено всего', $$(s.wag))}${line('Самый крупный выигрыш', $$(s.best))}${s.promo.length ? line('Промокоды', esc(s.promo.join(', '))) : ''}` : '<div class="plmsg">Сводки пока нет: она придёт, когда игрок откроет новую версию приложения</div>'}
       ${sec('Откуда деньги', src)}
-      ${sec('Пополнения', r.payments.map(x => line((x.kind === 'refund' ? 'Возврат вывода' : x.kind === 'crypto' ? 'CryptoBot' : 'Звёзды') + ' · ' + full(x.created), (x.stars ? num(x.stars) + ' ⭐' : $$(x.usdt)) + (x.credited ? '' : ' (не забрал)'), 'w')).join(''))}
+      ${sec('Пополнения', r.payments.map(x => line((x.kind === 'refund' ? 'Возврат вывода' : x.kind === 'grant' ? 'Выдано админом' : x.kind === 'crypto' ? 'CryptoBot' : 'Звёзды') + ' · ' + full(x.created), (x.stars ? num(x.stars) + ' ⭐' : $$(x.usdt)) + (x.credited ? '' : ' (не забрал)'), 'w')).join(''))}
       ${sec('Выводы', r.withdrawals.map(x => line('#' + x.id + ' · ' + full(x.created) + ' · ' + (ST[x.status] || esc(x.status)), $$(x.usdt))).join(''))}
       ${s && s.hist.length ? sec('Последние ставки', s.hist.map(h => line(((GAMES[h.g] || [])[1] || esc(h.g)) + ' · ' + full(h.t) + ' · ставка ' + $$(h.b), sg(h.w - h.b), h.w > h.b ? 'w' : 'l')).join('')) : sec('Выигрыши из ленты LIVE', r.wins.map(h => line(((GAMES[h.game] || [])[1] || esc(h.game)) + ' · ' + full(h.created) + ' · ставка ' + $$(h.bet), sg(h.win - h.bet), 'w')).join(''))}`;
   }
   const back = () => { seq++; $('plOne').hidden = true; $('plMain').hidden = false };
   box.onclick = e => { const b = e.target.closest('[data-id]'); if (b){ haptic('light'); one(+b.dataset.id) } else if (e.target.id === 'plMore'){ e.target.disabled = true; load(true) } };
   $('plBack').onclick = () => { back(); if (!rows.length) load() };
-  $('plOneB').onclick = e => { const a = e.target.closest('[data-tgu]'), c = e.target.closest('[data-cp]'); if (c) copyText(c.dataset.cp); if (a){ const u = 'https://t.me/' + a.dataset.tgu; tg && tg.openTelegramLink ? tg.openTelegramLink(u) : window.open(u, '_blank', 'noopener') } };
+  async function grant(b){
+    const id = +b.dataset.grant, v = parseFloat(String($('plGrantV').value).replace(',', '.')), cur = S.cur in RATES ? S.cur : 'usdt';
+    if (!(v > 0)) return toast('Введи сумму', 'l');
+    const usdt = Math.floor(v / RATES[cur] * 1e6) / 1e6, txt = amtStr(v, cur) + (cur === 'usdt' ? '' : ' (' + usdt.toFixed(2) + ' USDT)');
+    if (!confirm('Выдать игроку ' + id + ' ' + txt + '?')) return;
+    b.disabled = true;
+    try{ const r = await api('/api/admin/grant', { id, usdt }); if (!r.ok) throw r.error; haptic('ok'); toast('Выдано ' + txt + '. Зачислится, когда игрок откроет приложение', 'w'); one(id) }
+    catch(e){ b.disabled = false; toast('Не получилось: ' + (e && e.message || e), 'l') }
+  }
+  $('plOneB').onclick = e => { const g = e.target.closest('[data-grant]'); if (g) return grant(g); const a = e.target.closest('[data-tgu]'), c = e.target.closest('[data-cp]'); if (c) copyText(c.dataset.cp); if (a){ const u = 'https://t.me/' + a.dataset.tgu; tg && tg.openTelegramLink ? tg.openTelegramLink(u) : window.open(u, '_blank', 'noopener') } };
   $('plSort').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; sort = b.dataset.s; [...$('plSort').children].forEach(k => k.classList.toggle('on', k === b)); haptic('tick'); load() };
   $('plQ').oninput = () => { clearTimeout(qT); qT = setTimeout(() => { q = $('plQ').value.trim(); load() }, 350) };
   return { open(){ back(); load() } };

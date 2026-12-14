@@ -1717,6 +1717,13 @@ html,body{background:#000;font-family:var(--ui)}
 @media(prefers-reduced-motion:reduce){#sh-win .body{animation:none}}
 /* крупная карточка подарка в инвентаре тоже чуть больше */
 #sh-item .itemview .art{width:min(210px,56vw);height:min(210px,56vw)}
+/* UP-MULTI: несколько подарков в апгрейде — стопка картинок в карточке «Ставишь» */
+.upflow .upic .upstack{position:relative;display:block;width:76px;height:64px}
+.upflow .upic .upstack img{position:absolute;top:0;width:52px;height:52px;border-radius:12px;border:2px solid #111}
+.upflow .upic .upstack img:nth-child(1){left:0;top:10px;z-index:3}
+.upflow .upic .upstack img:nth-child(2){left:12px;top:5px;z-index:2}
+.upflow .upic .upstack img:nth-child(3){left:24px;top:0;z-index:1}
+#upInvItems .upgift .upq{background:var(--lime);color:#0a1606}
 </style>
 </head>
 <body>
@@ -4987,7 +4994,7 @@ const upg = (() => {
     if (sum > S.bal + 1e-9){ toast('Не хватает средств на балансе', 'l'); haptic('err'); return }
     S.bal = Math.max(0, r6(S.bal - sum)); led('shop', -sum);
     const names = []; Object.entries(cart).forEach(([i, k]) => { for (let j = 0; j < k; j++) invAdd(GIFTS.id, +i); names.push(GIFTS.items[i].n) });
-    invId = S.inv[0].id; cart = {}; leftTab = 'inv'; $('upShopQ').value = '';
+    invSel = S.inv.slice(0, Math.min(n, UP_MAXN)).map(x => x.id); cart = {}; leftTab = 'inv'; $('upShopQ').value = '';
     save(); render(); haptic('ok'); toast(n > 1 ? '🎁 Куплено подарков: ' + n : '🎁 Куплен «' + names[0] + '»', 'w');
     clearRes(); wheel.className = 'wheel'; upd() };
   $('ticks').innerHTML = Array.from({ length: 72 }, (_, i) => { const a = i / 72 * Math.PI * 2, r1 = 116, r2 = i % 6 ? 121 : 126;
@@ -5021,16 +5028,21 @@ const upg = (() => {
       return `<button class="upgift ${i === giftIdx ? 'on' : ''} ${ok ? '' : 'off'}" data-gi="${i}" style="--rc:${RC[tierOf(c, i)]}"><img src="${NFTIMG[it.img]}" alt=""><b>${fmt(c.prizes[i])} ${sym}</b><small>${ok ? (ch * 100).toFixed(ch < .1 ? 1 : 0) + '%' : ch > MAXC ? 'ставка велика' : 'ставка мала'}</small></button>` }).join('');
   }
   // апгрейд подарка из инвентаря: ставка — сам подарок, цель — более дорогой подарок
-  let invId = null, invTgt = -1;
-  const invItem = () => (S.inv || []).find(x => x.id === invId && invCase(x));
+  // можно поставить сразу несколько подарков: шанс считается от их общей стоимости
+  const UP_MAXN = 10;
+  let invSel = [], invTgt = -1;
+  const invItems = () => invSel.map(id => (S.inv || []).find(x => x.id === id && invCase(x))).filter(Boolean);
+  const invItem = () => invItems()[0];
+  const invStake = () => r6(invItems().reduce((a, x) => a + invVal(x), 0));
   let tgtQ = '', mxOn = 0, sortUp = true;
   const reach = (stake, i) => { const ch = RTP * stake / gcase().prizes[i]; return ch >= MINC && ch <= MAXC };
   const numIn = id => { const v = parseFloat($(id).value.replace(/\s/g, '').replace(',', '.')); return v > 0 ? v / (RATES[S.cur] || 1) : 0 };
   function renderInvUp(){
-    const items = (S.inv || []).filter(invCase).sort((a, b) => invVal(b) - invVal(a)), sym = (CUR[S.cur] || CUR.usdt).s, it = invItem(), stake = it ? invVal(it) : 0, c = gcase();
+    const items = (S.inv || []).filter(invCase).sort((a, b) => invVal(b) - invVal(a)), sym = (CUR[S.cur] || CUR.usdt).s, it = invItem(), stake = invStake(), c = gcase();
     $('upInvCnt').textContent = items.length || '';
     $('upInvItems').innerHTML = items.length ? items.map(x => { const d = invCase(x).items[x.i];
-      return `<button class="upgift ${x.id === invId ? 'on' : ''}" data-ii="${x.id}" style="--rc:${RC[tierOf(invCase(x), x.i)]}"><img src="${NFTIMG[d.img]}" alt="" loading="lazy"><b>${fmt(invVal(x))} ${sym}</b><small>${d.n}</small></button>` }).join('')
+      const k = invSel.indexOf(x.id);
+      return `<button class="upgift ${k >= 0 ? 'on' : ''}" data-ii="${x.id}" style="--rc:${RC[tierOf(invCase(x), x.i)]}">${k >= 0 && invSel.length > 1 ? `<em class="upq">${k + 1}</em>` : ''}<img src="${NFTIMG[d.img]}" alt="" loading="lazy"><b>${fmt(invVal(x))} ${sym}</b><small>${d.n}</small></button>` }).join('')
       : '<div class="upinvempty">Пусто 🎁<br><button class="upshopbtn" data-goshop>🛒 В магазин</button></div>';
     renderLeft();
     const q = tgtQ.toLowerCase(), lo = numIn('upFrom'), hi = numIn('upTo');
@@ -5050,7 +5062,7 @@ const upg = (() => {
   $('upInvItems').addEventListener('click', e => { if (e.target.closest('[data-goshop]')){ leftTab = 'shop'; renderLeft(); haptic('tick') } });
   // быстрый выбор цели: подарок, цена которого ближе всего к «ставка × N»
   $('upMx').onclick = e => { const b = e.target.closest('[data-x]'), it = invItem(); if (!b || !it || spinning) return;
-    const x = +b.dataset.x, stake = invVal(it), want = stake * x, c = gcase();
+    const x = +b.dataset.x, stake = invStake(), want = stake * x, c = gcase();
     let best = -1, bd = Infinity; c.prizes.forEach((p, i) => { if (!reach(stake, i)) return; const dd = Math.abs(Math.log(p / want)); if (dd < bd){ bd = dd; best = i } });
     if (best < 0){ toast('Нет подарка для такого множителя', 'l'); haptic('err'); return }
     invTgt = best; mxOn = x; clearRes(); wheel.className = 'wheel'; upd(); haptic('tick');
@@ -5058,14 +5070,16 @@ const upg = (() => {
   function upd(){
     let bet = bets.up.get();
     if (mode === 'inv'){
-      const it = invItem(), c = gcase(); bet = it ? invVal(it) : 0;
-      if (it){ const d = invCase(it).items[it.i]; $('upSrcL').textContent = d.n; $('upSrcIc').innerHTML = `<img src="${NFTIMG[d.img]}" alt="">` }
+      const its = invItems(), it = its[0], c = gcase(); bet = invStake();
+      if (it){ const d = invCase(it).items[it.i], n = its.length;
+        $('upSrcL').textContent = n > 1 ? n + ' ' + (n < 5 ? 'подарка' : 'подарков') : d.n;
+        $('upSrcIc').innerHTML = n > 1 ? `<span class="upstack">${its.slice(0, 3).map(x => `<img src="${NFTIMG[invCase(x).items[x.i].img]}" alt="">`).join('')}</span>` : `<img src="${NFTIMG[d.img]}" alt="">` }
       else { $('upSrcL').textContent = 'Твой подарок'; $('upSrcIc').innerHTML = UPI('gift') }
       if (invTgt >= 0){
         const raw = RTP * bet / c.prizes[invTgt]; valid = !!it && raw >= MINC && raw <= MAXC; chance = Math.min(MAXC, Math.max(MINC, raw));
         $('upTgtL').textContent = c.items[invTgt].n; $('upTgtIc').innerHTML = `<img src="${NFTIMG[c.items[invTgt].img]}" alt="">`;
       } else { valid = false; $('upTgtL').textContent = 'Цель'; $('upTgtIc').innerHTML = UPI('gift') }
-      $('upInvHint').textContent = !it ? 'выбери, что ставишь' : invTgt < 0 ? 'теперь выбери цель' : valid ? '' : 'выбери другую цель';
+      $('upInvHint').textContent = !it ? 'выбери один или несколько подарков' : invTgt < 0 ? 'теперь выбери цель' : valid ? '' : 'выбери другую цель';
       renderInvUp();
       const win = invTgt >= 0 ? c.prizes[invTgt] : 0, mult = bet ? win / bet : 0;
       $('upChance').textContent = valid ? (chance * 100).toFixed(2) + '%' : '—'; $('upMult').textContent = valid ? '×' + mult.toFixed(2) : '×—'; $('upBet').textContent = fmt(bet); $('upWin').textContent = fmt(win);
@@ -5102,7 +5116,9 @@ const upg = (() => {
     if (mode === 'mult') chance = +range.value / 100;
     clearRes(); wheel.className = 'wheel'; upd(); haptic('tick') };
   $('upGifts').onclick = e => { const b = e.target.closest('[data-gi]'); if (!b || spinning) return; giftIdx = +b.dataset.gi; clearRes(); wheel.className = 'wheel'; upd(); haptic('tick') };
-  $('upInvItems').onclick = e => { const b = e.target.closest('[data-ii]'); if (!b || spinning) return; invId = b.dataset.ii; clearRes(); wheel.className = 'wheel'; upd(); haptic('tick') };
+  $('upInvItems').onclick = e => { const b = e.target.closest('[data-ii]'); if (!b || spinning) return; const id = b.dataset.ii, k = invSel.indexOf(id);
+    if (k >= 0) invSel.splice(k, 1); else if (invSel.length >= UP_MAXN){ toast('Можно поставить не больше ' + UP_MAXN + ' подарков', 'l'); haptic('err'); return } else invSel.push(id);
+    clearRes(); wheel.className = 'wheel'; upd(); haptic('tick') };
   $('upInvTargets').onclick = e => { const b = e.target.closest('[data-it]'); if (!b || spinning) return; invTgt = +b.dataset.it; mxOn = 0; clearRes(); wheel.className = 'wheel'; upd(); haptic('tick') };
   document.addEventListener('curchange', () => { if (mode === 'gift') renderGifts(); if (mode === 'inv') upd() });
   const betEl = document.querySelector('[data-bet="up"]');
@@ -5115,10 +5131,11 @@ const upg = (() => {
   $('upBtn').onclick = () => {
     if (spinning || !valid) return;
     if (wheel.getBoundingClientRect().top < 0) wheel.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    const invMode = mode === 'inv', stakeIt = invMode ? invItem() : null;
+    const invMode = mode === 'inv', stakeIts = invMode ? invItems() : [], stakeIt = stakeIts[0] || null;
     if (invMode && (!stakeIt || invTgt < 0)) return;
-    const bet = invMode ? invVal(stakeIt) : bets.up.get();
-    if (invMode){ S.inv = S.inv.filter(x => x.id !== stakeIt.id); invId = null; save() } // подарок сгорает в любом случае, при победе придёт новый
+    const bet = invMode ? invStake() : bets.up.get();
+    const lockWl = r6(stakeIts.reduce((a, x) => a + (x.wl > 0 ? x.wl : 0), 0)), lockWt = r6(stakeIts.reduce((a, x) => a + (x.wl > 0 ? x.wt : 0), 0));
+    if (invMode){ const ids = new Set(stakeIts.map(x => x.id)); S.inv = S.inv.filter(x => !ids.has(x.id)); invSel = []; save() } // подарки сгорают в любом случае, при победе придёт новый
     else if (!take(bet, 'up')) return;
     spinning = true; busy.up = true; clearRes(); wheel.className = 'wheel spin'; lockUI(true);
     const giftMode = (mode === 'gift' && giftIdx >= 0) || invMode, gi = invMode ? invTgt : giftIdx;
@@ -5134,15 +5151,15 @@ const upg = (() => {
       wheel.className = 'wheel show ' + (win ? 'won' : 'lost');
       let wonId = null; const res = $('upRes'), name = giftMode ? gcase().items[gi].n : '';
       if (win){
-        const w = bet * mult; if (giftMode) invAdd(GIFTS.id, gi); if (wgLocked(stakeIt)){ S.inv[0].wl = stakeIt.wl; S.inv[0].wt = stakeIt.wt } pay(bet, w, 'up', giftMode); // неотыгранный остаток переходит на новый подарок
-        if (invMode){ invId = S.inv[0].id; invTgt = -1 } // новый подарок сразу выбран — можно апгрейдить дальше
+        const w = bet * mult; if (giftMode) invAdd(GIFTS.id, gi); if (giftMode && lockWl > 0){ S.inv[0].wl = lockWl; S.inv[0].wt = lockWt } pay(bet, w, 'up', giftMode); // неотыгранный остаток переходит на новый подарок
+        if (invMode){ invSel = [S.inv[0].id]; invTgt = -1 } // новый подарок сразу выбран — можно апгрейдить дальше
         res.innerHTML = giftMode ? `<b>${name}</b><small>в инвентаре 🎒</small>` : `<b>×${mult.toFixed(2)}</b><small>+${fmt(w - bet)} ${cn()}</small>`;
         res.insertAdjacentHTML('afterbegin', UPI('win')); res.className = 'upres w on'; haptic('ok');
         if (giftMode) wonId = S.inv[0].id; else toast('Апгрейд удался! +' + fmt(w - bet), 'w');
         if (mult >= 3) confetti();
       } else {
-        pay(bet, 0, 'up', invMode); res.innerHTML = `<b>МИМО</b><small>${invMode ? invCase(stakeIt).items[stakeIt.i].n + ' сгорел' : '−' + fmt(bet) + ' ' + cn()}</small>`; res.className = 'upres l on';
-        toast(invMode ? 'Не повезло, подарок сгорел' : 'Не повезло, −' + fmt(bet), 'l'); haptic('err'); if (invMode) invTgt = -1;
+        pay(bet, 0, 'up', invMode); res.innerHTML = `<b>МИМО</b><small>${invMode ? (stakeIts.length > 1 ? stakeIts.length + ' подарка сгорели' : invCase(stakeIt).items[stakeIt.i].n + ' сгорел') : '−' + fmt(bet) + ' ' + cn()}</small>`; res.className = 'upres l on';
+        toast(invMode ? (stakeIts.length > 1 ? 'Не повезло, подарки сгорели' : 'Не повезло, подарок сгорел') : 'Не повезло, −' + fmt(bet), 'l'); haptic('err'); if (invMode) invTgt = -1;
       }
       pushHist(win, mult);
       // выиграл подарок — даём секунду увидеть результат на колесе, потом показываем окно
@@ -5154,7 +5171,7 @@ const upg = (() => {
   };
   upd();
   // открыть апгрейд сразу с подарком из инвентаря
-  function fromInv(id){ openGame('up'); invId = id; invTgt = -1; const b = $('upMode').querySelector('[data-mode=inv]'); if (mode !== 'inv') b.click(); else upd() }
+  function fromInv(id){ openGame('up'); invSel = [id]; invTgt = -1; const b = $('upMode').querySelector('[data-mode=inv]'); if (mode !== 'inv') b.click(); else upd() }
   return { upd, fromInv };
 })();
 

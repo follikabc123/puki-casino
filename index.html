@@ -1724,6 +1724,16 @@ html,body{background:#000;font-family:var(--ui)}
 .upflow .upic .upstack img:nth-child(2){left:12px;top:5px;z-index:2}
 .upflow .upic .upstack img:nth-child(3){left:24px;top:0;z-index:1}
 #upInvItems .upgift .upq{background:var(--lime);color:#0a1606}
+/* GIFT-BIG: крупная кнопка «Пополнить подарком» */
+.giftbtn.gbig{justify-content:flex-start;gap:14px;margin-top:14px;padding:16px 16px 16px 14px;min-height:76px;border-radius:22px;border:1.5px solid rgba(255,210,63,.6);
+  background:linear-gradient(135deg,rgba(255,214,90,.22),rgba(255,160,40,.1));box-shadow:0 8px 26px -10px rgba(255,190,40,.45),inset 0 1px 0 rgba(255,255,255,.12);text-align:left}
+.giftbtn.gbig:hover{background:linear-gradient(135deg,rgba(255,214,90,.3),rgba(255,160,40,.16))}
+.giftbtn.gbig .gbic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:15px;font-size:28px;background:linear-gradient(160deg,#ffe58a,#f5a623);box-shadow:0 4px 12px rgba(245,166,35,.45)}
+.giftbtn.gbig .gbtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.giftbtn.gbig .gbtx b{font-family:var(--puffy,Unbounded);font-size:17px;font-weight:900;color:#ffe08a;line-height:1.15}
+.giftbtn.gbig .gbtx small{font-size:12.5px;font-weight:600;color:rgba(255,236,190,.8)}
+.giftbtn.gbig .gbtx u{text-decoration:none;color:#fff;font-weight:800}
+.giftbtn.gbig .gbar{flex:none;font-size:26px;font-weight:700;color:#ffd76a;opacity:.85}
 </style>
 </head>
 <body>
@@ -2164,8 +2174,8 @@ html,body{background:#000;font-family:var(--ui)}
     <div class="depin"><input id="depAmt" type="number" inputmode="decimal" step="any" min="0" placeholder="0" autocomplete="off"><span id="depSym"></span></div>
     <div class="gifthint" id="depMinAll"></div>
     <div class="seg" id="depQuick" style="margin-top:8px"></div>
-    <a class="giftbtn" id="giftBtn" href="https://t.me/qqmadethat" target="_blank" rel="noopener">🎁 Пополнить подарком</a>
-    <div class="gifthint">Откроется чат <b>@qqmadethat</b> — отправь подарок и укажи свой ID</div>
+    <a class="giftbtn gbig" id="giftBtn" href="https://t.me/pukiup" target="_blank" rel="noopener"><span class="gbic">🎁</span><span class="gbtx"><b>Пополнить подарком</b><small>Отправь подарок на <u>@pukiup</u></small></span><span class="gbar">›</span></a>
+    <div class="gifthint">Откроется чат <b>@pukiup</b> — отправь подарок и укажи свой ID (он скопируется сам)</div>
     <div class="deperr" id="depErr"></div>
     <button class="gbtn cta" id="depOk">Подтвердить</button>
   </div>
@@ -3067,12 +3077,12 @@ function depLabels(){
 }
 function depReset(){ depPick = ''; $('dep1').hidden = false; $('dep2').hidden = true; $('dep3').hidden = true; $('depErr').textContent = ''; $('depAmt').value = ''; depLabels() }
 $('depQuick').addEventListener('click', e => { const b = e.target.closest('[data-dq]'); if (!b) return; $('depAmt').value = +b.dataset.dq; $('depErr').textContent = ''; haptic('tick') });
-// пополнение подарком: открываем чат @qqmadethat и копируем сумму с ID, чтобы вставить в сообщение
+// пополнение подарком: открываем чат @pukiup и копируем сумму с ID, чтобы вставить в сообщение
 $('giftBtn').addEventListener('click', () => {
   const v = parseFloat(String($('depAmt').value).replace(',', '.'));
   const msg = 'Пополнение' + (v > 0 ? ' на ' + v + ' ' + CUR[S.cur].n : '') + ' · ID ' + profileId();
   try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg) } catch (e) {}
-  toast('Открываю @qqmadethat');
+  toast('Открываю @pukiup · ID скопирован');
 });
 $('depAmt').addEventListener('input', () => $('depErr').textContent = '');
 $('depAmt').addEventListener('keydown', e => { if (e.key === 'Enter') $('depOk').click() });
